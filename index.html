@@ -178,16 +178,29 @@ input[type=checkbox],input[type=radio]{accent-color:var(--botao);width:17px;heig
 #foco{width:min(980px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);border-radius:12px;overflow:hidden} #foco[open]{display:flex;flex-direction:column}
 .foco-topo{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:10px 24px;border-bottom:1px solid var(--borda)} .foco-topo>:last-child{justify-self:end} .foco-nav{display:flex;align-items:center;gap:6px} .foco-nav b{min-width:74px;text-align:center}
 .foco-meio{overflow-y:auto;overscroll-behavior:contain;min-height:0}
-.foco-quem{padding:16px 24px;display:grid;gap:12px} .faixa-datas{display:flex;flex-wrap:wrap;gap:4px 18px;padding:8px 12px;border:1px solid var(--borda);border-radius:6px;font-size:13px}
+.foco-quem{padding:14px 24px;display:grid;gap:8px;justify-items:center;text-align:center} .foco-quem .linha{justify-content:center;gap:4px 10px}
+.etapa-foco{display:inline-flex;align-items:center;gap:6px;padding-left:14px;border:1px solid var(--acao);border-radius:8px;background:color-mix(in srgb,var(--acao) 13%,var(--card));font-size:14px} .etapa-foco select{border:0;background:var(--card);font-weight:650;min-height:36px;width:auto;border-radius:0 7px 7px 0} .etapa-foco:focus-within{outline:3px solid var(--acao);outline-offset:2px} .etapa-foco select:focus-visible{outline:0}
+.painel:not([hidden]){display:grid;gap:12px} .potencial{border:1px solid var(--acao);border-radius:8px;padding:8px 12px;font-weight:600;font-size:14px} .foco-duas .campos.tres{grid-template-columns:repeat(3,minmax(0,1fr))} .foco-duas .campos>*{min-width:0} .foco-duas .campos select,.foco-duas .campos input{width:100%;min-width:0}
+.prazos{display:grid;gap:8px} .prazos label{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px} .prazos input{width:76px;text-align:right} .prazos .linha{flex-wrap:nowrap;gap:8px}
 .foco-duas{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--borda);background:color-mix(in srgb,var(--suave) 40%,var(--card))} .foco-duas>section{padding:16px 24px 18px;display:grid;gap:12px;align-content:start;min-width:0} .foco-duas>section+section{border-left:1px solid var(--borda)} .foco-duas .campos{grid-template-columns:1fr 1fr}
 .segmento{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border-radius:8px;background:var(--suave)} .segmento button{min-height:34px;border:0;border-radius:6px;background:none;color:var(--texto);font-size:13px;font-weight:550} .segmento button:hover{background:color-mix(in srgb,var(--card) 60%,transparent)} .segmento button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 2px rgb(0 0 0 / .18)}
 .foco-pe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 24px;border-top:1px solid var(--borda)} .foco-pe .forte{margin-left:auto}
 .btn.forte{background:var(--texto);border-color:var(--texto);color:var(--card)} .btn.forte:hover{background:color-mix(in srgb,var(--texto) 84%,var(--card))}
 /* O aviso fica no alto, para não cobrir "Marcar como feito"; só o botão dele recebe clique. */
 #foco #avisos{position:absolute;inset:112px auto auto 50%;transform:translateX(-50%);margin:0;pointer-events:none} #foco #avisos button{pointer-events:auto}
+/* Revisão, senha e novidades */
+#revisao #avisos{position:absolute;inset:8px auto auto 50%;transform:translateX(-50%);margin:0;pointer-events:none} #revisao #avisos button{pointer-events:auto}
+#revisao{width:min(1100px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);border-radius:12px;overflow:hidden} #revisao[open]{display:flex;flex-direction:column} #revisao header{text-align:center;padding:20px 24px 14px} #revisao footer{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:14px 24px;border-top:1px solid var(--borda)}
+.rev-lista{overflow-y:auto;min-height:0;padding:0 24px 16px;display:grid;gap:8px} .rev{border:0;margin:0;min-width:0;padding:10px 12px;border-radius:8px;background:var(--suave);display:grid;grid-template-columns:minmax(200px,1fr) auto;gap:8px 16px;align-items:center} .rev .quem{display:block;min-width:0;overflow-wrap:anywhere}
+.rev-op{display:flex;flex-wrap:wrap;gap:6px;align-items:center} .rev-op label{position:relative;cursor:pointer} .rev-op input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer} .rev-op label span{display:inline-flex;align-items:center;min-height:34px;padding:4px 10px;border:1px solid var(--contorno);border-radius:99px;background:var(--card);font-size:12.5px;font-weight:550} .rev-op label:hover span{border-color:var(--texto)}
+.rev-op input:checked+span{background:var(--texto);border-color:var(--texto);color:var(--card);font-weight:650} .rev-op .respondeu input:checked+span{background:var(--botao);border-color:var(--botao);color:var(--botao-texto)} .rev-op .bloqueou input:checked+span,.rev-op .interesse input:checked+span,.rev-op .errado input:checked+span{background:var(--alerta-fundo);border-color:var(--alerta-texto);color:var(--alerta-texto)} .rev-op input:focus-visible+span{outline:3px solid var(--acao);outline-offset:2px}
+#senha{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:var(--fundo)} #senha[open]{display:grid;place-items:center;padding:20px;overflow-y:auto} #senha .caixa{width:min(400px,100%)} #senha .marca{padding:0;color:var(--texto)} #senha h1{font-size:24px}
+#novidades{width:min(560px,calc(100vw - 24px));border-radius:12px;overflow:hidden} .trilho{display:flex;transition:transform .25s ease-out} .trilho section{flex:0 0 100%;min-width:0} .trilho svg{display:block;width:100%;height:auto;font-family:inherit;stroke:none} .trilho .texto{padding:18px 24px 6px;display:grid;gap:6px;min-height:128px;align-content:start} .nv-pe{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 24px 18px}
+#ficha.largo{width:min(920px,100vw)} #ficha.centro.largo{width:min(920px,calc(100vw - 32px))}
+@media (max-width:900px){.rev{grid-template-columns:minmax(0,1fr)}} @media (max-width:760px){.rev-lista{padding:0 12px 12px} #revisao header{padding:16px 14px 10px} #revisao footer{padding:12px 14px} .rev-op label span,.rev-op .btn{min-height:40px}}
 /* No Meu dia nada abre na lateral: cadastro e avisos também aparecem no centro. */
 #ficha.centro{inset:0;margin:auto;height:fit-content;max-height:calc(100dvh - 32px);width:min(620px,calc(100vw - 32px));border-width:1px;border-radius:12px}
-@media (max-width:760px){#foco #avisos{top:50px} #foco{width:calc(100vw - 16px);max-height:calc(100dvh - 16px)} .foco-duas{grid-template-columns:minmax(0,1fr)} .foco-duas>section+section{border-left:0;border-top:1px solid var(--borda)} .foco-topo{grid-template-columns:1fr auto;padding:8px 14px} .foco-topo #focoChips{grid-row:2;grid-column:1/-1} .foco-quem,.foco-duas>section{padding:14px} .foco-pe{padding:10px 14px} .foco-pe input{flex:1 1 130px} .foco-pe .forte{flex:1 1 100%}}
+@media (max-width:760px){#foco #avisos{top:50px} #foco{width:calc(100vw - 16px);max-height:calc(100dvh - 16px)} .foco-duas{grid-template-columns:minmax(0,1fr)} .foco-duas>section+section{border-left:0;border-top:1px solid var(--borda)} .foco-topo{grid-template-columns:1fr auto;padding:8px 14px} .foco-topo #focoChips{grid-row:2;grid-column:1/-1} .foco-duas .campos.tres{grid-template-columns:1fr 1fr} .foco-duas .campos.tres>:first-child{grid-column:1/-1} .foco-quem,.foco-duas>section{padding:14px} .foco-pe{padding:10px 14px} .foco-pe input{flex:1 1 130px} .foco-pe .forte{flex:1 1 100%}}
 /* ===== Ficha, confirmação e avisos ===== */
 dialog{border:1px solid var(--borda);background:var(--card);color:var(--texto);padding:0;box-shadow:var(--sombra)} dialog::backdrop{background:var(--veu)}
 #ficha{position:fixed;inset:0 0 0 auto;margin:0;width:min(580px,100vw);max-width:none;height:100dvh;max-height:none;border-width:0 0 0 1px;overflow-y:auto;overscroll-behavior:contain}
@@ -199,7 +212,7 @@ dialog{border:1px solid var(--borda);background:var(--card);color:var(--texto);p
 #confirma,#relato{width:min(420px,calc(100vw - 32px));border-radius:14px;padding:22px} #relato{width:min(500px,calc(100vw - 24px))}
 .opcao{display:inline-flex;align-items:center;gap:7px;min-height:32px}
 .link{border:0;background:none;padding:4px 0;color:var(--link);text-decoration:underline;text-underline-offset:3px;text-align:left;font-size:13px}
-.lateral .link{color:var(--lateral-texto);padding:12px 12px 0}
+.lateral .link{color:var(--lateral-texto);padding:12px 12px 0;text-align:left}
 .sugestao{padding:12px 16px}
 #avisos{position:fixed;right:20px;bottom:20px;z-index:60;display:grid;gap:8px;width:min(390px,calc(100vw - 28px))}
 .aviso{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--card);color:var(--texto);border:1px solid var(--contorno);border-radius:11px;padding:10px 12px;box-shadow:var(--sombra);font-size:14px} .aviso span{flex:1 1 170px} .aviso>svg{color:var(--acao)} .aviso.erro{background:var(--alerta-fundo);color:var(--alerta-texto);border-color:var(--alerta-texto)} .aviso.erro>svg{color:inherit}
@@ -244,6 +257,7 @@ dialog{border:1px solid var(--borda);background:var(--card);color:var(--texto);p
   <aside class="lateral">
     <div class="marca"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-8A6 6 0 0 1 18 9.6 4.2 4.2 0 0 1 17.5 18z"/></svg>Consignado na Nuvem</div>
     <nav class="menu" id="menu" aria-label="Telas"></nav>
+    <button type="button" class="link" data-a="novidades">Novidades</button>
     <button type="button" class="link" data-a="relatar">Achou um erro? Tem uma ideia?</button>
   </aside>
   <div>
@@ -254,9 +268,12 @@ dialog{border:1px solid var(--borda);background:var(--card);color:var(--texto);p
 </div>
 <div id="menuTema" popover></div>
 <dialog id="foco" aria-labelledby="focoTitulo"></dialog>
+<dialog id="revisao" aria-labelledby="revTitulo"></dialog>
 <dialog id="ficha" aria-labelledby="fichaTitulo"></dialog>
 <dialog id="confirma" aria-labelledby="confirmaTitulo"></dialog>
 <dialog id="relato" aria-labelledby="relatoTitulo"></dialog>
+<dialog id="novidades" aria-labelledby="novasTitulo"></dialog>
+<dialog id="senha" aria-labelledby="senhaTitulo" closedby="none"></dialog>
 <div id="avisos" role="status" aria-live="polite"></div>
 <script type="text/plain" id="amostra">
 Próximo retorno;Último contato;Nome;CPF;Matrícula;Município (convênio);Telefone;Simulação / anotação;Chip (opcional);Telefone 2 (opcional);Telefone 3 (opcional);Status (opcional)
@@ -332,16 +349,23 @@ const DESENHOS = {
 const ico = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${DESENHOS[n]}"/></svg>`;
 
 /* ===== Regras do negócio ===== */
-const ETAPAS = ['Novo', 'Refin', 'Atualização de simulação', 'Em negociação', 'Cliente fidelizado', 'Sem convênio'];
+const ETAPAS = ['Novo', 'Refin', 'Atualização de simulação', 'Em negociação', 'Cliente fidelizado', 'Sem convênio', 'Sem interesse', 'Descartado'];
+// O nome curto é o que o site guarda; na tela aparece o da planilha.
+const ETAPA_NOME = { Novo: 'Novo cliente', Refin: 'Refinanciamento' }, etapaTxt = (e) => ETAPA_NOME[e] || e;
+const NO_ARQUIVO = ['Sem interesse', 'Descartado'];
 const STATUS = { 'nao-testado': 'Não testado', respondeu: 'Respondeu', 'sem-retorno': 'Sem retorno', inativo: 'Inativo', descartado: 'Descartado (outra pessoa)' };
-const QUARENTENA_DIAS = 45, TENTATIVAS_MAX = 2;
+// A coluna Follow-ups só aceita 0, 1 ou 2. O contato feito já com 2 é o de encerramento: depois dele vem a quarentena.
+const TENTATIVAS_MAX = 2;
+// Prazos em dias. Valem os da guia MENSAGENS; estes são só para quando ela não foi lida.
+const PRAZOS = { NOVO: ['Novo cliente', 1], REFIN: ['Refinanciamento', 3], FOLLOW_UP: ['Follow-up', 2], NEGOCIACAO: ['Em negociação', 1], ATUALIZACAO: ['Atualização de simulação', 1], ENCERRAMENTO: ['Encerramento', 7], FIDELIZADOS: ['Cliente fidelizado', 30], QUARENTENA: ['Quarentena, depois do encerramento sem resposta', 45] };
+const prazosPadrao = () => Object.fromEntries(Object.entries(PRAZOS).map(([k, v]) => [k, v[1]]));
 const MODELOS = {
-  NOVO: { nome: 'Novo', dias: 1, textos: ['Olá {nome}, tudo bem? Aqui é {consultor}. Verifiquei uma oportunidade de nova contratação para {convenio}. Podemos falar rapidinho?', 'Oi {nome}, {consultor} falando! Temos condição de primeira contratação disponível para {convenio}. Quer que eu simule para você?'] },
-  REFIN: { nome: 'Refin', dias: 3, textos: ['Olá {nome}, {consultor} aqui! Vi que você já possui contrato ativo em {convenio} e temos opção de refinanciamento. Posso te mostrar?', 'Oi {nome}, tudo certo? {consultor} falando sobre seu refinanciamento em {convenio}. Conseguimos revisar as condições hoje?'] },
-  FOLLOW_UP: { nome: 'Follow-up', dias: 2, textos: ['Olá {nome}, passando para dar retorno sobre sua simulação em {convenio}. Ficou alguma dúvida?', 'Oi {nome}, conseguiu ver minha mensagem sobre {convenio}? Fico à disposição.'] },
-  DEVOLUTIVA: { nome: 'Devolutiva', dias: 1, textos: ['Olá {nome}, já tenho a atualização da sua simulação em {convenio}. Posso te passar agora?', 'Oi {nome}, sua proposta em {convenio} andou. Quando posso te explicar?'] },
-  ENCERRAMENTO: { nome: 'Encerramento', dias: 7, textos: ['Olá {nome}, como não consegui falar com você, vou encerrar seu atendimento por enquanto. Se precisar, é só me chamar.', 'Oi {nome}, vou deixar seu atendimento em pausa. Quando quiser retomar, me chame por aqui.'] },
-  FIDELIZADOS: { nome: 'Fidelizados', dias: 30, textos: ['Olá {nome}, obrigado pela confiança! Aqui é {consultor}. Deu tudo certo com seu contrato em {convenio}?', 'Oi {nome}, {consultor} aqui! Se conhecer alguém de {convenio} que queira simular, pode me indicar?'] },
+  NOVO: { nome: 'Novo', textos: ['Olá {nome}, tudo bem? Aqui é {consultor}. Verifiquei uma oportunidade de nova contratação para {convenio}. Podemos falar rapidinho?', 'Oi {nome}, {consultor} falando! Temos condição de primeira contratação disponível para {convenio}. Quer que eu simule para você?'] },
+  REFIN: { nome: 'Refin', textos: ['Olá {nome}, {consultor} aqui! Vi que você já possui contrato ativo em {convenio} e temos opção de refinanciamento. Posso te mostrar?', 'Oi {nome}, tudo certo? {consultor} falando sobre seu refinanciamento em {convenio}. Conseguimos revisar as condições hoje?'] },
+  FOLLOW_UP: { nome: 'Follow-up', textos: ['Olá {nome}, passando para dar retorno sobre sua simulação em {convenio}. Ficou alguma dúvida?', 'Oi {nome}, conseguiu ver minha mensagem sobre {convenio}? Fico à disposição.'] },
+  DEVOLUTIVA: { nome: 'Devolutiva', textos: ['Olá {nome}, já tenho a atualização da sua simulação em {convenio}. Posso te passar agora?', 'Oi {nome}, sua proposta em {convenio} andou. Quando posso te explicar?'] },
+  ENCERRAMENTO: { nome: 'Encerramento', textos: ['Olá {nome}, como não consegui falar com você, vou encerrar seu atendimento por enquanto. Se precisar, é só me chamar.', 'Oi {nome}, vou deixar seu atendimento em pausa. Quando quiser retomar, me chame por aqui.'] },
+  FIDELIZADOS: { nome: 'Fidelizados', textos: ['Olá {nome}, obrigado pela confiança! Aqui é {consultor}. Deu tudo certo com seu contrato em {convenio}?', 'Oi {nome}, {consultor} aqui! Se conhecer alguém de {convenio} que queira simular, pode me indicar?'] },
 };
 const MINUSCULAS = new Set(['de', 'da', 'do', 'das', 'dos', 'e']);
 const titulo = (s) => String(s).trim().toLowerCase().split(/\s+/).map((p) => MINUSCULAS.has(p) ? p : p.replace(/(^|[-'’])(\p{L})/gu, (t) => t.toUpperCase())).join(' ');
@@ -403,7 +427,7 @@ function gerarFicticios() {
     const c = m === 0 && k < fieis.length ? fieis[k] : null, v = convenios[(k * 2 + m) % convenios.length];
     vendas.push({ id: `s${m}${k}`, clienteId: c ? c.id : '', cliente: c ? c.nome : `Venda fictícia ${m}${k}`, convenio: c ? c.convenio : v.nome, data: iso(d), valor: 9000 + (k * 4100 + (5 - m) * 1900) % 17000, produto: k % 2 ? 'Refin' : 'Empréstimo' });
   }
-  return { clientes, convenios, vendas, config: { metas: {}, metaPadrao: 200000, comissao: null, campanha: { taxa: '', inicio: '', fim: '' }, mensagens: Object.fromEntries(Object.entries(MODELOS).map(([k, m]) => [k, [...m.textos]])) }, lidoEm: new Date().toISOString() };
+  return { clientes, convenios, vendas, contatos: {}, importadas: [], config: { metas: {}, metaPadrao: 200000, prazos: prazosPadrao(), parcelaMinima: 50, comissao: null, campanha: { taxa: '', inicio: '', fim: '' }, mensagens: Object.fromEntries(Object.entries(MODELOS).map(([k, m]) => [k, [...m.textos]])) }, lidoEm: new Date().toISOString() };
 }
 const COL = (letras) => [...letras].reduce((n, l) => n * 26 + l.charCodeAt(0) - 64, 0) - 1;
 const vNum = (v) => typeof v === 'number' ? v : numero(v);
@@ -439,14 +463,14 @@ function converterPlanilha(guias, cfg = {}) {
   if (tv < 0) avisos.push('não reconheci a tabela de VENDAS, por isso os valores de venda aparecem zerados');
   else {
     const l0 = gv[tv].map(chaveTexto), [cd, cv, cc, cn, cp, cf] = [/^data/, /^valor/, /^convenio/, /^(cliente|nome)/, /^(produto|tipo)/, /^cpf/].map((re) => acha(l0, re));
-    gv.slice(tv + 1).forEach((l, i) => { const data = vData(l[cd]), valor = vNum(l[cv]), nome = String(l[cn] ?? '').trim(), cpf = String(l[cf] ?? '').replace(/\D/g, ''); if (data && valor > 0) vendas.push({ id: 's' + i, data, valor, cliente: nome, convenio: String(l[cc] ?? '').trim(), produto: String(l[cp] ?? ''), clienteId: clientes.find((c) => cpf ? c.cpf === cpf.padStart(11, '0') : nome && semAcento(c.nome) === semAcento(nome))?.id || '' }); });
+    gv.slice(tv + 1).forEach((l, i) => { const data = vData(l[cd]), valor = vNum(l[cv]), nome = String(l[cn] ?? '').trim(), cpf = String(l[cf] ?? '').replace(/\D/g, ''); if (data && valor > 0) vendas.push({ id: 's' + i, data, valor, cpf: cpf && cpf.padStart(11, '0'), cliente: nome, convenio: String(l[cc] ?? '').trim(), produto: String(l[cp] ?? ''), clienteId: clientes.find((c) => cpf ? c.cpf === cpf.padStart(11, '0') : nome && semAcento(c.nome) === semAcento(nome))?.id || '' }); });
   }
   const metas = Object.fromEntries((cfg.metas || []).filter((m) => m.valor > 0).map((m) => [m.mes, m.valor])), camp = cfg.campanha || {};
   if (!Object.keys(metas).length) avisos.push('nenhuma meta cadastrada; cadastre em Configurações, Meta mensal');
   juntarGrafias([...clientes, ...convenios]);
   const com = cfg.comissao && typeof cfg.comissao === 'object' ? cfg.comissao : {}, ouNada = (v) => typeof v === 'number' ? v : null;
   if (conf.statusEstranho) avisos.push(plural(conf.statusEstranho, 'telefone está', 'telefones estão') + ' com status que não conheço');
-  return { clientes, convenios, vendas, avisos, conf, config: { metas, metaPadrao: 0, comissao: { taxa: ouNada(com.taxa), total: ouNada(com.total) }, campanha: { taxa: vNum(camp.taxa || 0) || '', inicio: vData(camp.inicio), fim: vData(camp.fim) }, mensagens: Object.fromEntries(Object.entries(MODELOS).map(([k, m]) => [k, [...m.textos]])) }, lidoEm: new Date().toISOString() };
+  return { clientes, convenios, vendas, avisos, conf, contatos: {}, importadas: cfg.importadas, config: { metas, metaPadrao: 0, parcelaMinima: cfg.parcelaMinima > 0 ? cfg.parcelaMinima : 50, prazos: Object.fromEntries(Object.entries(prazosPadrao()).map(([k, d]) => [k, cfg.prazos?.[k] >= 1 ? Math.round(cfg.prazos[k]) : d])), comissao: { taxa: ouNada(com.taxa), total: ouNada(com.total) }, campanha: { taxa: vNum(camp.taxa || 0) || '', inicio: vData(camp.inicio), fim: vData(camp.fim) }, mensagens: Object.fromEntries(Object.entries(MODELOS).map(([k, m]) => [k, [...m.textos]])) }, lidoEm: new Date().toISOString() };
 }
 const MOTIVOS = { chave: 'A chave não confere. Copie de novo a chave da planilha.', 'nao-e-teste': 'Esta planilha não é de teste. O nome dela precisa ter a palavra TESTE.', estrutura: 'Li a planilha, mas não reconheci a guia CLIENTES.', falha: 'O script da planilha deu erro.', fila: 'A guia ATUALIZAÇÕES DO SITE não existe ou está sem os títulos esperados.', rede: 'Não consegui falar com a planilha. Confira a internet, o link e se o acesso do script está como "Qualquer pessoa".' };
 async function pedir(acao, extra = {}) {
@@ -499,24 +523,27 @@ function diferencas(a, d) {
   }
   for (const v of d.convenios) if (!a.convenios.some((x) => x.id === v.id && igual(x, v))) poe('convenio', { nome: v.nome, status: v.status, chave: v.chave, link: v.link, regras: v.regras });
   for (const [mes, valor] of Object.entries(d.config.metas)) if (a.config.metas[mes] !== valor) poe('meta', { mes, valor });
+  const prazos = Object.fromEntries(Object.entries(d.config.prazos).filter(([k, v]) => v !== a.config.prazos[k])); if (Object.keys(prazos).length) poe('prazos', { prazos });
   if (!igual(a.config.campanha, d.config.campanha)) poe('campanha', d.config.campanha);
   return itens;
 }
+// Dados guardados por uma versão anterior do site não têm estes campos.
+function completar(d) { d.contatos ||= {}; d.importadas ||= []; d.config.prazos ||= prazosPadrao(); d.config.parcelaMinima ||= 50; return d; }
 const dados = {
   get demo() { return S.demo || !(pref.link && pref.chave); },
   async ler() {
-    if (this.demo) { await new Promise((r) => setTimeout(r, 600)); return gerarFicticios(); }
+    if (this.demo) { await new Promise((r) => setTimeout(r, 600)); return completar(gerarFicticios()); }
     const ret = await pedir('ler'), novo = converterPlanilha(ret.guias, ret.config), velho = this.ultimos();
     if (velho) { // o que não tem coluna na planilha continua só neste navegador
       const m = new Map(velho.clientes.map((c) => [c.id, c]));
-      for (const c of novo.clientes) { const v = m.get(c.id); if (v) Object.assign(c, { indicacoes: v.indicacoes, pediuEm: v.pediuEm, simulacao: v.simulacao }); }
-      novo.config.mensagens = velho.config.mensagens; novo.dia = velho.dia;
+      for (const c of novo.clientes) { const v = m.get(c.id); if (v) Object.assign(c, { indicacoes: v.indicacoes, pediuEm: v.pediuEm, simulacao: v.simulacao, etapaAntes: v.etapaAntes }); }
+      novo.config.mensagens = velho.config.mensagens; novo.dia = velho.dia; novo.contatos = velho.contatos; novo.revisaoAdiada = velho.revisaoAdiada; novo.importadas ||= velho.importadas;
     }
-    return novo;
+    return completar(novo);
   },
   // Demonstração e planilha nunca se misturam: cada uma tem a sua gaveta.
   get gaveta() { return this.demo ? 'sc2_dados' : 'sc2_planilha'; },
-  ultimos() { return guarda.ler(this.gaveta); },
+  ultimos() { const d = guarda.ler(this.gaveta); return d && completar(d); },
   // shortcut: guarda tudo no navegador (limite ~5 MB, uns 8 mil clientes); acima disso, trocar por IndexedDB.
   guardar(d) { sombra = JSON.stringify(d); return guarda.gravar(this.gaveta, d); },
   // Põe na fila o que mudou. segura: tempo do desfazer, para nada desfeito chegar à planilha.
@@ -555,7 +582,7 @@ function mostrarPendentes() {
 }
 // Mudanças antigas podem ter o texto cru do Google, em outra língua.
 const motivoClaro = (m) => /validaci|valida[cç][aã]o de dados|data validation|infring|violat|introdu[cz]/i.test(m) ? 'um dos valores não está na lista aceita pela coluna' : String(m);
-const NOMES_ACAO = { cliente: 'mudança no cliente', 'novo-cliente': 'cliente novo', descartado: 'telefone descartado', venda: 'venda', campanha: 'campanha', meta: 'meta', convenio: 'convênio' };
+const NOMES_ACAO = { cliente: 'mudança no cliente', 'novo-cliente': 'cliente novo', descartado: 'telefone descartado', venda: 'venda', campanha: 'campanha', meta: 'meta', convenio: 'convênio', prazos: 'prazos de retorno', 'venda-importada': 'venda importada' };
 const relatoFalha = (f) => `Uma mudança (${NOMES_ACAO[f.acao] || f.acao}) não entrou na planilha: ${motivoClaro(f.motivo).replace(/não aceita "[^"]*".*/, 'não aceita o valor enviado').replace(/não tem "[^"]*"/, 'não tem o valor enviado')}.`;
 // Envia, aplica na base e só então lê, para a tela não voltar no tempo.
 async function sincronizar() {
@@ -581,7 +608,7 @@ function palavraChave(nome) {
 
 /* ===== Estado e preferências ===== */
 const TEMAS = { petroleo: 'Verde petróleo', dark: 'Dark colorido', azul: 'Dark azul', mono: 'Mono claro' };
-const pref = Object.assign({ nome: '', foto: '', link: '', chave: '', tema: 'petroleo', abriuEm: '' }, guarda.ler('sc2_pref'));
+const pref = Object.assign({ nome: '', foto: '', link: '', chave: '', tema: 'petroleo', abriuEm: '', senhaEm: '', viu: '' }, guarda.ler('sc2_pref'));
 if (!TEMAS[pref.tema]) pref.tema = 'petroleo';
 const salvarPref = () => guarda.gravar('sc2_pref', pref);
 const S = { d: null, estado: 'carregando', aba: 'visao', demo: false, falhas: [], erros: [] };
@@ -648,7 +675,7 @@ document.addEventListener('input', (ev) => { $$('#erroForm,#erroConexao,#erroRel
 addEventListener('resize', posicionarPilula);
 
 /* ===== Avisos, confirmação e desfazer ===== */
-const noTopo = () => $('#relato[open]') || $('#confirma[open]') || $('#ficha[open]') || $('#foco[open]') || document.body;
+const noTopo = () => $('#senha[open]') || $('#relato[open]') || $('#confirma[open]') || $('#ficha[open]') || $('#revisao[open]') || $('#foco[open]') || document.body;
 let avisoDesfazer = null;
 // falha: problema do sistema (não de preenchimento); fica guardado no painel de avisos.
 function avisar(texto, { erro = false, falha = false, desfazer = null, relato = texto } = {}) {
@@ -685,9 +712,9 @@ function comDesfazer(texto, mudar, aoDesfazer) {
   const ids = S.novos;
   avisar(texto, { desfazer: () => { fila.tirar(ids); S.d = JSON.parse(antes); dados.guardar(S.d); aoDesfazer?.(); atualizar(); mostrarPendentes(); avisar('Desfeito.'); } });
 }
-function confirmar({ titulo: t, texto, botao }) {
+function confirmar({ titulo: t, texto, botao, classe = 'perigo' }) {
   const d = $('#confirma');
-  d.innerHTML = `<form method="dialog" class="pilha"><h2 id="confirmaTitulo">${esc(t)}</h2><p>${esc(texto)}</p><div class="linha" style="justify-content:flex-end"><button class="btn" value="nao" autofocus>Cancelar</button><button class="btn perigo" value="sim">${esc(botao)}</button></div></form>`;
+  d.innerHTML = `<form method="dialog" class="pilha"><h2 id="confirmaTitulo">${esc(t)}</h2><p>${esc(texto)}</p><div class="linha" style="justify-content:flex-end"><button class="btn" value="nao" autofocus>Cancelar</button><button class="btn ${classe}" value="sim">${esc(botao)}</button></div></form>`;
   // Clicar fora vale como cancelar: aberta, a janela bloqueia tudo o que está atrás.
   d.onclick = (ev) => { const r = d.getBoundingClientRect(); if (ev.target === d && (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom)) d.close(); };
   d.onkeydown = (ev) => { if (ev.key === 'Escape') { ev.preventDefault(); d.close(); } };
@@ -697,13 +724,13 @@ function confirmar({ titulo: t, texto, botao }) {
 function faixa() {
   $('#faixaDemo').textContent = dados.demo ? 'Demonstração: todos os clientes e valores são fictícios.' : 'Planilha de teste.' + (S.d?.avisos.length ? ' Atenção: ' + S.d.avisos.join('; ') + '.' : '');
 }
-function atualizar() { faixa(); indexarTelefones(); desenhar(); contadores(); if ($('#ficha').open && S.ficha) desenharFicha(); if ($('#foco').open && S.foco) desenharFoco(); }
+function atualizar() { faixa(); indexarArquivo(); indexarTelefones(); desenhar(); contadores(); if ($('#ficha').open && S.ficha) desenharFicha(); if ($('#foco').open && S.foco) desenharFoco(); }
 
 /* ===== Leituras prontas para as telas ===== */
 let donosTel = new Map();
 function indexarTelefones() {
   donosTel = new Map();
-  for (const c of S.d.clientes) for (const t of new Set(c.telefones.map((x) => x.numero))) donosTel.has(t) ? donosTel.get(t).push(c) : donosTel.set(t, [c]);
+  for (const c of ativos()) for (const t of new Set(c.telefones.map((x) => x.numero))) donosTel.has(t) ? donosTel.get(t).push(c) : donosTel.set(t, [c]);
 }
 const repetidos = (c) => c.telefones.flatMap((t) => (donosTel.get(t.numero) || []).filter((o) => o.id !== c.id).map((o) => ({ numero: t.numero, nome: o.nome })));
 const cliente = (id) => S.d.clientes.find((c) => c.id === id);
@@ -712,11 +739,18 @@ const lugarVenda = (nome) => S.d.convenios.find((v) => v.nome === nome)?.municip
 // Só para as mensagens: a data da lista ("Morada Nova 23/12") é interna e não vai para o cliente.
 const lugar = (c) => (c.municipio || c.convenio || 'Sem convênio').replace(/\s+\d{1,2}\/\d{1,2}(\/\d{2,4})?$/, '');
 const fiel = (c) => c.etapa === 'Cliente fidelizado';
+// Arquivado continua na planilha, na mesma linha, só com a etapa trocada. Assim o CPF não volta em outra importação;
+// se voltar numa linha repetida, ela também fica de fora.
+let cpfsArquivo = new Set();
+const arquivado = (c) => NO_ARQUIVO.includes(c.etapa);
+function indexarArquivo() { cpfsArquivo = new Set(S.d.clientes.filter((c) => c.cpf && arquivado(c)).map((c) => c.cpf)); }
+const noArquivo = (c) => arquivado(c) || (!!c.cpf && cpfsArquivo.has(c.cpf));
+const ativos = () => S.d.clientes.filter((c) => !noArquivo(c));
 const telUtil = (t) => t && t.status !== 'descartado' && t.status !== 'inativo';
 const telAtual = (c) => telUtil(c.telefones[c.principal]) ? c.telefones[c.principal] : null;
 const emQuarentena = (c) => c.quarentenaAte > hoje();
 function situacao(c) {
-  if (['sem interesse', 'descartado'].includes(chaveTexto(c.etapa))) return 'fora';
+  if (noArquivo(c)) return 'fora';
   if (emQuarentena(c)) return 'quarentena';
   if (c.feitoEm === hoje()) return 'feito';
   if (c.proximoRetorno && c.proximoRetorno < hoje()) return 'atrasado';
@@ -725,9 +759,13 @@ function situacao(c) {
   if (fiel(c)) return 'fechado';
   return c.etapa === 'Em negociação' ? 'analise' : c.ultimoContato ? 'sem-data' : 'novo';
 }
-const SITUACOES = { atrasado: 'Atrasado', hoje: 'Retorno hoje', analise: 'Em análise', novo: 'Novo', 'sem-data': 'Sem data de retorno', agendado: 'Agendado', quarentena: 'Em quarentena', feito: 'Feito hoje', fechado: 'Fechado', fora: 'Fora da fila' };
+const SITUACOES = { atrasado: 'Atrasado', hoje: 'Para hoje', analise: 'Em análise', novo: 'Primeiro contato', 'sem-data': 'Sem próximo retorno', agendado: 'Agendado', quarentena: 'Em quarentena', feito: 'Feito hoje', fechado: 'Fechado', fora: 'No arquivo' };
 const ORDEM = Object.keys(SITUACOES);
 const selo = (c) => { const s = situacao(c); return `<span class="selo ${s === 'atrasado' ? 'alerta' : ''}">${s === 'atrasado' ? ico('alerta').replace('<svg', '<svg style="width:13px;height:13px"') : ''}${SITUACOES[s]}${s === 'atrasado' ? ` há ${plural(diasEntre(c.proximoRetorno, hoje()), 'dia', 'dias')}` : ''}</span>`; };
+// Situação da Base: só as duas datas contam. Não é etapa e não vai para a planilha.
+const SIT_BASE = { primeiro: 'Primeiro contato', atrasado: 'Atrasado', hoje: 'Para hoje', agendado: 'Agendado', 'sem-data': 'Sem próximo retorno' };
+const situacaoBase = (c) => !c.proximoRetorno ? c.ultimoContato ? 'sem-data' : 'primeiro' : c.proximoRetorno < hoje() ? 'atrasado' : c.proximoRetorno === hoje() ? 'hoje' : 'agendado';
+const seloBase = (c) => { const s = situacaoBase(c); return noArquivo(c) ? `<span class="selo">No arquivo: ${esc(etapaTxt(arquivado(c) ? c.etapa : 'CPF arquivado'))}</span>` : `<span class="selo sit ${s === 'atrasado' ? 'alerta' : ''}">${SIT_BASE[s]}${s === 'atrasado' ? ` há ${plural(diasEntre(c.proximoRetorno, hoje()), 'dia', 'dias')}` : ''}</span>${emQuarentena(c) ? '<span class="selo">Em quarentena</span>' : ''}${c.feitoEm === hoje() ? '<span class="selo">Feito hoje</span>' : ''}`; };
 const doChip = (c) => !S.chip || c.chip === S.chip;
 const naFila = (c) => ORDEM.indexOf(situacao(c)) < 5 && telAtual(c) && convenioDe(c)?.status !== 'INATIVO' && (!S.chip || chipDe(c) === S.chip);
 const elegiveis = () => S.d.clientes.filter(naFila);
@@ -773,7 +811,7 @@ function filaDoDia() {
 const contadorChips = (id = 'cotaChips') => { const f = feitosDoDia().filter(contaNoLimite); return `<div class="linha" id="${id}">${CHIPS.map((k) => { const n = f.filter((x) => x.chip === k).length; return `<span class="cota num ${n > COTA_CHIP ? 'alerta' : ''}" style="--n:${Math.min(n, COTA_CHIP)}"><i></i>${k}: ${n} de ${COTA_CHIP}${n > COTA_CHIP ? ', passou do limite' : ''}</span>`; }).join('')}</div>`; };
 // O convênio aparece sempre como está escrito na planilha, com ou sem cadastro.
 const convenioTxt = (c) => c.convenio || 'Sem convênio';
-const listaConvenios = (atual) => [...new Set([...S.d.clientes.map((c) => c.convenio), atual[0] === '#' ? '' : atual].filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true })).map((n) => [n, n]);
+const listaConvenios = (atual) => [...new Set([...ativos().map((c) => c.convenio), atual[0] === '#' ? '' : atual].filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR', { numeric: true })).map((n) => [n, n]);
 const avisoConvenio = (c) => c.convenio && !convenioDe(c) ? '<p class="peq fraco">Convênio sem cadastro: sem regras nem portal.</p>' : '';
 const atrasado = (c) => c.proximoRetorno && c.proximoRetorno < hoje() && !['fora', 'quarentena'].includes(situacao(c));
 const retornoTxt = (c) => !c.proximoRetorno ? 'Sem retorno marcado' : `Retorno: <span class="num">${dataBr(c.proximoRetorno)}</span>${atrasado(c) ? ' <b style="color:var(--alerta-texto)">(atrasado)</b>' : ''}`;
@@ -801,35 +839,49 @@ function kpiComissao(m) {
 }
 function contadores() {
   if (!S.d) return;
-  const n = { dia: filaDoDia().length, base: S.d.clientes.length };
+  const n = { dia: filaDoDia().length, base: ativos().length };
   $$('[data-conta]').forEach((el) => { el.textContent = n[el.dataset.conta] || ''; });
 }
 
 /* ===== Mensagens ===== */
+// Quarentena já cumprida: o funil recomeça do primeiro contato.
+const tentativasDe = (c) => c.quarentenaAte && !emQuarentena(c) ? 0 : c.tentativas;
+const prazo = (k) => S.d.config.prazos[k];
+const prazoDe = (c, modelo) => prazo(modelo === 'DEVOLUTIVA' ? c.etapa === 'Atualização de simulação' ? 'ATUALIZACAO' : 'NEGOCIACAO' : modelo);
 function modeloDe(c) {
   if (fiel(c)) return 'FIDELIZADOS';
-  if (c.tentativas >= 2) return 'ENCERRAMENTO';
+  const n = tentativasDe(c); if (n >= TENTATIVAS_MAX) return 'ENCERRAMENTO';
   if (c.etapa === 'Em negociação' || c.etapa === 'Atualização de simulação') return 'DEVOLUTIVA';
-  if (c.tentativas === 1 || c.etapa === 'VOLL') return 'FOLLOW_UP';
+  if (n === 0 && POSITIVOS.includes(chaveTexto(c.resultado))) return 'DEVOLUTIVA';
+  if (n === 1 || c.etapa === 'VOLL') return 'FOLLOW_UP';
   return c.etapa === 'Refin' ? 'REFIN' : 'NOVO';
 }
-const preencher = (texto, c) => texto.replace(/\{(\w+)\}/g, (tudo, k) => ({ nome: c.nome.split(' ')[0], convenio: lugar(c), municipio: lugar(c), consultor: pref.nome || 'seu consultor' })[k.toLowerCase()] ?? tudo);
+const VARIAVEIS = ['nome', 'convenio', 'municipio', 'consultor', 'saudacao', 'valor'];
+const cumprimento = (h = new Date().getHours()) => h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+const semDataLista = (s) => s.replace(/\s+\d{1,2}\/\d{1,2}(\/\d{2,4})?$/, '');
+// {valor} sem simulação salva fica como está: é o sinal para não enviar.
+const preencher = (texto, c) => texto.replace(/\{(\w+)\}/g, (tudo, k) => ({ nome: titulo(c.nome.trim().split(/\s+/)[0]), convenio: semDataLista(c.convenio || '') || lugar(c), municipio: lugar(c), consultor: pref.nome || 'seu consultor', saudacao: cumprimento(), valor: c.simulacao && c.valor > 0 ? brl(c.valor, 2) : tudo })[semAcento(k)] ?? tudo);
+const faltaValor = (texto) => /\{valor\}/i.test(texto) && !avisar('Esta mensagem usa {valor}, mas o cliente não tem simulação salva. Salve a simulação antes de enviar.', { erro: true });
+const abrirZap = (numero, texto = '') => { location.href = `whatsapp://send?phone=55${numero}${texto && '&text=' + encodeURIComponent(texto)}`; };
 const textoPara = (c, modelo = modeloDe(c), variacao = 0) => preencher(S.d.config.mensagens[modelo][variacao], c);
 const textoDoDia = (c) => textoPara(c, modeloDe(c), S.aba === 'dia' && fiel(c) ? 1 : 0); // fidelizado no Meu dia: pedido de indicação
 async function copiar(texto, oQue) {
   try { await navigator.clipboard.writeText(texto); avisar(oQue + '.'); } catch { avisar('O navegador não deixou copiar. Selecione o texto e use Ctrl+C.', { erro: true }); }
 }
+// Devolve se a conversa abriu.
 function whatsapp(c, texto) {
   const t = telAtual(c);
-  if (!t) return avisar('Este cliente não tem telefone válido. Abra a ficha e confira os números.', { erro: true });
+  if (!t) { avisar('Este cliente não tem telefone válido. Abra a ficha e confira os números.', { erro: true }); return false; }
+  if (faltaValor(texto)) return false;
   // Número fictício pode ser de alguém: na demonstração, não abre conversa.
-  if (dados.demo) return copiar(texto, 'Demonstração: o WhatsApp não abre. Mensagem copiada');
-  location.href = `whatsapp://send?phone=55${t.numero}&text=${encodeURIComponent(texto)}`;
+  if (dados.demo) copiar(texto, 'Demonstração: o WhatsApp não abre. Mensagem copiada'); else abrirZap(t.numero, texto);
+  return true;
 }
 function portal(c) {
   const link = convenioDe(c)?.link || c.link;
   if (!link) return avisar('Este convênio ainda não tem link. Cadastre em Configurações.', { erro: true });
-  open(link, '_blank', 'noopener,noreferrer');
+  // A extensão, se estiver ligada, responde "deixa comigo" e reaproveita a guia do portal já aberta.
+  if (document.dispatchEvent(new CustomEvent('consignado:portal', { detail: link, cancelable: true }))) open(link, '_blank', 'noopener,noreferrer');
 }
 
 /* ===== Peças das telas ===== */
@@ -846,13 +898,13 @@ const telResumo = (c) => {
 const avisoRepetido = (c) => { const r = repetidos(c); return r.length ? `<p class="nota acima">Telefone repetido: ${esc(telBr(r[0].numero))} também está em ${esc([...new Set(r.map((x) => x.nome))].join(', '))}.</p>` : ''; };
 const opcoesChip = (c) => opcoes([['', `Sem chip (conta no ${chipDe({ ...c, chip: '' })})`], ...CHIPS.map((k) => [k, k])], c.chip);
 const seletorChip = (c) => `<label><span class="so-leitor">Chip</span><select id="chip-${c.id}" data-m="chip" data-id="${c.id}">${opcoesChip(c)}</select></label>`;
-const topoCartao = (c) => `<div class="linha entre" style="flex-wrap:nowrap;align-items:flex-start"><button type="button" class="abre" data-a="abrir" data-id="${c.id}">${esc(c.nome)}</button>${emQuarentena(c) ? '' : btn('quarentena', c.id, 'Quarentena', 'peq')}</div><div class="linha">${selo(c)}</div>`;
+const topoCartao = (c) => `<div class="linha entre" style="flex-wrap:nowrap;align-items:flex-start"><button type="button" class="abre" data-a="abrir" data-id="${c.id}">${esc(c.nome)}</button>${emQuarentena(c) || noArquivo(c) ? '' : btn('quarentena', c.id, 'Quarentena', 'peq')}</div><div class="linha">${seloBase(c)}</div>`;
 function cartao(c) {
   return `<article class="card cliente clicavel" data-cartao="${c.id}">${topoCartao(c)}
-    <p class="peq fraco">CPF ${cpfMasc(c.cpf)}<br>${esc(convenioTxt(c))} · ${esc(c.etapa)}<br>Último contato: ${dataBr(c.ultimoContato)}</p><p class="peq">${retornoTxt(c)}</p>${avisoConvenio(c)}
+    <p class="peq fraco">CPF ${cpfMasc(c.cpf)}<br>${esc(convenioTxt(c))} · ${esc(etapaTxt(c.etapa))}<br>Último contato: ${dataBr(c.ultimoContato)}</p><p class="peq">${retornoTxt(c)}</p>${avisoConvenio(c)}
     ${telResumo(c)}
     ${avisoRepetido(c)}
-    <div class="acoes">${btn('zap', c.id, 'WhatsApp', 'tom')}${btn('agendar', c.id, 'Agendar retorno')}${btn('copiarCpf', c.id, 'Copiar CPF', 'quieto')}${btn('portal', c.id, 'Portal', 'quieto')}</div></article>`;
+    <div class="acoes">${noArquivo(c) ? arquivado(c) ? btn('trazerDeVolta', c.id, 'Trazer de volta', 'tom') : '' : btn('zap', c.id, 'WhatsApp', 'tom') + btn('jaContatei', c.id, 'Já contatei') + btn('agendar', c.id, 'Agendar retorno')}${btn('copiarCpf', c.id, 'Copiar CPF', 'quieto')}${btn('portal', c.id, 'Portal', 'quieto')}</div></article>`;
 }
 const cartaoDia = (c) => `<article class="card cliente do-dia clicavel" data-cartao="${c.id}">
     <div class="quem"><div><button type="button" class="abre" data-a="abrir" data-id="${c.id}">${esc(c.nome)}</button><span class="linha">${selo(c)}${fiel(c) ? '<span class="selo">Pedir indicação</span>' : ''}</span></div>${btn('quarentena', c.id, 'Quarentena', 'peq')}</div>
@@ -870,35 +922,35 @@ const porGrupo = (lista, chave) => { const m = new Map(); for (const v of lista)
 
 /* ===== Telas ===== */
 S.foco = null;
-S.f = { diaLista: '', diaMun: '', diaSit: '', diaOrd: 'urgencia', baseMun: '', baseConv: '', baseEtapa: '', baseOrd: 'urgencia', busca: '', visao: 'cards', mes: '', convBusca: '', convMun: '', convStatus: '' };
+S.f = { diaLista: '', diaMun: '', diaSit: '', diaOrd: 'urgencia', baseMun: '', baseConv: '', baseEtapa: '', baseSit: '', baseOrd: 'urgencia', busca: '', visao: 'cards', mes: '', convBusca: '', convMun: '', convStatus: '' };
 S.lim = 24; S.chip = '';
-const municipios = () => [['', 'Todos'], ...[...new Set(S.d.clientes.map((c) => c.municipio).filter(Boolean))].sort().map((m) => [m, m])];
+const municipios = () => [['', 'Todos'], ...[...new Set(ativos().map((c) => c.municipio).filter(Boolean))].sort().map((m) => [m, m])];
 
 telas.visao = () => {
   if (!S.d.clientes.length) return vazio('A base está vazia', 'Cadastre o primeiro cliente ou confira a ligação com a planilha.', `<div class="linha"><button class="btn principal" data-a="novoCliente">Novo cliente</button>${btnAba('config', 'Ver configurações')}</div>`);
   const m = mesAtual(), dia = +hoje().slice(8), vol = soma(vendasDe(m)), ant = soma(vendasDe(mesMais(m, -1), dia)), meta = metaDe(m);
   const hist = [-5, -4, -3, -2, -1, 0].map((n) => soma(vendasDe(mesMais(m, n))));
-  const C = S.d.clientes, fila = filaDoDia(), atras = fila.filter((c) => situacao(c) === 'atrasado').length;
+  const C = ativos(), fila = filaDoDia(), atras = fila.filter((c) => situacao(c) === 'atrasado').length;
   const fechados = C.filter(fiel).length, neg = C.filter((c) => fiel(c) || c.etapa === 'Em negociação' || c.etapa === 'VOLL').length, cont = C.filter((c) => c.ultimoContato || fiel(c)).length;
   const passos = [['Na base', C.length], ['Contatados', cont], ['Em negociação', neg], ['Fechados', fechados]];
   const convs = porGrupo(vendasDe(m), (v) => v.convenio).slice(0, 5);
   return `<div class="pilha">${saudacao(fila.length, atras)}
   ${atras ? `<div class="aviso-alerta linha entre"><span class="linha">${ico('alerta')}<b>${plural(atras, 'retorno em atraso', 'retornos em atraso')}</b> São conversas já prometidas.</span><button class="btn perigo" data-a="verAtrasados">Resolver agora</button></div>` : ''}
   <div class="kpis">
-    ${kpi('Conversão da base', Math.round(fechados / C.length * 100) + '%', `${fechados} fechados de ${C.length} clientes`, { conta: `data-n="${fechados / C.length * 100}" data-f="pct"` })}
+    ${kpi('Conversão da base', Math.round(fechados / (C.length || 1) * 100) + '%', `${fechados} fechados de ${C.length} clientes`, { conta: `data-n="${fechados / (C.length || 1) * 100}" data-f="pct"` })}
     ${kpi('Volume no mês', brl(vol), variacao(vol, ant), { conta: `data-n="${vol}" data-f="brl"`, graf: miniGrafico(hist) })}
     ${kpi('Fila de hoje', fila.length, atras ? plural(atras, 'atrasado', 'atrasados') : 'Nenhum atrasado', { conta: `data-n="${fila.length}" data-f="int"` })}
     ${kpiComissao(m)}
   </div>
   <div class="duas">
     <section class="card"><div class="linha entre" style="margin-bottom:12px"><h2>Evolução e meta de ${nomeMes(m)}</h2><span class="peq fraco num">${brl(vol)}${meta ? ' de ' + brl(meta) : ''}</span></div>${evolucao(m, meta)}</section>
-    <section class="card"><h2 style="margin-bottom:12px">Funil</h2><div class="funil">${passos.map(([n, v], i) => `${i ? `<div class="taxa">${passos[i - 1][1] ? Math.round(v / passos[i - 1][1] * 100) : 0}% avançam</div>` : ''}<div class="passo"><span class="peq">${n}</span><div class="barra"><i style="width:${v / C.length * 100}%"></i></div><b class="num">${v}</b></div>`).join('')}</div></section>
+    <section class="card"><h2 style="margin-bottom:12px">Funil</h2><div class="funil">${passos.map(([n, v], i) => `${i ? `<div class="taxa">${passos[i - 1][1] ? Math.round(v / passos[i - 1][1] * 100) : 0}% avançam</div>` : ''}<div class="passo"><span class="peq">${n}</span><div class="barra"><i style="width:${v / (C.length || 1) * 100}%"></i></div><b class="num">${v}</b></div>`).join('')}</div></section>
     <section class="card"><h2 style="margin-bottom:12px">Desempenho por convênio no mês</h2>${convs.length ? `<div class="pilha" style="gap:12px">${convs.map((g) => `<div><div class="linha entre peq"><span>${esc(lugarVenda(g.k) || g.k)}</span><b class="num">${brl(g.valor)}</b></div><div class="barra"><i style="width:${g.valor / convs[0].valor * 100}%"></i></div></div>`).join('')}</div>` : '<p class="fraco">Nenhuma venda neste mês ainda. Registre um fechamento pela ficha do cliente.</p>'}</section>
     <section class="card pilha" style="align-content:start"><div><h2 style="margin-bottom:8px">Meta do mês</h2>${barraMeta(vol, meta)}</div><div><h2 style="margin-bottom:8px">Ações rápidas</h2><div class="linha"><button class="btn principal" data-a="aba" data-v="dia">Abrir Meu dia</button><button class="btn" data-a="novoCliente">Novo cliente</button>${btnAba('metas', 'Ver vendas')}</div></div></section>
   </div>
   <section class="card sugestao linha entre"><p class="peq fraco">Achou um erro ou tem uma ideia? A mensagem vai para o WhatsApp do Jonas.</p><button class="btn peq" data-a="relatar">Contar</button></section></div>`;
 };
-const saudacao = (n, atras) => { const h = new Date().getHours(); return `<div><h2 style="font-size:18px">${h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite'}${pref.nome ? ', ' + esc(pref.nome.split(' ')[0]) : ''}.</h2><p class="fraco">${n ? `${plural(n, 'cliente espera', 'clientes esperam')} você hoje${atras ? `, ${atras} em atraso` : ''}.` : 'Nada pendente na fila de hoje.'}</p></div>`; };
+const saudacao = (n, atras) => { return `<div><h2 style="font-size:18px">${cumprimento()}${pref.nome ? ', ' + esc(pref.nome.split(' ')[0]) : ''}.</h2><p class="fraco">${n ? `${plural(n, 'cliente espera', 'clientes esperam')} você hoje${atras ? `, ${atras} em atraso` : ''}.` : 'Nada pendente na fila de hoje.'}</p></div>`; };
 const barraMeta = (v, meta) => { if (!meta) return '<p class="peq fraco">Meta ainda não lida da planilha.</p>'; const p = Math.round(v / meta * 100); return `<div class="linha entre peq"><span>${p}% da meta</span><span class="num">${v < meta ? `faltam ${brl(meta - v)}` : 'meta batida'}</span></div><div class="barra" role="img" aria-label="${p}% da meta"><i style="width:${Math.min(100, p)}%"></i></div>`; };
 function evolucao(m, meta) {
   const ult = new Date(+m.slice(0, 4), +m.slice(5), 0).getDate(), ate = m === mesAtual() ? +hoje().slice(8) : ult, pts = [[0, 0]];
@@ -911,9 +963,9 @@ function evolucao(m, meta) {
 const listaDoDia = () => { const L = S.f.diaLista; return L ? elegiveis().filter((c) => L === '#todos' || c.convenio === L).sort(porDia) : filaDoDia(); };
 function filtrarDia(lista) { const f = S.f, l = lista.filter((c) => (!f.diaMun || c.municipio === f.diaMun) && (!f.diaSit || situacao(c) === f.diaSit)); return f.diaOrd === 'urgencia' ? l : l.sort(ORDENAR[f.diaOrd][1]); }
 telas.dia = () => {
-  const f = S.f, todos = listaDoDia(), feitos = S.d.clientes.filter((c) => situacao(c) === 'feito' && (!S.chip || chipDe(c) === S.chip) && (!f.diaLista || f.diaLista === '#todos' || c.convenio === f.diaLista)), total = todos.length + feitos.length;
+  const f = S.f, todos = listaDoDia(), feitos = ativos().filter((c) => situacao(c) === 'feito' && (!S.chip || chipDe(c) === S.chip) && (!f.diaLista || f.diaLista === '#todos' || c.convenio === f.diaLista)), total = todos.length + feitos.length;
   const lista = filtrarDia(todos), sobra = f.diaLista ? 0 : elegiveis().length - todos.length;
-  const semTel = S.d.clientes.filter((c) => !fiel(c) && !emQuarentena(c) && !telAtual(c)).length;
+  const semTel = ativos().filter((c) => !fiel(c) && !emQuarentena(c) && !telAtual(c)).length;
   return `<div class="pilha">
   <div class="kpis">
     ${kpi('Progresso do dia', `${feitos.length} de ${total}`, 'clientes atendidos hoje', { graf: `<div class="barra" style="margin-top:8px"><i style="width:${total ? feitos.length / total * 100 : 0}%"></i></div>` })}
@@ -922,6 +974,7 @@ telas.dia = () => {
     ${kpi('Potencial na fila', brl(todos.reduce((a, c) => a + c.valor, 0)), 'soma do valor disponível estimado')}
   </div>
   <div class="barra-dia">${contadorChips()}<div class="filtros">${filtro('diaLista', 'Lista', [['', 'Recomendadas'], ['#todos', 'Todos'], ...listaConvenios(f.diaLista)], f.diaLista)}${filtro('diaMun', 'Município', municipios(), f.diaMun)}${filtro('diaSit', 'Situação', [['', 'Todas'], ...ORDEM.slice(0, 5).map((s) => [s, SITUACOES[s]])], f.diaSit)}${filtro('diaOrd', 'Ordenar', Object.entries(ORDENAR).map(([k, v]) => [k, v[0]]), f.diaOrd)}</div>${lista.length ? '<button type="button" class="btn principal" id="btnFoco" data-a="foco">Modo Foco</button>' : ''}</div>
+  ${pendentesRevisao().length ? `<p class="nota">${plural(pendentesRevisao().length, 'contato de outro dia está', 'contatos de outros dias estão')} sem resultado. <button class="btn peq" data-a="revisar">Revisar agora</button></p>` : ''}
   ${sobra ? `<p class="nota">${plural(sobra, 'cliente fica', 'clientes ficam')} para os próximos dias, pelo limite de ${COTA_CHIP} por chip. Para ver, escolha “Todos” em Lista.</p>` : ''}
   ${semTel ? `<p class="nota">${plural(semTel, 'cliente ficou', 'clientes ficaram')} fora da fila por não ter telefone válido. <button class="btn peq" data-a="verSemTelefone">Ver na base</button></p>` : ''}
   ${lista.length ? `<div class="faixas" id="lista">${lista.slice(0, S.lim).map((c) => cartaoDia(c)).join('')}</div>${maisItens(lista.length, S.lim)}`
@@ -933,10 +986,10 @@ telas.dia = () => {
 const RASCUNHO = '#foco [data-rasc]', semCr = (v) => v.replace(/\r\n?/g, '\n');
 const mexido = (el) => semCr(el.value) !== semCr(el.defaultValue);
 function abrirFoco(id) {
-  const lista = filtrarDia(listaDoDia()).map((c) => c.id), ids = !id || lista.includes(id) ? lista : S.d.clientes.filter((c) => situacao(c) === 'feito').map((c) => c.id);
+  const base = S.aba === 'base', lista = (base ? filtrarBase() : filtrarDia(listaDoDia())).map((c) => c.id), ids = !id || lista.includes(id) ? lista : ativos().filter((c) => situacao(c) === 'feito').map((c) => c.id);
   if (id && !ids.includes(id)) ids.unshift(id);
   if (!ids.length) return;
-  S.foco = { ids, i: Math.max(0, ids.indexOf(id)), aba: 'simulacao' };
+  S.foco = { ids, i: Math.max(0, ids.indexOf(id)), aba: 'margens', base };
   desenharFoco(); const d = $('#foco'); if (!d.open) d.showModal(); d.append($('#avisos')); $('#focoTitulo').focus();
 }
 // Trocar o chip ou o status redesenha a janela: o que está digitado e a rolagem ficam como estavam.
@@ -947,41 +1000,53 @@ function desenharFoco() {
   for (const [id, v] of digitado) if ($('#' + id)) $('#' + id).value = v;
   $('.foco-meio').scrollTop = y || 0; if (d.open) ((foco && $('#' + foco)) || $('#focoTitulo')).focus({ preventScroll: true });
 }
+const potencial = (margem, cartao) => { const min = S.d.config.parcelaMinima, a = margem >= min, b = cartao >= min; return a || b ? `★ Cliente potencial: tem margem ${a && b ? 'nos dois produtos' : a ? 'consignável' : 'no cartão benefício'}` : ''; };
 function htmlFoco(c, F) {
-  const t = c.telefones[c.principal], sim = F.aba === 'simulacao', b = (acao, texto, extra = '', id = acao) => `<button type="button" class="btn ${extra}" id="${id}" data-a="${acao}" data-id="${esc(c.id)}">${texto}</button>`;
+  const t = c.telefones[c.principal], marg = F.aba === 'margens', sim = c.simulacao || { parcela: c.margem, prazo: PRAZO_PADRAO, taxa: TAXA_PADRAO }, pot = potencial(c.margem, c.margemCartao), b = (acao, texto, extra = '', id = acao) => `<button type="button" class="btn ${extra}" id="${id}" data-a="${acao}" data-id="${esc(c.id)}">${texto}</button>`;
+  const campo = (id, rotulo, valor, i = '') => `<label class="campo">${rotulo}<input id="${id}" data-rasc ${i && `data-i="${i}"`} inputmode="decimal" autocomplete="off" value="${esc(valor)}"></label>`;
   return `<div class="foco-topo">${contadorChips('focoChips')}<div class="foco-nav"><button type="button" class="btn icone" id="focoVolta" data-a="focoIr" data-v="-1" aria-label="Cliente anterior" title="Anterior" ${F.i ? '' : 'disabled'}>${ico('voltar')}</button><b class="num" id="focoConta" aria-live="polite">${F.i + 1} de ${F.ids.length}</b><button type="button" class="btn icone" id="focoPula" data-a="focoIr" data-v="1" aria-label="Próximo cliente, sem concluir" title="Próximo, sem concluir" ${F.i + 1 < F.ids.length ? '' : 'disabled'}>${ico('avancar')}</button></div><button type="button" class="btn icone" id="focoSair" data-a="focoSair" aria-label="Sair do Modo Foco" title="Sair (Esc)">${ico('x')}</button></div>
-  <div class="foco-meio"><header class="foco-quem"><div class="linha entre" style="flex-wrap:nowrap;align-items:flex-start"><div style="min-width:0"><h1 id="focoTitulo" tabindex="-1">${esc(c.nome)}</h1><p class="peq fraco">${esc(convenioTxt(c))} · ${esc(c.etapa)}<br>CPF ${cpfMasc(c.cpf)} · Matrícula ${esc(c.matricula || '—')}</p>${avisoConvenio(c)}</div>${b('copiarDados', ico('copiar') + 'Copiar dados', 'peq', 'focoCopiar')}</div>
-    <div class="faixa-datas"><span>Último contato: <span class="num">${dataBr(c.ultimoContato)}</span></span><span>${retornoTxt(c)}</span>${selo(c)}${fiel(c) ? '<span class="selo">Pedir indicação</span>' : ''}</div>${avisoRepetido(c)}</header>
-  <div class="foco-duas"><section><h2>Ação de contato</h2><label class="campo">Chip<select id="fcChip" data-m="chip" data-id="${c.id}">${opcoesChip(c)}</select></label>
-      ${t ? `<div class="campos"><label class="campo">Telefone<select id="fcTel" data-m="principal" data-id="${c.id}">${c.telefones.map((x, i) => `<option value="${i}" ${i === c.principal ? 'selected' : ''} ${telUtil(x) ? '' : 'disabled'}>${telBr(x.numero)}</option>`).join('')}</select></label><label class="campo">Status do telefone<select id="fcStatus" data-m="statusTel" data-id="${c.id}" data-n="${c.principal}">${opcoes(Object.entries(STATUS), t.status)}</select></label></div>` : '<p class="fraco">Nenhum telefone cadastrado.</p>'}
+  <div class="foco-meio"><header class="foco-quem"><h1 id="focoTitulo" tabindex="-1">${esc(c.nome)}</h1>
+    <div class="linha peq fraco"><span>${esc(convenioTxt(c))} · CPF ${cpfMasc(c.cpf)}${c.matricula ? ` · Matrícula ${esc(c.matricula)}` : ''}</span>${b('copiarDados', ico('copiar') + 'Copiar dados', 'peq quieto', 'focoCopiar')}${b('copiarCpf', ico('copiar') + 'Copiar CPF', 'peq quieto', 'focoCopiarCpf')}${b('focoFicha', 'Ficha completa', 'peq quieto')}</div>
+    <label class="etapa-foco">Etapa:<select id="fcEtapa" data-m="etapa" data-id="${c.id}">${opcoes([...new Set([...ETAPAS, c.etapa])].map((e) => [e, etapaTxt(e)]), c.etapa)}</select></label>
+    <div class="linha peq"><span class="fraco">Último contato: <span class="num">${dataBr(c.ultimoContato)}</span></span><span>${retornoTxt(c)}</span>${selo(c)}${fiel(c) ? '<span class="selo">Pedir indicação</span>' : ''}</div>${avisoConvenio(c)}${avisoRepetido(c)}</header>
+  <div class="foco-duas"><section aria-label="Ação de contato"><div class="campos tres"><label class="campo">Chip<select id="fcChip" data-m="chip" data-id="${c.id}">${opcoesChip(c)}</select></label>
+      ${t ? `<label class="campo">Telefone<select id="fcTel" data-m="principal" data-id="${c.id}">${c.telefones.map((x, i) => `<option value="${i}" ${i === c.principal ? 'selected' : ''} ${telUtil(x) ? '' : 'disabled'}>${telBr(x.numero)}</option>`).join('')}</select></label><label class="campo">Status<select id="fcStatus" data-m="statusTel" data-id="${c.id}" data-n="${c.principal}">${opcoes(Object.entries(STATUS), t.status)}</select></label>` : '<p class="fraco">Nenhum telefone cadastrado.</p>'}</div>
       <label class="campo">Mensagem<textarea id="fcTexto" data-rasc rows="4">${esc(textoDoDia(c))}</textarea></label>
-      ${b('focoZap', 'Enviar WhatsApp', 'principal')}${b('focoPortal', ico('portal') + 'Abrir portal e copiar CPF')}
-      ${telAtual(c) ? `<h3>Resultado do contato</h3>${resultado(c)}` : ''}</section>
-    <section><h2>Dados de simulação</h2><div class="segmento" role="group" aria-label="Tipo de dado"><button type="button" id="fcAba1" data-a="focoAba" data-v="simulacao" aria-pressed="${sim}">Simulação</button><button type="button" id="fcAba2" data-a="focoAba" data-v="cartao" aria-pressed="${!sim}">Cartão & Refin</button></div>
-      <div class="pilha" style="gap:12px" data-painel="simulacao" ${sim ? '' : 'hidden'}><label class="campo">Colar simulação<textarea id="fcColar" data-rasc data-i="focoColar" rows="3" placeholder="Cole aqui o texto do banco"></textarea></label><p class="peq fraco" id="fcResumo" role="status">O texto não é guardado: ele só preenche os campos abaixo.</p>
-        <div class="campos"><label class="campo">Valor disponível<input id="fcValor" data-rasc inputmode="decimal" autocomplete="off" value="${brl(c.valor, 2)}"></label><label class="campo">Margem consignável<input id="fcMargem" data-rasc inputmode="decimal" autocomplete="off" value="${brl(c.margem, 2)}"></label></div></div>
-      <div class="pilha" style="gap:12px" data-painel="cartao" ${sim ? 'hidden' : ''}><label class="campo">Margem cartão<input id="fcCartao" data-rasc inputmode="decimal" autocomplete="off" value="${brl(c.margemCartao, 2)}"></label><p class="peq"><b>Refin com taxa baixa:</b> ${situacaoCampanha(S.d.config.campanha)}</p><p class="peq fraco">O refin não tem campo próprio. Anote em Observações.</p></div>
-      <label class="campo">Observações<textarea id="fcNota" data-rasc rows="2">${esc(c.anotacao)}</textarea></label><div>${b('focoSalvar', 'Salvar ficha')}</div></section></div></div>
-  <footer class="foco-pe"><label><span class="so-leitor">Data do retorno</span><input type="date" id="fcData" data-rasc value="${c.proximoRetorno}" min="${hoje()}"></label>${b('focoRemarcar', 'Remarcar')}${emQuarentena(c) ? b('sairQuarentena', 'Tirar da quarentena', '', 'focoTira') : b('focoQuarentena', `Quarentena (${QUARENTENA_DIAS} dias)`)}${b('focoFeito', ico('certo') + 'Marcar como feito e ir ao próximo', 'forte')}</footer>`;
+      ${b('focoZap', 'Enviar WhatsApp', 'principal')}
+      ${telAtual(c) ? resultado(c) : ''}${b('focoPortal', 'Abrir portal e copiar CPF' + ico('portal'), 'quieto')}</section>
+    <section aria-label="Margens e simulação"><div class="segmento" role="group" aria-label="Tipo de dado"><button type="button" id="fcAba1" data-a="focoAba" data-v="margens" aria-pressed="${marg}">Margens</button><button type="button" id="fcAba2" data-a="focoAba" data-v="simulacao" aria-pressed="${!marg}">Simulação</button></div>
+      <div class="painel" data-painel="margens" ${marg ? '' : 'hidden'}><div class="campos">${campo('fcMargem', 'Margem consignável', brl(c.margem, 2), 'focoMargem')}${campo('fcCartao', 'Margem cartão benefício', brl(c.margemCartao, 2), 'focoMargem')}</div>
+        <p class="potencial" id="fcPotencial" role="status" ${pot ? '' : 'hidden'}>${pot}</p>
+        <label class="campo">Observações<textarea id="fcNota" data-rasc rows="2">${esc(c.anotacao)}</textarea></label><div>${b('focoSalvar', 'Salvar ficha')}</div></div>
+      <div class="painel" data-painel="simulacao" ${marg ? 'hidden' : ''}><label class="campo">Colar simulação<textarea id="fcColar" data-rasc data-i="focoColar" rows="2" placeholder="Cole aqui o texto do banco"></textarea></label><p class="peq fraco" id="fcResumo" role="status">O texto não é guardado: ele só preenche os campos abaixo.</p>
+        <div class="campos tres">${campo('fcParcela', 'Parcela', brl(sim.parcela, 2), 'focoSimular')}${campo('fcPrazo', 'Prazo (meses)', sim.prazo, 'focoSimular')}${campo('fcTaxa', 'Taxa (% ao mês)', String(sim.taxa).replace('.', ','), 'focoSimular')}</div>
+        <div class="campos">${campo('fcValor', 'Valor estimado', brl(c.valor || valorPresente(sim.parcela, sim.taxa, sim.prazo), 2))}${b('focoSalvarSim', 'Salvar simulação', 'no-fim')}</div>
+        <p class="peq fraco">${c.simulacao ? '' : 'Ainda não há simulação salva. '}Refin com taxa baixa: ${situacaoCampanha(S.d.config.campanha)} Outros dados de refin: anote em Observações.</p></div></section></div></div>
+  <footer class="foco-pe"><label><span class="so-leitor">Data do retorno</span><input type="date" id="fcData" data-rasc value="${c.proximoRetorno}" min="${hoje()}"></label>${b('focoRemarcar', 'Remarcar')}${emQuarentena(c) ? b('sairQuarentena', 'Tirar da quarentena', '', 'focoTira') : b('focoQuarentena', `Quarentena (${prazo('QUARENTENA')} dias)`)}${b('focoFeito', ico('certo') + 'Marcar como feito e ir ao próximo', 'forte')}</footer>`;
 }
 // Verdadeiro se pode sair deste cliente: nada digitado, ou a pessoa aceitou descartar.
 const focoLivre = async () => !$$(RASCUNHO).some(mexido) || confirmar({ titulo: 'Descartar o que você digitou?', texto: 'Há texto ou valor que não foi salvo neste cliente.', botao: 'Descartar' });
-function focoMudar(i) { S.foco.i = i; S.foco.aba = 'simulacao'; desenharFoco(); $('#focoTitulo')?.focus(); }
+function focoMudar(i) { S.foco.i = i; S.foco.aba = 'margens'; desenharFoco(); $('#focoTitulo')?.focus(); }
 // Próximo que ainda está na vez, para a frente; no fim da lista, fecha.
 function focoProximo() {
-  const F = S.foco; for (let i = F.i + 1; i < F.ids.length; i++) { const c = cliente(F.ids[i]); if (c && naFila(c)) return focoMudar(i); }
-  $('#foco').close(); avisar('Fim da lista. Quem você pulou continua no Meu dia.');
+  const F = S.foco; for (let i = F.i + 1; i < F.ids.length; i++) { const c = cliente(F.ids[i]); if (c && (F.base ? !noArquivo(c) && !emQuarentena(c) && c.feitoEm !== hoje() : naFila(c))) return focoMudar(i); }
+  $('#foco').close(); avisar(F.base ? 'Fim da lista.' : 'Fim da lista. Quem você pulou continua no Meu dia.');
 }
 async function focoFechar() { if ($('#confirma').open) return; if (await focoLivre()) $('#foco').close(); }
+const limparRascunho = (...ids) => ids.forEach((x) => { $(x).value = $(x).defaultValue; }); // já estão no cliente
+function valorRuim(ids) {
+  const x = ids.find((i) => $(i).value.trim() && !/^[^\d-]*\d[\d.,]*\s*$/.test($(i).value)); if (!x) return false;
+  $(x).focus(); avisar('Confira o valor digitado. Exemplo: 1.250,00.', { erro: true }); return true;
+}
 // Lê só valores com nome ao lado ("valor liberado", "margem", "parcela", "96x"); o que não reconhece, não inventa.
 function lerSimulacao(texto) {
   const x = semAcento(texto).replace(/\u00a0/g, ' '), D = '(?:r\\$\\s*(\\d[\\d.,]*)|(\\d[\\d.]*,\\d{2}))(?!\\s*%|\\d)', acha = (re) => { const m = x.match(new RegExp(re)); return m ? numero((m[1] || m[2]).replace(/[.,]+$/, '')) : 0; }, n = (re) => { const m = x.match(re); return m ? numero(m[1]) : 0; };
   return { valor: acha('(?:valor (?:disponivel|liberado|liquido)|disponivel|liberado|troco)[^\\d\\n]{0,25}?' + D), margem: acha('(?:margem(?! (?:do |de )?cartao)|parcela\\b)[^\\d\\n]{0,25}?' + D) || acha('\\d{2,3}\\s*x\\s*(?:de\\s*)?' + D), prazo: n(/(\d{2,3})\s*(?:x\b|meses|parcelas)/) || n(/prazo[^\d\n]{0,10}(\d{2,3})\b/), taxa: n(/taxa[^\d\n]{0,20}(\d+(?:[.,]\d+)?)\s*%/) };
 }
 
-function filtrarBase() {
+function filtrarBase(sit = S.f.baseSit) {
   const f = S.f, q = semAcento(f.busca).trim(), dig = q.replace(/\D/g, '');
-  return S.d.clientes.filter((c) => doChip(c) && (!f.baseMun || c.municipio === f.baseMun) && (!f.baseConv || c.convenio === f.baseConv)
+  return (sit === '#arquivo' ? S.d.clientes.filter(noArquivo) : ativos()).filter((c) => doChip(c) && (!sit || sit === '#arquivo' || situacaoBase(c) === sit) && (!f.baseMun || c.municipio === f.baseMun) && (!f.baseConv || c.convenio === f.baseConv)
     && (!f.baseEtapa || (f.baseEtapa === '#quarentena' ? emQuarentena(c) : f.baseEtapa === '#semtel' ? !telAtual(c) : f.baseEtapa === '#repetido' ? repetidos(c).length : c.etapa === f.baseEtapa))
     && (!q || semAcento(`${c.nome} ${c.convenio} ${c.municipio} ${c.matricula}`).includes(q) || (dig.length > 2 && dig.length === q.replace(/[.\-() ]/g, '').length && (c.cpf.includes(dig) || c.telefones.some((t) => t.numero.includes(dig)))))
   ).sort(ORDENAR[f.baseOrd][1]);
@@ -989,23 +1054,23 @@ function filtrarBase() {
 telas.base = () => {
   const f = S.f;
   if (!S.d.clientes.length) return vazio('Nenhum cliente na base', 'Cadastre o primeiro cliente para começar.', '<button class="btn principal" data-a="novoCliente">Novo cliente</button>');
-  const lista = filtrarBase(), parte = lista.slice(0, S.lim);
+  const lista = filtrarBase(), parte = lista.slice(0, S.lim), guardados = f.busca && f.baseSit !== '#arquivo' ? filtrarBase('#arquivo').length : 0;
   return `<div class="pilha"><div class="filtros">
     ${filtro('baseMun', 'Município', municipios(), f.baseMun)}${filtro('baseConv', 'Convênio', [['', 'Todos'], ...listaConvenios(f.baseConv)], f.baseConv)}
-    ${filtro('baseEtapa', 'Etapa', [['', 'Todas'], ...ETAPAS.map((e) => [e, e]), ['#quarentena', 'Em quarentena'], ['#semtel', 'Sem telefone válido'], ['#repetido', 'Telefone repetido']], f.baseEtapa)}
-    ${filtro('baseOrd', 'Ordenar', Object.entries(ORDENAR).map(([k, v]) => [k, v[0]]), f.baseOrd)}
+    ${filtro('baseEtapa', 'Etapa', [['', 'Todas'], ...ETAPAS.filter((e) => !NO_ARQUIVO.includes(e)).map((e) => [e, etapaTxt(e)]), ['#quarentena', 'Em quarentena'], ['#semtel', 'Sem telefone válido'], ['#repetido', 'Telefone repetido']], f.baseEtapa)}
+    ${filtro('baseSit', 'Situação', [['', 'Todas'], ...Object.entries(SIT_BASE), ['#arquivo', 'Arquivados']], f.baseSit)}${filtro('baseOrd', 'Ordenar', Object.entries(ORDENAR).map(([k, v]) => [k, v[0]]), f.baseOrd)}
     <div class="linha" role="group" aria-label="Forma de ver"><button class="btn icone" id="vCards" data-a="visao" data-v="cards" aria-pressed="${f.visao === 'cards'}" aria-label="Ver em cards" title="Cards">${ico('grade')}</button><button class="btn icone" id="vTabela" data-a="visao" data-v="tabela" aria-pressed="${f.visao === 'tabela'}" aria-label="Ver em tabela" title="Tabela">${ico('tabela')}</button></div></div>
-  <p class="peq fraco" aria-live="polite">${plural(lista.length, 'cliente', 'clientes')}${f.busca ? ` para “${esc(f.busca)}”` : ''}</p>
+  <p class="peq fraco" aria-live="polite">${plural(lista.length, 'cliente', 'clientes')}${f.busca ? ` para “${esc(f.busca)}”` : ''}${guardados ? `. No arquivo: ${guardados}. <button class="btn peq" data-a="verArquivo">Ver arquivados</button>` : ''}</p>
   ${!lista.length ? vazio('Nenhum cliente encontrado', 'Confira a escrita ou limpe a busca e os filtros.', '<button class="btn principal" data-a="limparFiltros">Limpar tudo</button>')
     : f.visao === 'cards' ? `<div class="grade" id="lista">${parte.map((c) => cartao(c)).join('')}</div>`
-    : `<div class="card rolagem" style="padding:4px 8px"><table><thead><tr><th>Cliente</th><th>CPF</th><th>Convênio</th><th>Etapa</th><th>Telefones</th><th>Retorno</th><th>Situação</th><th class="dir">Disponível</th></tr></thead><tbody>${parte.map((c) => `<tr data-cartao="${c.id}"><td><button class="abre" style="font-size:14px" data-a="abrir" data-id="${c.id}">${esc(c.nome)}</button></td><td class="num">${cpfMasc(c.cpf)}</td><td>${esc(convenioTxt(c))}${avisoConvenio(c)}</td><td>${esc(c.etapa)}</td><td>${telResumo(c)}</td><td class="num">${dataBr(c.proximoRetorno)}</td><td>${selo(c)}</td><td class="dir">${brl(c.valor)}</td></tr>`).join('')}</tbody></table></div>`}
+    : `<div class="card rolagem" style="padding:4px 8px"><table><thead><tr><th>Cliente</th><th>CPF</th><th>Convênio</th><th>Etapa</th><th>Telefones</th><th>Retorno</th><th>Situação</th><th class="dir">Disponível</th></tr></thead><tbody>${parte.map((c) => `<tr data-cartao="${c.id}"><td><button class="abre" style="font-size:14px" data-a="abrir" data-id="${c.id}">${esc(c.nome)}</button></td><td class="num">${cpfMasc(c.cpf)}</td><td>${esc(convenioTxt(c))}${avisoConvenio(c)}</td><td>${esc(etapaTxt(c.etapa))}</td><td>${telResumo(c)}</td><td class="num">${dataBr(c.proximoRetorno)}</td><td>${seloBase(c)}</td><td class="dir">${brl(c.valor)}</td></tr>`).join('')}</tbody></table></div>`}
   ${maisItens(lista.length, S.lim)}</div>`;
 };
 
 telas.fidel = () => {
   const mes = vendasDe(mesAtual()), ultima = (c) => S.d.vendas.filter((v) => v.clienteId === c.id).sort((a, b) => b.data.localeCompare(a.data))[0];
-  const lista = S.d.clientes.filter((c) => fiel(c) && doChip(c)).map((c) => ({ c, v: ultima(c) })).sort((a, b) => (b.v?.data || '').localeCompare(a.v?.data || ''));
-  const espera = MODELOS.FIDELIZADOS.dias;
+  const lista = ativos().filter((c) => fiel(c) && doChip(c)).map((c) => ({ c, v: ultima(c) })).sort((a, b) => (b.v?.data || '').localeCompare(a.v?.data || ''));
+  const espera = prazo('FIDELIZADOS');
   return `<div class="pilha"><div class="kpis">${kpi('Fechados no mês', mes.length, 'contratos em ' + nomeMes(mesAtual()))}${kpi('Volume fechado', brl(soma(mes)), 'no mês')}${kpi('Indicações recebidas', S.d.clientes.reduce((a, c) => a + c.indicacoes, 0), 'desde o começo')}</div>
   ${lista.length ? `<div class="faixas" id="lista">${lista.slice(0, S.lim).map(({ c, v }) => {
     const dias = v ? diasEntre(v.data, hoje()) : null, pedido = c.pediuEm && diasEntre(c.pediuEm, hoje()) < espera;
@@ -1019,18 +1084,19 @@ telas.fidel = () => {
 telas.metas = () => {
   const m = S.f.mes || mesAtual(), lista = vendasDe(m), vol = soma(lista), meta = metaDe(m), pct = comissaoDe(m).taxa || 0, grupos = porGrupo(lista, (v) => v.convenio);
   const meses = [...new Set([mesAtual(), ...S.d.vendas.map((v) => v.data.slice(0, 7))])].sort().reverse().map((x) => [x, nomeMes(x)]);
-  return `<div class="pilha"><div class="filtros">${filtro('mes', 'Mês', meses, m)}</div>
+  return `<div class="pilha"><div class="filtros">${filtro('mes', 'Mês', meses, m)}<div><button class="btn" data-a="importarVendas">Importar vendas</button></div></div>
   <div class="kpis">${kpi('Meta bruta', meta ? brl(meta) : '—', '', { graf: `<div style="margin-top:4px">${barraMeta(vol, meta)}</div>` })}${kpi('Volume fechado', brl(vol), plural(lista.length, 'contrato', 'contratos'))}${kpiComissao(m)}</div>
   <div class="duas"><section class="card"><h2 style="margin-bottom:8px">Fechamentos por convênio e município</h2>${grupos.length ? `<div class="rolagem"><table><thead><tr><th>Convênio</th><th>Município</th><th class="dir">Contratos</th><th class="dir">Volume</th></tr></thead><tbody>${grupos.map((g) => `<tr><td>${esc(g.k)}</td><td>${esc(lugarVenda(g.k) || '—')}</td><td class="dir">${g.n}</td><td class="dir">${brl(g.valor)}</td></tr>`).join('')}</tbody><tfoot><tr><td colspan="2">Total</td><td class="dir">${lista.length}</td><td class="dir">${brl(vol)}</td></tr></tfoot></table></div>` : vazio('Nenhuma venda neste mês', 'Registre o fechamento pela ficha do cliente.', btnAba('base', 'Abrir a base'))}</section>
   <section class="card pilha" style="align-content:start"><h2>Simulador de comissão</h2><div class="campos"><label class="campo">Volume (R$)<input id="simVol" data-i="simComissao" inputmode="decimal" value="${Math.round(vol)}"></label><label class="campo">Comissão (%)<input id="simPct" data-i="simComissao" inputmode="decimal" value="${String(pct).replace('.', ',')}"></label></div><p>Estimativa: <b class="valor-grande" id="simRes" aria-live="polite">${brl(vol * pct / 100, 2)}</b></p><p class="peq fraco">Só uma conta rápida. A comissão de verdade é calculada pela planilha, conforme a meta.</p>${btnAba('config', 'Mudar meta')}</section></div></div>`;
 };
 
+const previaMsg = (t) => preencher(t, { simulacao: {}, ...(S.d.clientes[0] || { nome: 'Cliente', convenio: 'seu convênio', municipio: '' }), ...(S.d.clientes[0]?.simulacao ? {} : { simulacao: {}, valor: 5000 }) });
 telas.msg = () => {
-  const k = S.f.modelo || 'NOVO', exemplo = S.d.clientes[0] || { nome: 'Cliente', convenio: 'seu convênio', municipio: '' };
+  const k = S.f.modelo || 'NOVO';
   return `<div class="duas"><section class="card pilha"><div class="linha" role="group" aria-label="Modelos">${Object.entries(MODELOS).map(([x, m]) => `<button class="btn peq" id="mod-${x}" data-a="modelo" data-v="${x}" aria-pressed="${x === k}">${m.nome}</button>`).join('')}</div>
-  ${S.d.config.mensagens[k].map((t, i) => `<div class="pilha" style="gap:8px"><label class="campo">${MODELOS[k].nome}, variação ${i + 1}<textarea id="txt${i}" data-i="previa" data-n="${i}" rows="4">${esc(t)}</textarea></label><div class="linha peq"><span class="fraco">Inserir:</span>${['nome', 'convenio', 'municipio', 'consultor'].map((v) => `<button class="btn peq" data-a="variavel" data-n="${i}" data-v="${v}">{${v}}</button>`).join('')}</div><p class="nota previa"><b>Como chega:</b> <span id="prev${i}">${esc(preencher(t, exemplo))}</span></p></div>`).join('')}
+  ${S.d.config.mensagens[k].map((t, i) => `<div class="pilha" style="gap:8px"><label class="campo">${MODELOS[k].nome}, variação ${i + 1}<textarea id="txt${i}" data-i="previa" data-n="${i}" rows="4">${esc(t)}</textarea></label><div class="linha peq"><span class="fraco">Inserir:</span>${VARIAVEIS.map((v) => `<button class="btn peq" data-a="variavel" data-n="${i}" data-v="${v}">{${v}}</button>`).join('')}</div><p class="nota previa"><b>Como chega:</b> <span id="prev${i}">${esc(previaMsg(t))}</span></p></div>`).join('')}
   <button class="btn principal" style="justify-self:start" data-a="salvarMensagens">Salvar mensagens</button></section>
-  <section class="card pilha" style="align-content:start"><h2>Regras de retorno</h2><table><thead><tr><th>Modelo</th><th class="dir">Voltar em</th></tr></thead><tbody>${Object.values(MODELOS).map((m) => `<tr><td>${m.nome}</td><td class="dir">${plural(m.dias, 'dia', 'dias')}</td></tr>`).join('')}<tr><td>Quarentena, após ${TENTATIVAS_MAX} tentativas sem retorno</td><td class="dir">${QUARENTENA_DIAS} dias</td></tr></tbody></table><p class="peq fraco">Os prazos são mudados só na planilha.</p></section></div>`;
+  <section class="card pilha" style="align-content:start"><h2>Regras de retorno</h2><p class="peq fraco">Quantos dias esperar depois de cada contato. Novo ou Refinanciamento, depois Follow-up, depois Encerramento. Sem resposta aos três, quarentena.</p><div class="prazos">${Object.entries(PRAZOS).map(([x, [nome]]) => `<label>${nome}<span class="linha"><input id="pz-${x}" data-prazo="${x}" type="number" min="1" max="365" inputmode="numeric" value="${prazo(x)}"> dias</span></label>`).join('')}</div><button class="btn principal" style="justify-self:start" data-a="salvarPrazos">Salvar prazos</button><p class="peq fraco">${dados.demo ? 'Na demonstração, vale só aqui.' : 'Os prazos são gravados na guia MENSAGENS da planilha.'}</p></section></div>`;
 };
 
 telas.config = () => {
@@ -1041,7 +1107,7 @@ telas.config = () => {
     <div class="linha"><span class="avatar" style="width:56px;height:56px;font-size:18px" id="fotoGrande">${fotoHtml()}</span><label class="campo">Foto<input type="file" accept="image/*" data-m="foto" id="arqFoto"></label>${pref.foto ? '<button class="btn peq" data-a="tirarFoto">Tirar foto</button>' : ''}</div>
     <label class="campo">Como chamar você<input id="cfgNome" data-m="nome" value="${esc(pref.nome)}" autocomplete="given-name"></label><div class="campo">Tema${previaTemas()}</div></section>
   <section class="card pilha" style="align-content:start"><div class="linha entre"><h2>Ligação com a planilha</h2><span class="selo">${dados.demo ? 'Demonstração' : 'Conectada'}</span></div>
-    <dl class="dados"><div><dt>Última leitura</dt><dd class="num">${new Date(S.d.lidoEm).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</dd></div><div><dt>Clientes</dt><dd class="num">${S.d.clientes.length}</dd></div></dl>
+    <dl class="dados"><div><dt>Última leitura</dt><dd class="num">${new Date(S.d.lidoEm).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</dd></div><div><dt>Clientes na base</dt><dd class="num">${ativos().length}</dd></div><div><dt>No arquivo</dt><dd class="num">${S.d.clientes.length - ativos().length}</dd></div></dl>
     <p class="nota">${dados.demo ? 'Você está na demonstração. Conecte a planilha de teste para usar os dados dela.' : `Conferência: ${plural(S.d.conf.linhas, 'linha preenchida', 'linhas preenchidas')} em CLIENTES, ${S.d.clientes.length} no site, ${S.d.conf.semDados} de fora por não ter CPF, matrícula nem telefone. Por etapa: ${esc([...new Set(S.d.clientes.map((c) => c.etapa))].map((e) => e + ' ' + S.d.clientes.filter((c) => c.etapa === e).length).join(', '))}.`}</p>
     <button class="btn" style="justify-self:start" data-a="sincronizar" id="btnSinc">${dados.demo ? 'Recomeçar demonstração' : 'Sincronizar agora'}</button><button class="btn" style="justify-self:start" id="btnLigacao" data-a="trocarLigacao">${dados.demo ? 'Conectar à planilha' : 'Trocar link ou chave'}</button><button class="btn perigo" style="justify-self:start" data-a="apagarTudo">Apagar dados deste computador</button></section></div>
   <div class="duas"><section class="card pilha" style="align-content:start"><h2>Campanhas</h2>${comissaoDe(mesAtual()).taxa == null ? '' : `<p class="peq fraco">Comissão do mês: ${pctBr(comissaoDe(mesAtual()).taxa)} (calculada pela meta).</p>`}
@@ -1050,7 +1116,7 @@ telas.config = () => {
   <section class="card pilha"><div class="linha entre"><h2>Convênios e portais</h2><button class="btn principal" data-a="novoConvenio">Novo convênio</button></div>
     <div class="filtros"><label class="campo">Buscar<input id="convBusca" type="search" data-i="convBusca" value="${esc(f.convBusca)}"></label>${filtro('convMun', 'Município', [['', 'Todos'], ...[...new Set(S.d.convenios.map((v) => v.municipio).filter(Boolean))].sort().map((x) => [x, x])], f.convMun)}${filtro('convStatus', 'Status', [['', 'Todos'], ...STATUS_CONV.map((x) => [x, titulo(x)])], f.convStatus)}</div>
     ${lista.length ? `<div class="rolagem"><table><thead><tr><th>Convênio</th><th>Município</th><th>Palavra-chave</th><th>Status</th><th>Link</th><th>Ações</th></tr></thead><tbody>${lista.map((v) => `<tr><td>${esc(v.nome)}</td><td>${esc(v.municipio || '—')}</td><td>${esc(v.chave)}</td><td><span class="selo">${esc(titulo(v.status))}</span></td><td>${v.link ? 'Cadastrado' : 'Falta cadastrar'}</td><td><div class="linha" style="flex-wrap:nowrap">${v.link ? btn('copiarLink', v.id, 'Copiar', 'peq') + btn('abrirLink', v.id, 'Abrir', 'peq') : ''}${btn('editarConvenio', v.id, 'Editar', 'peq')}${dados.demo ? btn('excluirConvenio', v.id, 'Excluir', 'peq') : ''}</div></td></tr>`).join('')}</tbody></table></div>` : vazio('Nenhum convênio encontrado', 'Limpe os filtros ou cadastre um convênio novo.', '<button class="btn" data-a="limparFiltros">Limpar filtros</button>')}</section>
-  <div class="so-celular"><button type="button" class="link" data-a="relatar">Achou um erro? Tem uma ideia?</button></div></div>`;
+  <div class="so-celular linha"><button type="button" class="link" data-a="novidades">Novidades</button><button type="button" class="link" data-a="relatar">Achou um erro? Tem uma ideia?</button></div></div>`;
 };
 // Vale quando há taxa e a data de hoje está no período (REGRAS B13 a B15).
 function situacaoCampanha({ taxa, inicio, fim }) {
@@ -1063,12 +1129,12 @@ const STATUS_CONV = ['ATIVO', 'INATIVO', 'IMPLANTAÇÃO', 'MANUTENÇÃO'];
 /* ===== Ficha do cliente (e formulários, no mesmo painel) ===== */
 const cabecalho = (t, sub = '') => `<div class="ficha-topo"><div><h1 id="fichaTitulo" tabindex="-1">${esc(t)}</h1>${sub}</div><button class="btn icone" data-a="fecharFicha" aria-label="Fechar" title="Fechar (Esc)">${ico('x')}</button></div>`;
 function abrirPainel(html, origem) {
-  const d = $('#ficha'); document.body.append($('#avisos')); d.classList.toggle('centro', S.aba === 'dia'); d.innerHTML = html; if (!d.open) d.showModal(); d.scrollTop = 0; $('#fichaTitulo').focus();
+  const d = $('#ficha'); document.body.append($('#avisos')); d.classList.toggle('centro', S.aba === 'dia' || !!S.foco); d.innerHTML = html; if (!d.open) d.showModal(); d.scrollTop = 0; $('#fichaTitulo').focus();
   if (reduzido()) return;
   const r = origem?.getBoundingClientRect(), p = d.getBoundingClientRect();
   d.animate(r ? { transformOrigin: ['0 0', '0 0'], transform: [`translate(${r.left - p.left}px,${r.top - p.top}px) scale(${r.width / p.width},${Math.min(1, r.height / p.height)})`, 'none'], opacity: [.3, 1] } : { transform: ['translateX(40px)', 'none'], opacity: [0, 1] }, { duration: 200, easing: 'cubic-bezier(.2,.8,.3,1)' });
 }
-$('#ficha').addEventListener('close', () => { document.body.append($('#avisos')); const id = S.ficha; S.ficha = null; if (id) $(`#tela [data-a=abrir][data-id="${id}"]`)?.focus({ preventScroll: true }); });
+$('#ficha').addEventListener('close', () => { noTopo().append($('#avisos')); const id = S.ficha; S.ficha = null; $('#ficha').classList.remove('largo'); if (S.foco) $('#focoFicha')?.focus({ preventScroll: true }); else if (id) $(`#tela [data-a=abrir][data-id="${id}"]`)?.focus({ preventScroll: true }); });
 {
   const d = $('#foco'), fora = (ev) => { const r = d.getBoundingClientRect(); return ev.target === d && (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom); }; let comecouFora = false;
   // Só vale se o clique começou fora: arrastar para selecionar um texto e soltar fora não fecha.
@@ -1088,13 +1154,13 @@ const TAXA_PADRAO = 3.5, PRAZO_PADRAO = 96;
 const valorPresente = (parcela, taxa, n) => { const i = taxa / 100; return i > 0 ? parcela * (1 - (1 + i) ** -n) / i : parcela * n; };
 function htmlFicha(c) {
   const modelo = S.modeloFicha || modeloDe(c), sim = c.simulacao || { parcela: c.margem, prazo: PRAZO_PADRAO, taxa: TAXA_PADRAO };
-  return cabecalho(c.nome, `<div class="linha peq" style="margin-top:4px">${selo(c)}<span class="fraco">${esc(convenioTxt(c))}</span>${emQuarentena(c) ? btn('sairQuarentena', c.id, 'Tirar da quarentena', 'peq') : btn('quarentena', c.id, 'Quarentena', 'peq')}</div>${avisoConvenio(c)}`) + `
+  return cabecalho(c.nome, `<div class="linha peq" style="margin-top:4px">${selo(c)}<span class="fraco">${esc(convenioTxt(c))}</span>${noArquivo(c) ? arquivado(c) ? btn('trazerDeVolta', c.id, 'Trazer de volta', 'peq') : '' : emQuarentena(c) ? btn('sairQuarentena', c.id, 'Tirar da quarentena', 'peq') : btn('quarentena', c.id, 'Quarentena', 'peq')}</div>${avisoConvenio(c)}`) + `
   <section class="secao"><h2>Telefones</h2>${avisoRepetido(c)}
     ${c.telefones.map((t, i) => `<div class="telefone ${i === c.principal && telUtil(t) ? 'eh-principal' : ''} ${t.status === 'descartado' ? 'riscado' : ''}"><input type="radio" name="principal" id="pr${i}" data-m="principal" data-id="${c.id}" value="${i}" ${i === c.principal && telUtil(t) ? 'checked' : ''} ${telUtil(t) ? '' : 'disabled'} aria-label="Usar ${telBr(t.numero)} como principal"><div><span class="numero num">${telBr(t.numero)}</span> <span class="status fraco"><i class="ponto" style="--cor:var(--st-${t.status})"></i>${i === c.principal && telUtil(t) ? 'Principal' : ''}</span></div><select id="st${i}" data-m="statusTel" data-id="${c.id}" data-n="${i}" aria-label="Status de ${telBr(t.numero)}">${opcoes(Object.entries(STATUS), t.status)}</select><button type="button" class="btn peq icone" data-a="tirarTel" data-id="${c.id}" data-n="${i}" aria-label="Remover ${telBr(t.numero)}" title="Remover">${ico('x')}</button></div>`).join('') || '<p class="fraco">Nenhum telefone cadastrado.</p>'}
     ${c.telefones.length < 3 ? `<div class="linha"><label class="campo" style="flex:1">Adicionar telefone com DDD<input id="novoTel" inputmode="tel" maxlength="20"></label>${btn('addTel', c.id, 'Adicionar', 'no-fim')}</div>` : ''}
     ${telAtual(c) ? `<h3>Resultado do contato</h3>${resultado(c)}` : ''}</section>
   <section class="secao"><h2>Mensagem</h2><label class="campo">Modelo<select id="fModelo" data-m="modeloFicha">${Object.entries(MODELOS).map(([k, m]) => [0, 1].map((i) => `<option value="${k}|${i}" ${k + '|' + i === (modelo.includes('|') ? modelo : modelo + '|0') ? 'selected' : ''}>${m.nome}, variação ${i + 1}</option>`).join('')).join('')}</select></label><label class="campo">Texto<textarea id="fTexto" rows="4">${esc(textoPara(c, ...((modelo.includes('|') ? modelo : modelo + '|0').split('|'))))}</textarea></label><div class="linha">${btn('zapFicha', c.id, 'Abrir WhatsApp', 'principal')}${btn('copiarMsg', c.id, 'Copiar mensagem')}</div></section>
-  <section class="secao"><h2>Retorno e etapa</h2><div class="campos"><label class="campo">Próximo retorno<input type="date" id="fRetorno" data-m="retorno" data-id="${c.id}" value="${c.proximoRetorno}" min="${hoje()}"></label><label class="campo">Etapa<select id="fEtapa" data-m="etapa" data-id="${c.id}">${opcoes([...new Set([...ETAPAS, c.etapa])].map((e) => [e, e]), c.etapa)}</select></label><label class="campo">Chip<select id="fChip" data-m="chip" data-id="${c.id}">${opcoes([['', 'Sem chip'], ['Chip 1', 'Chip 1'], ['Chip 2', 'Chip 2']], c.chip)}</select></label></div>
+  <section class="secao"><h2>Retorno e etapa</h2><div class="campos"><label class="campo">Próximo retorno<input type="date" id="fRetorno" data-m="retorno" data-id="${c.id}" value="${c.proximoRetorno}" min="${hoje()}"></label><label class="campo">Etapa<select id="fEtapa" data-m="etapa" data-id="${c.id}">${opcoes([...new Set([...ETAPAS, c.etapa])].map((e) => [e, etapaTxt(e)]), c.etapa)}</select></label><label class="campo">Chip<select id="fChip" data-m="chip" data-id="${c.id}">${opcoes([['', 'Sem chip'], ['Chip 1', 'Chip 1'], ['Chip 2', 'Chip 2']], c.chip)}</select></label></div>
     <label class="campo">Anotação<textarea id="fNota" data-m="nota" data-id="${c.id}" rows="3">${esc(c.anotacao)}</textarea></label></section>
   <section class="secao"><h2>Margem e simulação</h2><div class="campos"><label class="campo">Margem / parcela (R$)<input id="sParcela" data-i="simular" inputmode="decimal" value="${String(sim.parcela).replace('.', ',')}"></label><label class="campo">Prazo (meses)<input id="sPrazo" data-i="simular" inputmode="numeric" value="${sim.prazo}"></label><label class="campo">Taxa (% ao mês)<input id="sTaxa" data-i="simular" inputmode="decimal" value="${String(sim.taxa).replace('.', ',')}"></label></div><p>Valor estimado: <b class="valor-grande" id="sValor" aria-live="polite">${brl(valorPresente(sim.parcela, sim.taxa, sim.prazo))}</b></p><p class="peq fraco">Estimativa, sujeita à confirmação do banco. Margem cartão: ${brl(c.margemCartao, 2)}. Margem atualizada em ${dataBr(c.margemEm)}.</p>${btn('salvarSim', c.id, 'Salvar simulação', 'no-inicio')}</section>
   <section class="secao"><h2>Registrar fechamento</h2><div class="campos"><label class="campo">Valor (R$)<input id="vValor" inputmode="decimal"></label><label class="campo">Produto<select id="vProduto">${opcoes(['Empréstimo', 'Refin', 'Cartão', 'Seguro'].map((x) => [x, x]))}</select></label>${btn('fechar', c.id, 'Registrar venda')}</div></section>
@@ -1115,37 +1181,77 @@ const mostrarAvisoChave = () => { const t = avisoChave($('#kChave').value, $('[d
 const linkSeguro = (s) => { try { const u = new URL(s); return u.protocol === 'https:' || u.protocol === 'http:' ? u.href : ''; } catch { return ''; } };
 
 /* ===== Ações ===== */
-function contato(c, resultado, status) { // comum aos resultados: marca o dia, o telefone e agenda o próximo retorno
+function contato(c, modelo, resultado, status) {
   registrarDia(c);
-  const dias = MODELOS[modeloDe(c)].dias; c.ultimoContato = c.feitoEm = hoje(); c.proximoRetorno = somaDias(hoje(), dias);
+  c.ultimoContato = c.feitoEm = hoje(); c.proximoRetorno = somaDias(hoje(), prazoDe(c, modelo));
   if (resultado) c.resultado = resultado; if (status) c.telefones[c.principal].status = status;
 }
+/* Cada contato concluído fica anotado até ter resultado. contou: já somou tentativa. enc: era a mensagem de encerramento.
+   shortcut: as anotações moram neste navegador; se a pessoa trocar de computador todo dia, guardar numa guia da planilha. */
+const anotado = (c) => S.d.contatos[chaveCliente(c)];
+function anotar(c, x) {
+  for (const [k, v] of Object.entries(S.d.contatos)) if (v.ok && v.data < hoje()) delete S.d.contatos[k];
+  return S.d.contatos[chaveCliente(c)] = { data: hoje(), hora: new Date().toTimeString().slice(0, 5), chip: chipDe(c), tel: telAtual(c)?.numero || '', ...x };
+}
+const noFunil = (c) => !fiel(c) && !['Em negociação', 'Atualização de simulação'].includes(c.etapa) && !POSITIVOS.includes(chaveTexto(c.resultado));
+// Soma um contato sem resposta. Verdadeiro se ele era o de encerramento.
+function contarTentativa(c) { const n = tentativasDe(c); if (!emQuarentena(c)) c.quarentenaAte = ''; c.tentativas = Math.min(n + 1, TENTATIVAS_MAX); return n >= TENTATIVAS_MAX; }
 // Data remarcada antes de concluir vale mais que o prazo automático.
-function concluirContato(c) { const marcada = c.proximoRetorno > hoje() ? c.proximoRetorno : ''; if (fiel(c)) c.pediuEm = hoje(); contato(c); if (marcada) c.proximoRetorno = marcada; }
+function concluirContato(c) {
+  registrarDia(c); // antes de somar a tentativa: a cota usa o tipo que o cliente tinha
+  const marcada = c.proximoRetorno > hoje() ? c.proximoRetorno : '', modelo = modeloDe(c), contou = noFunil(c), enc = contou && contarTentativa(c);
+  if (fiel(c)) c.pediuEm = hoje(); contato(c, modelo); anotar(c, { contou, enc }); if (marcada) c.proximoRetorno = marcada;
+}
+const telDoContato = (c, e) => c.telefones.find((t) => t.numero === e?.tel) || c.telefones[c.principal];
+// O contato já somado não soma de novo. Quarentena por silêncio só entra aqui, na confirmação da revisão.
+function confirmarSemRetorno(c, e) {
+  if (!e.contou && !fiel(c)) { e.enc = contarTentativa(c); e.contou = true; }
+  c.resultado = 'Sem retorno'; const t = telDoContato(c, e); if (telUtil(t)) t.status = 'sem-retorno'; e.ok = true;
+  if (e.enc) c.quarentenaAte = c.proximoRetorno = somaDias(hoje(), prazo('QUARENTENA'));
+}
+function arquivar(c, etapa, resultado) { if (!arquivado(c)) c.etapaAntes = c.etapa; c.etapa = etapa; if (resultado) c.resultado = resultado; const e = anotado(c); if (e) e.ok = true; }
+function desarquivar(c) {
+  c.etapa = c.etapaAntes && !NO_ARQUIVO.includes(c.etapaAntes) ? c.etapaAntes : 'Novo'; delete c.etapaAntes;
+  Object.assign(c, { resultado: '', tentativas: 0, quarentenaAte: '', feitoEm: '', proximoRetorno: hoje() });
+  if (!telAtual(c) && !proximoTelefone(c)) { const t = c.telefones.find((x) => x.status === 'inativo'); if (t) { t.status = 'nao-testado'; proximoTelefone(c); } }
+}
+// Descarta só o número. A mensagem não chegou ao cliente, então a tentativa volta atrás. Sem outro número, vai para o arquivo.
+function numeroErrado(c) {
+  const e = anotado(c), t = telDoContato(c, e?.ok ? null : e);
+  if (e && !e.ok) { if (e.contou && !e.enc) c.tentativas = Math.max(0, c.tentativas - 1); delete S.d.contatos[chaveCliente(c)]; c.feitoEm = ''; c.proximoRetorno = hoje(); }
+  t.status = 'descartado'; c.resultado = 'Não é essa pessoa';
+  if (!telAtual(c) && !proximoTelefone(c)) { registrarDia(c); arquivar(c, 'Descartado'); }
+}
 const proximoTelefone = (c) => { const i = c.telefones.findIndex(telUtil); c.principal = Math.max(0, i); return i >= 0; };
 const id = (f) => (b, ev) => f(cliente(b.dataset.id), b, ev);
 Object.assign(acoes, {
   aba: (b) => { S.lim = 24; irPara(b.dataset.v); },
-  abrir: (b) => S.aba === 'dia' ? abrirFoco(b.dataset.id) : abrirFicha(b.dataset.id, b.closest('[data-cartao]')),
+  abrir: (b) => ['dia', 'base'].includes(S.aba) && !noArquivo(cliente(b.dataset.id)) ? abrirFoco(b.dataset.id) : abrirFicha(b.dataset.id, b.closest('[data-cartao]')),
   agendar: (b) => { abrirFicha(b.dataset.id, b.closest('[data-cartao]')); $('#fRetorno').scrollIntoView({ block: 'center' }); $('#fRetorno').focus(); },
   fecharFicha: () => $('#ficha').close(),
   mais() { S.lim += 24; desenhar(); },
   foco: () => abrirFoco(),
   focoSair: focoFechar,
+  focoFicha: (b) => abrirFicha(b.dataset.id),
   async focoIr(b) { const i = S.foco.i + +b.dataset.v; if (S.foco.ids[i] && await focoLivre()) focoMudar(i); },
   focoAba(b) { S.foco.aba = b.dataset.v; $$('#foco [data-painel]').forEach((p) => { p.hidden = p.dataset.painel !== b.dataset.v; }); $$('.segmento button').forEach((x) => x.setAttribute('aria-pressed', x === b)); },
-  focoZap: id((c) => { const el = $('#fcTexto'); whatsapp(c, el.value); if (telAtual(c)) { const v = el.value; el.defaultValue = v; el.value = v; } }), // enviada não conta como texto por salvar
+  focoZap: id((c) => { const el = $('#fcTexto'); if (whatsapp(c, el.value)) { const v = el.value; el.defaultValue = v; el.value = v; } }), // enviada não conta como texto por salvar
   focoPortal: id(async (c) => { if (c.cpf) await copiar(c.cpf, 'CPF copiado'); else avisar('Este cliente não tem CPF cadastrado.', { erro: true }); portal(c); }),
   focoSalvar: id((c) => {
-    const campos = [['#fcValor', 'valor'], ['#fcMargem', 'margem'], ['#fcCartao', 'margemCartao']].filter(([x]) => mexido($(x))), ruim = campos.find(([x]) => $(x).value.trim() && !/^[^\d-]*\d[\d.,]*\s*$/.test($(x).value));
-    if (ruim) { if (ruim[1] === 'margemCartao') acoes.focoAba($('#fcAba2')); else acoes.focoAba($('#fcAba1')); $(ruim[0]).focus(); return avisar('Confira o valor digitado. Exemplo: 1.250,00.', { erro: true }); }
-    const lido = lerSimulacao($('#fcColar').value);
-    for (const [x, k] of campos) { c[k] = numero($(x).value); if (k !== 'valor') c.margemEm = hoje(); }
-    // Mesmo registro que "Salvar simulação" da ficha; só com parcela, prazo e taxa de verdade.
-    if (lido.prazo && lido.taxa && c.margem > 0) { c.simulacao = { parcela: c.margem, prazo: lido.prazo, taxa: lido.taxa }; c.margemEm = hoje(); } else if (c.simulacao && campos.some(([, k]) => k === 'margem')) c.simulacao.parcela = c.margem;
+    const campos = [['#fcMargem', 'margem'], ['#fcCartao', 'margemCartao']].filter(([x]) => mexido($(x))); if (valorRuim(campos.map(([x]) => x))) return;
+    for (const [x, k] of campos) { c[k] = numero($(x).value); c.margemEm = hoje(); }
     c.anotacao = mexido($('#fcNota')) ? $('#fcNota').value.trim() : c.anotacao;
-    for (const x of ['#fcColar', '#fcValor', '#fcMargem', '#fcCartao', '#fcNota']) $(x).value = $(x).defaultValue; // já estão no cliente
-    gravar(); atualizar(); avisar('Ficha salva.');
+    limparRascunho('#fcMargem', '#fcCartao', '#fcNota'); gravar(); atualizar(); avisar('Ficha salva.');
+  }),
+  focoSalvarSim: id((c) => {
+    if (valorRuim(['#fcParcela', '#fcPrazo', '#fcTaxa', '#fcValor'])) return;
+    const s = { parcela: numero($('#fcParcela').value), prazo: Math.round(numero($('#fcPrazo').value)), taxa: numero($('#fcTaxa').value) }, valor = numero($('#fcValor').value);
+    if (s.parcela <= 0 || s.prazo <= 0 || s.taxa < 0 || valor <= 0) return avisar('Confira a parcela, o prazo, a taxa e o valor.', { erro: true });
+    // A margem tem campo próprio na outra aba: simular uma parcela menor não a diminui.
+    c.simulacao = s; c.valor = valor; if (!c.margem) { c.margem = s.parcela; c.margemEm = hoje(); }
+    limparRascunho('#fcColar', '#fcParcela', '#fcPrazo', '#fcTaxa', '#fcValor');
+    if (!mexido($('#fcTexto'))) $('#fcTexto').value = $('#fcTexto').defaultValue;
+    gravar(); atualizar(); avisar('Simulação salva.');
   }),
   focoRemarcar: id((c) => {
     const el = $('#fcData'), v = el.value; if (!v || v < hoje()) { el.focus(); return avisar('Escolha uma data de hoje em diante.', { erro: true }); }
@@ -1160,28 +1266,33 @@ Object.assign(acoes, {
     focoProximo();
   },
   visao(b) { S.f.visao = b.dataset.v; desenhar(); },
-  limparFiltros() { Object.assign(S.f, { diaLista: '', diaMun: '', diaSit: '', baseMun: '', baseConv: '', baseEtapa: '', busca: '', convBusca: '', convMun: '', convStatus: '' }); $('#buscaTopo').value = ''; S.chip = ''; $('#chipTopo').value = ''; desenhar(); contadores(); },
+  limparFiltros() { Object.assign(S.f, { diaLista: '', diaMun: '', diaSit: '', baseMun: '', baseConv: '', baseEtapa: '', baseSit: '', busca: '', convBusca: '', convMun: '', convStatus: '' }); $('#buscaTopo').value = ''; S.chip = ''; $('#chipTopo').value = ''; desenhar(); contadores(); },
+  verArquivo() { S.f.baseSit = '#arquivo'; S.lim = 24; desenhar(); },
   verAtrasados() { Object.assign(S.f, { diaLista: '', diaMun: '', diaSit: 'atrasado' }); irPara('dia'); },
-  verSemTelefone() { Object.assign(S.f, { baseMun: '', baseConv: '', busca: '', baseEtapa: '#semtel' }); $('#buscaTopo').value = ''; irPara('base'); },
+  verSemTelefone() { Object.assign(S.f, { baseMun: '', baseConv: '', baseSit: '', busca: '', baseEtapa: '#semtel' }); $('#buscaTopo').value = ''; irPara('base'); },
   zap: id((c) => whatsapp(c, textoDoDia(c))),
   zapFicha: id((c) => whatsapp(c, $('#fTexto').value)),
-  copiarMsg: () => copiar($('#fTexto').value, 'Mensagem copiada'),
+  copiarMsg() { const m = $('#fTexto').value; if (!faltaValor(m)) copiar(m, 'Mensagem copiada'); },
   copiarCpf: id((c) => c.cpf ? copiar(c.cpf, 'CPF copiado') : avisar('Este cliente não tem CPF cadastrado.', { erro: true })),
-  copiarDados: id((c) => copiar(`Nome: ${c.nome}\nCPF: ${cpfCheio(c.cpf) || 'não informado'}\nMatrícula: ${c.matricula}\nConvênio: ${c.convenio}\nTelefone: ${telBr(telAtual(c)?.numero || '')}`, 'Dados copiados')),
+  copiarDados: id((c) => copiar([c.nome, c.cpf, c.matricula, c.convenio].map((x) => String(x || '').trim()).filter(Boolean).join(' '), 'Dados copiados')),
   portal: id(portal),
   concluir: id((c) => comDesfazer(`${c.nome}: concluído.`, () => concluirContato(c))),
-  respondeu: id((c) => comDesfazer(`${c.nome}: respondeu.`, () => { contato(c, 'Respondeu', 'respondeu'); c.tentativas = 0; c.quarentenaAte = ''; })),
+  jaContatei: id((c) => c.feitoEm === hoje() ? avisar('O contato de hoje já está registrado.') : comDesfazer(`${c.nome}: contato registrado.`, () => concluirContato(c))),
+  respondeu: id((c) => comDesfazer(`${c.nome}: respondeu.`, () => { contato(c, fiel(c) ? 'FIDELIZADOS' : 'DEVOLUTIVA', 'Respondeu', 'respondeu'); c.tentativas = 0; c.quarentenaAte = ''; anotar(c, { ok: true }); })),
   semRetorno: id((c) => {
-    // Quem já cumpriu a quarentena recomeça do zero; a planilha só aceita até o máximo.
-    const n = c.quarentenaAte && !emQuarentena(c) ? 1 : Math.min(c.tentativas + 1, TENTATIVAS_MAX), vai = n >= TENTATIVAS_MAX;
-    comDesfazer(vai ? `${c.nome}: ${TENTATIVAS_MAX} tentativas sem retorno. Quarentena de ${QUARENTENA_DIAS} dias.` : `${c.nome}: sem retorno.`, () => {
-      contato(c, 'Sem retorno', 'sem-retorno'); c.tentativas = n; c.quarentenaAte = ''; if (vai) c.quarentenaAte = c.proximoRetorno = somaDias(hoje(), QUARENTENA_DIAS);
+    const e = anotado(c), antigo = e && !e.ok && e.data < hoje(), enc = !fiel(c) && (e && !e.ok && e.contou ? e.enc : e?.data === hoje() && e.ok ? false : tentativasDe(c) >= TENTATIVAS_MAX);
+    comDesfazer(`${c.nome}: sem retorno.${!enc ? '' : antigo ? ` Quarentena de ${prazo('QUARENTENA')} dias.` : ' A quarentena entra quando você confirmar na próxima revisão.'}`, () => {
+      if (antigo) return confirmarSemRetorno(c, anotado(c)); // responde ao contato de outro dia: não é um contato novo
+      registrarDia(c); if (e?.data !== hoje()) { const modelo = modeloDe(c), contou = !fiel(c), fim = contou && contarTentativa(c); contato(c, modelo); anotar(c, { contou, enc: fim }); }
+      const x = anotado(c); if (!x.contou && !x.ok && !fiel(c)) { x.enc = contarTentativa(c); x.contou = true; }
+      c.resultado = 'Sem retorno'; if (telAtual(c)) telAtual(c).status = 'sem-retorno'; x.ok = !x.enc;
     });
   }),
   naoEh: id((c) => {
-    const outro = c.telefones.some((t, i) => i !== c.principal && telUtil(t));
-    comDesfazer(outro ? 'Número descartado. Passei para o próximo.' : 'Número descartado. Não há outro telefone: o cliente saiu da fila.', () => { c.telefones[c.principal].status = 'descartado'; if (!outro) registrarDia(c); c.resultado = 'Não é essa pessoa'; proximoTelefone(c); });
+    const outro = c.telefones.some((t) => t !== telDoContato(c, anotado(c)?.ok ? null : anotado(c)) && telUtil(t));
+    comDesfazer(outro ? 'Número descartado. Passei para o próximo.' : 'Número descartado. Não há outro telefone: o cliente foi para o arquivo.', () => numeroErrado(c));
   }),
+  trazerDeVolta: id((c) => comDesfazer(`${c.nome}: de volta à base.`, () => desarquivar(c))),
   tirarTel: id(async (c, b) => {
     const t = c.telefones[b.dataset.n];
     if (!await confirmar({ titulo: 'Remover este número?', texto: `${telBr(t.numero)} sai da ficha${dados.demo ? '' : ' e fica registrado na guia DESCARTADOS'}.`, botao: 'Remover número' })) return;
@@ -1197,8 +1308,8 @@ Object.assign(acoes, {
     gravar(); atualizar(); avisar('Telefone adicionado.');
   }),
   quarentena: id(async (c) => {
-    if (!await confirmar({ titulo: 'Pôr em quarentena?', texto: `${c.nome} sai da fila por ${QUARENTENA_DIAS} dias.`, botao: 'Pôr em quarentena' })) return;
-    c.quarentenaAte = c.proximoRetorno = somaDias(hoje(), QUARENTENA_DIAS); gravar(); $('#ficha').close(); atualizar(); avisar('Cliente em quarentena.'); return true;
+    if (!await confirmar({ titulo: 'Pôr em quarentena?', texto: `${c.nome} sai da fila por ${prazo('QUARENTENA')} dias.`, botao: 'Pôr em quarentena' })) return;
+    c.quarentenaAte = c.proximoRetorno = somaDias(hoje(), prazo('QUARENTENA')); gravar(); $('#ficha').close(); atualizar(); avisar('Cliente em quarentena.'); return true;
   }),
   sairQuarentena: id((c) => { c.quarentenaAte = ''; c.tentativas = 0; c.proximoRetorno = hoje(); c.feitoEm = ''; gravar(); atualizar(); avisar('Cliente de volta à fila de hoje.'); }),
   salvarSim: id((c) => {
@@ -1209,7 +1320,7 @@ Object.assign(acoes, {
   fechar: id((c) => {
     const valor = numero($('#vValor').value), produto = $('#vProduto').value;
     if (valor <= 0) { $('#vValor').focus(); return avisar('Digite o valor da venda.', { erro: true }); }
-    comDesfazer(`Venda de ${brl(valor)} registrada.`, () => { registrarDia(c); S.d.vendas.push({ id: 's' + Date.now(), clienteId: c.id, cliente: c.nome, convenio: c.convenio, data: hoje(), valor, produto }); c.etapa = 'Cliente fidelizado'; c.quarentenaAte = ''; c.tentativas = 0; contato(c, 'Venda fechada'); });
+    comDesfazer(`Venda de ${brl(valor)} registrada.`, () => { registrarDia(c); S.d.vendas.push({ id: 's' + Date.now(), clienteId: c.id, cpf: c.cpf, cliente: c.nome, convenio: c.convenio, data: hoje(), valor, produto }); c.etapa = 'Cliente fidelizado'; c.quarentenaAte = ''; c.tentativas = 0; contato(c, 'FIDELIZADOS', 'Venda fechada'); anotar(c, { ok: true }); });
   }),
   posVenda: id((c) => whatsapp(c, textoPara(c, 'FIDELIZADOS', 0))),
   pedirIndicacao: id((c) => { registrarDia(c); c.pediuEm = hoje(); gravar(); atualizar(); whatsapp(c, textoPara(c, 'FIDELIZADOS', 1)); }),
@@ -1219,6 +1330,10 @@ Object.assign(acoes, {
   salvarMensagens() {
     const t = $$('[data-i=previa]').map((x) => x.value.trim()); if (t.some((x) => !x)) return avisar('A mensagem não pode ficar vazia.', { erro: true });
     S.d.config.mensagens[S.f.modelo || 'NOVO'] = t; gravar(); avisar('Mensagens salvas neste navegador.');
+  },
+  salvarPrazos() {
+    const campos = $$('[data-prazo]'), ruim = campos.find((x) => !/^\d+$/.test(x.value) || +x.value < 1 || +x.value > 365); if (ruim) { ruim.focus(); return avisar('O prazo precisa ser um número de 1 a 365.', { erro: true }); }
+    S.d.config.prazos = Object.fromEntries(campos.map((x) => [x.dataset.prazo, +x.value])); gravar(); avisar('Prazos salvos. Valem para os próximos contatos.');
   },
   tirarFoto() { pref.foto = ''; salvarPref(); desenhar(); },
   salvarCampanhas() {
@@ -1231,7 +1346,7 @@ Object.assign(acoes, {
     const mes = $('#cfgMes').value, valor = numero($('#cfgMeta').value); if (!mes || valor <= 0) return avisar('Escolha o mês e digite uma meta maior que zero.', { erro: true });
     S.d.config.metas[mes] = valor; gravar(); avisar(`Meta de ${nomeMes(mes)} salva.`);
   },
-  async sincronizar() { await carregar(true); },
+  async sincronizar() { const vazio = !S.d; await carregar(true); if (vazio) await abertura(); },
   verAvisos: () => abrirPainel(htmlAvisos()),
   limparErros() { S.erros = []; mostrarPendentes(); $('#ficha').close(); },
   relatarItem(b) { const x = S[b.dataset.v][b.dataset.n]; abrirRelato(x.relato || relatoFalha(x)); },
@@ -1257,7 +1372,7 @@ Object.assign(acoes, {
     const ruim = tels.findIndex((t) => t && !/^[1-9]\d{9,10}$/.test(t)); if (ruim >= 0) return erro('Telefone inválido. Digite o DDD e o número.', 'Tel' + (ruim + 1));
     if (!cpf && !v('Mat') && !tels.some(Boolean)) return erro('Preencha pelo menos um: CPF, matrícula ou telefone.', 'Cpf');
     const nome = semAcento(v('Nome')), conv = $('#nConv').value, igual = S.d.clientes.find((c) => cpf && c.cpf ? c.cpf === cpf : v('Mat') && c.matricula ? c.matricula === v('Mat') && c.convenio === conv : semAcento(c.nome) === nome && c.convenio === conv);
-    if (igual) return erro(`Já existe na base: ${igual.nome}.`, 'Nome');
+    if (igual) return erro(noArquivo(igual) ? `${igual.nome} está no arquivo. Para trazer de volta, abra a Base e escolha Situação: Arquivados.` : `Já existe na base: ${igual.nome}.`, 'Nome');
     const c = { id: 'n' + Date.now(), nome: v('Nome'), cpf, matricula: v('Mat'), convenio: conv, municipio: S.d.convenios.find((x) => x.nome === conv)?.municipio || municipioDe(conv), origem: $('#nOrigem').value, etapa: conv ? 'Novo' : 'Sem convênio', chip: $('#nChip').value, telefones: marcarColunas([...new Set(tels.filter(Boolean))].map((numero) => ({ numero, status: 'nao-testado' }))), principal: 0, proximoRetorno: hoje(), ultimoContato: '', tentativas: 0, quarentenaAte: '', margem: 0, margemCartao: 0, valor: 0, margemEm: '', anotacao: '', feitoEm: '', indicacoes: 0, pediuEm: '' };
     S.d.clientes.unshift(c); gravar(); $('#ficha').close(); atualizar(); avisar('Cliente cadastrado.' + (repetidos(c).length ? ' Atenção: o telefone já está em outro cliente.' : ''));
   },
@@ -1287,12 +1402,19 @@ Object.assign(mudancas, {
   chip(el) { const c = cliente(el.dataset.id); c.chip = el.value; gravar(); atualizar(); },
   async statusTel(el) {
     const c = cliente(el.dataset.id), t = c.telefones[el.dataset.n], novo = el.value;
-    if (novo === 'descartado' && !await confirmar({ titulo: 'Descartar este número?', texto: `${telBr(t.numero)} fica marcado como de outra pessoa e não será mais usado.`, botao: 'Descartar número' })) return S.foco ? desenharFoco() : desenharFicha();
+    if (novo === 'descartado' && !await confirmar({ titulo: 'Descartar este número?', texto: `${telBr(t.numero)} fica marcado como de outra pessoa e não será mais usado.`, botao: 'Descartar número' })) return S.ficha ? desenharFicha() : desenharFoco();
     t.status = novo; if (!telAtual(c)) proximoTelefone(c); gravar(); atualizar(); avisar('Status do telefone salvo.');
   },
   modeloFicha(el) { S.modeloFicha = el.value; $('#fTexto').value = textoPara(cliente(S.ficha), ...el.value.split('|')); },
   retorno(el) { const c = cliente(el.dataset.id); c.proximoRetorno = el.value; if (el.value <= hoje()) c.feitoEm = ''; gravar(); atualizar(); avisar(el.value ? `Retorno marcado para ${dataBr(el.value)}.` : 'Retorno retirado.'); },
-  etapa(el) { const c = cliente(el.dataset.id); c.etapa = el.value; gravar(); atualizar(); avisar('Etapa salva.'); },
+  async etapa(el) {
+    const c = cliente(el.dataset.id), nova = el.value;
+    if (NO_ARQUIVO.includes(nova)) {
+      if (S.foco && !await focoLivre()) return desenharFoco();
+      comDesfazer(`${c.nome}: no arquivo (${nova}).`, () => arquivar(c, nova)); $('#ficha').close(); if (S.foco) focoProximo(); return;
+    }
+    if (arquivado(c)) desarquivar(c); c.etapa = nova; gravar(); atualizar(); avisar('Etapa salva.');
+  },
   // Não redesenha: o clique que tirou o foco do campo ainda precisa encontrar o botão no lugar.
   nota(el) { const c = cliente(el.dataset.id); c.anotacao = el.value.trim(); gravar(); avisar('Anotação salva.'); },
   nome(el) { pref.nome = el.value.trim(); salvarPref(); $('#foto').innerHTML = fotoHtml(); avisar('Nome salvo.'); },
@@ -1310,20 +1432,23 @@ async function lerFoto(arq) {
   } catch { avisar('Não consegui usar essa foto. Tente uma imagem JPG ou PNG.', { erro: true }); return false; }
 }
 Object.assign(digitacoes, {
-  buscaTopo(el) { S.f.busca = el.value; S.lim = 24; if (S.aba !== 'base') { Object.assign(S.f, { baseMun: '', baseConv: '', baseEtapa: '' }); irPara('base'); } else desenhar(); },
+  buscaTopo(el) { S.f.busca = el.value; S.lim = 24; if (S.aba !== 'base') { Object.assign(S.f, { baseMun: '', baseConv: '', baseEtapa: '', baseSit: '' }); irPara('base'); } else desenhar(); },
   convBusca(el) { S.f.convBusca = el.value; const p = el.selectionStart; desenhar(); $('#convBusca').focus(); $('#convBusca').setSelectionRange(p, p); },
+  focoMargem() { const p = potencial(numero($('#fcMargem').value), numero($('#fcCartao').value)); $('#fcPotencial').hidden = !p; $('#fcPotencial').textContent = p; },
+  focoSimular() { $('#fcValor').value = brl(valorPresente(numero($('#fcParcela').value), numero($('#fcTaxa').value), numero($('#fcPrazo').value)), 2); },
   focoColar(el) {
-    const r = lerSimulacao(el.value), achou = [r.valor && `valor ${brl(r.valor, 2)}`, r.margem && `margem ${brl(r.margem, 2)}`, r.prazo && `${r.prazo} meses`, r.taxa && `taxa ${pctBr(r.taxa)}`].filter(Boolean);
-    if (r.valor) $('#fcValor').value = brl(r.valor, 2); if (r.margem) $('#fcMargem').value = brl(r.margem, 2);
+    const r = lerSimulacao(el.value), achou = [r.valor && `valor ${brl(r.valor, 2)}`, r.margem && `parcela ${brl(r.margem, 2)}`, r.prazo && `${r.prazo} meses`, r.taxa && `taxa ${pctBr(r.taxa)}`].filter(Boolean);
+    if (r.margem) $('#fcParcela').value = brl(r.margem, 2); if (r.prazo) $('#fcPrazo').value = r.prazo; if (r.taxa) $('#fcTaxa').value = String(r.taxa).replace('.', ',');
+    if (r.valor) $('#fcValor').value = brl(r.valor, 2); else if (r.margem || r.prazo || r.taxa) digitacoes.focoSimular();
     $('#fcResumo').textContent = !el.value.trim() ? 'O texto não é guardado: ele só preenche os campos abaixo.' : achou.length ? `Li: ${achou.join(', ')}. Confira antes de salvar.` : 'Não reconheci valores. Preencha os campos abaixo.';
   },
   simComissao() { $('#simRes').textContent = brl(numero($('#simVol').value) * numero($('#simPct').value) / 100, 2); },
   simular() { $('#sValor').textContent = brl(valorPresente(numero($('#sParcela').value), numero($('#sTaxa').value), numero($('#sPrazo').value))); },
-  previa(el) { $('#prev' + el.dataset.n).textContent = preencher(el.value, S.d.clientes[0] || { nome: 'Cliente', convenio: 'seu convênio' }); },
+  previa(el) { $('#prev' + el.dataset.n).textContent = previaMsg(el.value); },
   convenioNome(el) { $('#kMun').value = municipioDe(el.value); $('#kChave').value = palavraChave(el.value); mostrarAvisoChave(); },
   convenioChave: mostrarAvisoChave,
 });
-document.addEventListener('submit', (ev) => { if (ev.target.method === 'dialog') return; ev.preventDefault(); if (ev.target.id === 'formConexao') conectar(); });
+document.addEventListener('submit', (ev) => { if (ev.target.method === 'dialog') return; ev.preventDefault(); if (ev.target.id === 'formConexao') conectar(); if (ev.target.id === 'formSenha') conferirSenha(); });
 function montarTopo() {
   $('#topoExtra').innerHTML = `<button type="button" class="selo" id="pendentes" data-a="sincronizar" title="Enviar agora" hidden></button><button type="button" class="selo alerta" id="verAvisos" data-a="verAvisos" title="Ver avisos" hidden></button><label><span class="so-leitor">Chip</span><select id="chipTopo" data-m="chipTopo">${opcoes([['', 'Todos os chips'], ['Chip 1', 'Chip 1'], ['Chip 2', 'Chip 2']], S.chip)}</select></label><button type="button" class="btn" data-a="novoCliente">${ico('mais')}Novo cliente</button>`;
 }
@@ -1348,8 +1473,114 @@ async function atualizarPorTras() {
   }
 }
 
+/* ===== Importar vendas do arquivo da promotora. Tudo é lido aqui no navegador; nada é enviado a outro serviço. ===== */
+async function lerZip(buf) { // um .xlsx é um zip: lê o índice, no fim do arquivo, e abre só o que for pedido
+  const v = new DataView(buf); let p = buf.byteLength - 22; while (p >= 0 && v.getUint32(p, true) !== 0x06054b50) p--; if (p < 0) throw 0;
+  const itens = {}; let i = v.getUint32(p + 16, true);
+  for (let n = v.getUint16(p + 10, true); n--;) { const l = v.getUint16(i + 28, true); itens[new TextDecoder().decode(new Uint8Array(buf, i + 46, l))] = { m: v.getUint16(i + 10, true), tam: v.getUint32(i + 20, true), em: v.getUint32(i + 42, true) }; i += 46 + l + v.getUint16(i + 30, true) + v.getUint16(i + 32, true); }
+  return async (nome) => {
+    const x = itens[nome]; if (!x) return null;
+    const dado = new Uint8Array(buf, x.em + 30 + v.getUint16(x.em + 26, true) + v.getUint16(x.em + 28, true), x.tam), texto = x.m ? await new Response(new Blob([dado]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text() : new TextDecoder().decode(dado);
+    return new DOMParser().parseFromString(texto, 'application/xml');
+  };
+}
+async function lerXlsx(buf) {
+  const abre = await lerZip(buf), tags = (r, n) => r ? [...r.getElementsByTagNameNS('*', n)] : [], txt = (x) => tags(x, 't').filter((t) => t.parentNode.localName !== 'rPh').map((t) => t.textContent).join('');
+  const textos = tags(await abre('xl/sharedStrings.xml'), 'si').map(txt), guia = tags(await abre('xl/workbook.xml'), 'sheet')[0], rid = [...guia.attributes].find((a) => a.localName === 'id' && a.prefix)?.value;
+  const alvo = tags(await abre('xl/_rels/workbook.xml.rels'), 'Relationship').find((r) => r.getAttribute('Id') === rid)?.getAttribute('Target') || 'worksheets/sheet1.xml';
+  return tags(await abre(alvo[0] === '/' ? alvo.slice(1) : 'xl/' + alvo), 'row').map((l) => { const o = []; tags(l, 'c').forEach((c, i) => { const r = c.getAttribute('r'), tipo = c.getAttribute('t'), v = tags(c, 'v')[0]?.textContent ?? ''; o[r ? COL(r.replace(/\d/g, '')) : i] = tipo === 's' ? textos[+v] : tipo === 'inlineStr' ? txt(c) : tipo === 'str' || tipo === 'd' || tipo === 'e' || v === '' ? v : +v; }); return o; });
+}
+function lerCsv(t) {
+  const cab = t.split(/\r?\n/, 20).find((l) => /ccb/i.test(l)) || t, sep = [';', '\t', ','].sort((a, b) => cab.split(b).length - cab.split(a).length)[0], m = [[]]; let campo = '', aspas = false;
+  for (let i = 0; i < t.length; i++) { const c = t[i]; if (aspas) { if (c !== '"') campo += c; else if (t[i + 1] === '"') { campo += c; i++; } else aspas = false; } else if (c === '"') aspas = true; else if (c === sep || c === '\n') { m.at(-1).push(campo.replace(/\r$/, '')); campo = ''; if (c === '\n') m.push([]); } else campo += c; }
+  m.at(-1).push(campo); return m;
+}
+async function lerPlanilhaVendas(arq) {
+  const buf = await arq.arrayBuffer(), b = new Uint8Array(buf);
+  if (b[0] === 0x50 && b[1] === 0x4b) return lerXlsx(buf);
+  if (b[0] === 0xd0 && b[1] === 0xcf) throw { texto: 'Este é o Excel antigo (.xls), que o navegador não lê. Abra no Excel, use Salvar como e escolha .xlsx ou CSV.' };
+  let t; try { t = new TextDecoder('utf-8', { fatal: true }).decode(b); } catch { t = new TextDecoder('windows-1252').decode(b); }
+  // Muitos sistemas exportam uma página com tabela e chamam de .xls.
+  return /<table/i.test(t) ? [...new DOMParser().parseFromString(t, 'text/html').querySelectorAll('tr')].map((l) => [...l.cells].map((c) => c.textContent.trim())) : lerCsv(t);
+}
+const COLS_VENDA = { ccb: /\bccb\b/, convenio: /^convenio/, nome: /^nome/, cpf: /^cpf/, ponto: /^ponto de venda/, status: /^status/, tipo: /^tipo/, prazo: /^prazo/, parcela: /^v(lr|alor)( da)? parcela/, valor: /^v(lr|alor) liquido/, data: /^data ultima/ };
+const dinheiro = (v) => typeof v === 'number' ? v : String(v ?? '').includes(',') ? numero(v) : Number(String(v ?? '').replace(/[^\d.-]/g, '')) || 0; // no arquivo, o ponto é decimal
+function dataVenda(v) {
+  const s = String(v ?? '').trim(), n = Number(s), br = s.match(/^(\d\d?)\/(\d\d?)\/(\d{4})/), is = s.match(/^\d{4}-\d\d-\d\d/);
+  const r = n > 20000 && n < 90000 ? new Date(Date.UTC(1899, 11, 30) + Math.floor(n) * 864e5).toISOString().slice(0, 10) : br ? `${br[3]}-${br[2].padStart(2, '0')}-${br[1].padStart(2, '0')}` : is ? is[0] : '';
+  const d = new Date(r + 'T12:00Z');
+  return r && !isNaN(d) && d.toISOString().startsWith(r) ? r : ''; // 30/02 viraria 02/03
+}
+function vendasDoArquivo(m) {
+  const t = m.slice(0, 30).findIndex((l) => { const x = [...l].map(chaveTexto); return x.some((c) => COLS_VENDA.ccb.test(c)) && x.some((c) => COLS_VENDA.cpf.test(c)); }); if (t < 0) throw { texto: 'Não achei os títulos Número CCB e CPF neste arquivo.' };
+  const tit = [...m[t]].map(chaveTexto), col = Object.fromEntries(Object.entries(COLS_VENDA).map(([k, re]) => [k, tit.findIndex((c) => re.test(c))])), falta = ['status', 'valor', 'data'].filter((k) => col[k] < 0);
+  if (falta.length) throw { texto: 'Falta coluna no arquivo: ' + falta.map((k) => ({ status: 'Status', valor: 'Vlr Liquido do Cliente', data: 'Data Última…' })[k]).join(', ') + '.' };
+  return m.slice(t + 1).map((l) => { const x = (k) => l[col[k]] ?? '', s = (k) => String(x(k)).trim(), cpf = s('cpf').replace(/\D/g, ''); return { ccb: s('ccb'), convenio: s('convenio'), nome: s('nome'), cpf: cpf && cpf.padStart(11, '0'), ponto: s('ponto'), status: s('status'), tipo: s('tipo'), prazo: s('prazo'), parcela: dinheiro(x('parcela')), valor: Math.round(dinheiro(x('valor')) * 100) / 100, data: dataVenda(x('data')) }; }).filter((v) => v.ccb || v.cpf);
+}
+// Só "novo" escrito com todas as letras, sem refin, portabilidade ou saque junto, conta como contratação nova.
+function classificar(tipo) {
+  const x = chaveTexto(tipo), cartao = /\b(cartao|cartoes|rmc|rcc)\b/.test(x), refin = /\b(refin\w*|renov\w*|recompra)\b/.test(x), outro = refin || /\b(port\w*|saque|aumento|agrega\w*|compra)\b/.test(x), novo = !outro && /\b(novo|nova|novos)\b/.test(x);
+  return { novo, cartao, produto: refin ? cartao ? 'Refin cartão' : 'Refin' : cartao ? 'Cartão' : novo ? 'Empréstimo' : tipo };
+}
+const chaveVenda = (v) => [v.cpf, v.data, Number(v.valor).toFixed(2)].join('|');
+function analisarVendas(todas, ponto) {
+  const r = { novas: [], semCliente: [], ja: 0, naoPagas: 0, problema: [] }, vistos = new Set(S.d.importadas.map((x) => String(x.ccb))), antigas = new Map(), donos = new Map();
+  for (const c of S.d.clientes) if (c.cpf) donos.has(c.cpf) ? donos.get(c.cpf).push(c) : donos.set(c.cpf, [c]);
+  // Vendas sem CCB: as da planilha menos as que já vieram de arquivo.
+  const soma1 = (v, n) => antigas.set(chaveVenda(v), (antigas.get(chaveVenda(v)) || 0) + n);
+  S.d.vendas.forEach((v) => { const cpf = v.cpf || cliente(v.clienteId)?.cpf; if (cpf) soma1({ ...v, cpf }, 1); }); S.d.importadas.forEach((v) => soma1({ ...v, cpf: v.cpf && v.cpf.padStart(11, '0') }, -1));
+  for (const v of todas) {
+    if (ponto !== '#todos' && v.ponto !== ponto) continue;
+    if (chaveTexto(v.status) !== 'paga') { r.naoPagas++; continue; }
+    if (vistos.has(v.ccb)) { r.ja++; continue; }
+    if (!v.ccb || !v.data || !(v.valor > 0)) { r.problema.push(v); continue; }
+    vistos.add(v.ccb); if (v.cpf && antigas.get(chaveVenda(v)) > 0) { soma1(v, -1); r.ja++; continue; }
+    const cs = donos.get(v.cpf) || [], c = cs.find((x) => chaveTexto(x.convenio) === chaveTexto(v.convenio)) || cs[0], x = { ...v, ...classificar(v.tipo), c }; if (!c) { r.semCliente.push(x); continue; }
+    const campo = x.cartao ? 'margemCartao' : 'margem';
+    x.margemTxt = !x.novo ? `não desconta: “${v.tipo || 'sem tipo'}” não é claramente contratação nova` : !(v.parcela > 0) ? 'não desconta: sem parcela' : cs.length > 1 && !cs.some((y) => chaveTexto(y.convenio) === chaveTexto(v.convenio)) ? 'não desconta: CPF em mais de um cadastro' : !c.margemEm ? 'não desconta: margem sem data' : c.margemEm >= v.data ? `não desconta: margem de ${dataBr(c.margemEm)}, não anterior à venda` : '';
+    if (!x.margemTxt) { x.desconto = { campo, valor: v.parcela }; x.margemTxt = `desconta ${brl(v.parcela, 2)} da margem${x.cartao ? ' cartão' : ''}`; }
+    r.novas.push(x);
+  }
+  return r;
+}
+const htmlImportar = () => cabecalho('Importar vendas') + `<section class="secao"><p class="fraco">Escolha o arquivo do sistema da promotora (.xlsx ou CSV). Ele é lido só neste computador. Nada é lançado antes da sua confirmação.</p><label class="campo">Arquivo<input type="file" id="impArq" data-m="arquivoVendas" accept=".xlsx,.xls,.csv,.txt"></label><p class="peq" id="erroImp" role="alert"></p><div class="pilha" id="impCorpo"></div></section>`;
+function desenharImportar() {
+  const I = S.imp, pontos = [...new Set(I.linhas.map((v) => v.ponto).filter(Boolean))].sort(), r = I.r = I.ponto ? analisarVendas(I.linhas, I.ponto) : null, linha = (v, extra) => `<tr>${extra}<td>${esc(v.c?.nome || v.nome)}<br><span class="peq fraco">${esc(v.c ? convenioTxt(v.c) : v.convenio)}</span></td><td class="num">${dataBr(v.data)}</td><td>${esc(v.tipo || '—')}</td><td class="dir num">${brl(v.valor, 2)}</td>`;
+  $('#impCorpo').innerHTML = `<label class="campo">Ponto de Venda<select id="impPonto" data-m="pontoVenda">${opcoes([['', 'Escolha'], ...pontos.map((p) => [p, p]), ['#todos', 'Todos']], I.ponto)}</select></label>${!r ? '' : `
+    <p role="status"><b>${plural(r.novas.length, 'nova', 'novas')}, ${plural(r.ja, 'já lançada', 'já lançadas')}</b>${r.semCliente.length ? `, ${plural(r.semCliente.length, 'CPF fora da base', 'CPFs fora da base')}` : ''}${r.naoPagas ? `. ${plural(r.naoPagas, 'não está paga e ficou', 'não estão pagas e ficaram')} de fora` : ''}${r.problema.length ? `. ${plural(r.problema.length, 'linha sem CCB, data ou valor ficou', 'linhas sem CCB, data ou valor ficaram')} de fora` : ''}.</p>
+    ${r.novas.length ? `<div class="rolagem"><table id="impNovas"><thead><tr><th>Cliente</th><th>Data da venda</th><th>Tipo</th><th class="dir">Valor líquido</th><th>Margem</th></tr></thead><tbody>${r.novas.map((v) => linha(v, '') + `<td class="peq">${esc(v.margemTxt)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+    ${r.semCliente.length ? `<h3>CPF não encontrado na base</h3><p class="peq fraco">Marque as que quer lançar mesmo assim. O cliente não é criado.</p><div class="rolagem"><table id="impFora"><thead><tr><th><span class="so-leitor">Lançar</span></th><th>Nome no arquivo</th><th>Data da venda</th><th>Tipo</th><th class="dir">Valor líquido</th></tr></thead><tbody>${r.semCliente.map((v, i) => linha(v, `<td><input type="checkbox" data-m="contarImp" value="${i}" aria-label="Lançar venda de ${esc(v.nome)}"></td>`) + '</tr>').join('')}</tbody></table></div>` : ''}
+    <button type="button" class="btn principal" style="justify-self:start" id="impLancar" data-a="lancarVendas"></button>`}`;
+  mudancas.contarImp();
+}
+const escolhidasImp = () => [...S.imp.r.novas, ...$$('#impFora input:checked').map((x) => S.imp.r.semCliente[x.value])];
+Object.assign(mudancas, {
+  async arquivoVendas(el) {
+    const arq = el.files[0]; if (!arq) return; $('#erroImp').textContent = ''; $('#impCorpo').innerHTML = '';
+    try { const linhas = vendasDoArquivo(await lerPlanilhaVendas(arq)); if (!linhas.length) throw { texto: 'O arquivo não tem nenhuma venda.' }; const p = [...new Set(linhas.map((v) => v.ponto))]; S.imp = { linhas, ponto: p.includes(pref.pontoVenda) ? pref.pontoVenda : p.length === 1 ? p[0] || '#todos' : '' }; desenharImportar(); }
+    catch (e) { $('#erroImp').textContent = e?.texto || 'Não consegui ler este arquivo. Tente salvar como .xlsx ou CSV.'; }
+  },
+  pontoVenda(el) { S.imp.ponto = el.value; if (el.value) { pref.pontoVenda = el.value; salvarPref(); } desenharImportar(); $('#impPonto').focus(); },
+  contarImp() { const b = $('#impLancar'); if (!b) return; const n = escolhidasImp().length; b.disabled = !n; b.textContent = n ? `Lançar ${plural(n, 'venda', 'vendas')}` : 'Nada para lançar'; },
+});
+Object.assign(acoes, {
+  importarVendas() { S.imp = null; abrirPainel(htmlImportar()); $('#ficha').classList.add('largo'); },
+  lancarVendas() {
+    const vs = escolhidasImp(); if (!vs.length) return;
+    // Primeiro a fila: se o navegador não guardar, nada muda na tela.
+    const quando = new Date().toISOString(), itens = vs.map((v) => ({ id: crypto.randomUUID(), quando, acao: 'venda-importada', cliente: v.c?.nome || v.nome, alvo: v.c ? alvoDe(v.c) : { nome: v.nome, cpf: v.cpf, matricula: '', convenio: v.convenio }, ccb: v.ccb, data: v.data, valor: v.valor, parcela: v.parcela, prazo: v.prazo, produto: v.produto, tipoOriginal: v.tipo, pontoVenda: v.ponto, convenio: v.c?.convenio || v.convenio, municipio: v.c?.municipio || municipioDe(v.convenio), telefone: v.c && telAtual(v.c)?.numero || '', desconto: v.desconto || null }));
+    if (!dados.demo && !fila.por(itens)) return avisar('Não consegui salvar neste navegador. Nenhuma venda foi lançada.', { falha: true });
+    for (const v of vs) {
+      if (v.desconto) v.c[v.desconto.campo] = Math.max(0, Math.round((v.c[v.desconto.campo] - v.desconto.valor) * 100) / 100);
+      S.d.vendas.push({ id: 'i' + v.ccb, clienteId: v.c?.id || '', cpf: v.cpf, cliente: v.c?.nome || v.nome, convenio: v.c?.convenio || v.convenio, data: v.data, valor: v.valor, produto: v.produto }); S.d.importadas.push({ ccb: v.ccb, cpf: v.cpf, data: v.data, valor: v.valor });
+    }
+    avisoDesfazer?.remove(); avisoDesfazer = null; // um desfazer antigo apagaria estas vendas da tela
+    dados.guardar(S.d); if (!dados.demo) agendarEnvio(50); $('#ficha').close(); atualizar(); avisar(`${plural(vs.length, 'venda lançada', 'vendas lançadas')}.`);
+  },
+});
+
 /* ===== Erros e sugestões, pelo WhatsApp do Jonas ===== */
-const VERSAO = '28/12/2026 b', WHATS_JONAS = '5585997598628', LIMITE_RELATO = 800; // o número fica visível no código do site
+const VERSAO = '30/12/2026 a', WHATS_JONAS = '5585997598628', LIMITE_RELATO = 800; // o número fica visível no código do site
 function abrirRelato(texto = '') {
   const d = $('#relato'), t = texto.slice(0, LIMITE_RELATO);
   d.innerHTML = `<form class="pilha" id="formRelato" novalidate><div><h2 id="relatoTitulo">Achou um erro ou tem uma ideia?</h2><p class="peq fraco">Conte aqui. A mensagem vai para o WhatsApp do Jonas, que lê, confere e corrige.</p></div>
@@ -1380,16 +1611,16 @@ Object.assign(acoes, {
 
 /* ===== Entrada: conectar à planilha ===== */
 const MARCA = $('.lateral .marca svg').outerHTML;
-const NOVIDADES = ['Meu dia: até 20 contatos por chip, com os mais urgentes primeiro.', 'Modo Foco novo: toque no cliente e tudo abre numa janela só.', 'Visual mais limpo e botão de quarentena.', 'Convênio como está na planilha, também no filtro.', 'Base mostra a data do retorno e o atraso.', 'Corrigido: se o envio falhar ao abrir o site, ele tenta de novo sozinho.'];
+const NOVIDADES = ['Uma senha por dia para abrir o site.', 'Revisão dos contatos de ontem antes de começar.', 'Modo Foco novo, também pela Base de clientes.', 'Arquivo: quem não tem interesse sai da base sem perder o CPF.', 'Situação em cada cliente: atrasado, para hoje, agendado.', 'Importar vendas do Excel, sem repetir.'];
 function conexao() {
   const el = $('#entrada'), n = gerarFicticios().clientes.length;
-  el.innerHTML = `<aside><div class="marca">${MARCA}Consignado na Nuvem</div><h1>Seu dia de consignado, num só lugar.</h1><ol>${['Lê a sua planilha. Não apaga nem muda nada sozinho.', 'Mostra quem chamar hoje e quem está atrasado.', 'Link e chave ficam só neste computador.'].map((t) => `<li>${ico('certo')}<span>${t}</span></li>`).join('')}</ol><section class="novidades" aria-labelledby="novTitulo"><h2 id="novTitulo">Atualização 28/12</h2><ul>${NOVIDADES.map((t) => `<li>${t}</li>`).join('')}</ul></section></aside>
+  el.innerHTML = `<aside><div class="marca">${MARCA}Consignado na Nuvem</div><h1>Seu dia de consignado, num só lugar.</h1><ol>${['Lê a sua planilha. Não apaga nem muda nada sozinho.', 'Mostra quem chamar hoje e quem está atrasado.', 'Link e chave ficam só neste computador.'].map((t) => `<li>${ico('certo')}<span>${t}</span></li>`).join('')}</ol><section class="novidades" aria-labelledby="novTitulo"><h2 id="novTitulo">Atualização 30/12</h2><ul>${NOVIDADES.map((t) => `<li>${t}</li>`).join('')}</ul></section></aside>
   <main><div class="caixa"><h2 id="cxTitulo">Conectar à planilha</h2><div class="abas" role="group" aria-label="Como entrar"><button type="button" data-a="abaConexao" data-v="planilha" aria-pressed="true">Minha planilha</button><button type="button" data-a="abaConexao" data-v="demo" aria-pressed="false">Demonstração</button></div>
     <form class="pilha" id="formConexao" novalidate><label class="campo">Link de leitura<input id="cxLink" inputmode="url" value="${esc(pref.link)}" placeholder="https://script.google.com/…/exec" autocomplete="off" spellcheck="false"></label>
-      <div class="campo"><label for="cxChave">Chave</label><div class="com-botao"><input id="cxChave" type="password" value="${esc(pref.chave)}" autocomplete="off"><button type="button" class="btn" data-a="mostrarChave" aria-label="Mostrar chave">Mostrar</button></div></div>
+      <div class="campo"><label for="cxChave">Chave</label><div class="com-botao"><input id="cxChave" type="password" value="${trancado() ? '' : esc(pref.chave)}" autocomplete="off"><button type="button" class="btn" data-a="mostrarChave" aria-label="Mostrar chave">Mostrar</button></div></div>
       <p class="peq" id="erroConexao" role="alert"></p><button type="submit" class="btn principal" id="cxAbrir">Conectar e abrir</button></form>
     <div class="pilha" id="cxDemo" hidden><p>Abre o site com ${n} clientes fictícios. Serve para conhecer e treinar, sem tocar na sua planilha.</p><button type="button" class="btn principal" data-a="abrirDemo">Abrir demonstração</button></div>
-    ${S.d ? '<button type="button" class="btn" data-a="voltarSistema">Voltar sem trocar</button>' : ''}</div>
+    ${S.d || trancado() ? '<button type="button" class="btn" data-a="voltarSistema">Voltar sem trocar</button>' : ''}</div>
     <button type="button" class="link" data-a="relatar">Achou um erro ou tem uma ideia? Enviar pelo WhatsApp</button></main>`;
   $('#app').hidden = true; el.hidden = false; document.title = 'Conectar · Consignado na Nuvem'; scrollTo(0, 0); $('#cxLink').focus();
 }
@@ -1415,12 +1646,12 @@ async function conectar() {
     $('#entrada').inert = false; b.disabled = false; b.textContent = 'Conectar e abrir';
     return erro('Não consegui ler. Confira o link e a chave.' + (['chave', 'rede', undefined].includes(e?.motivo) ? '' : ' ' + (MOTIVOS[e.motivo] || '')), '#cxLink');
   }
-  $('#entrada').inert = false; S.estado = 'ok'; S.aba = 'visao'; const salvou = salvarPref(); entrar();
+  $('#entrada').inert = false; S.estado = 'ok'; S.aba = 'visao'; pref.senhaEm = hoje(); const salvou = salvarPref(); entrar();
   if (!salvou) avisar('Este navegador não deixou salvar o link e a chave. Eles valem só até fechar a página.', { falha: true });
 }
 Object.assign(acoes, {
-  trocarLigacao: conexao,
-  voltarSistema: () => entrar(),
+  trocarLigacao() { if ($('#senha').open) $('#senha').close(); conexao(); },
+  voltarSistema: () => iniciar(),
   abaConexao(b) { $$('.abas button').forEach((x) => x.setAttribute('aria-pressed', x === b)); $('#formConexao').hidden = b.dataset.v !== 'planilha'; $('#cxDemo').hidden = b.dataset.v !== 'demo'; },
   mostrarChave(b) { const i = $('#cxChave'), ver = i.type === 'password'; i.type = ver ? 'text' : 'password'; b.textContent = ver ? 'Ocultar' : 'Mostrar'; b.setAttribute('aria-label', b.textContent + ' chave'); },
   abrirDemo() { Object.assign(S, { demo: true, d: null, aba: 'visao', falhas: [], erros: [] }); entrar(); },
@@ -1437,12 +1668,120 @@ function abrirDia() { // uma vez por dia: cards em sequência e contagem curta
   const alvos = $$('#tela [data-n][data-f]').map((el) => ({ el, n: +el.dataset.n, f: fmt[el.dataset.f] }));
   (function passo(t) { const p = Math.min(1, Math.max(0, (t - t0) / 600)), s = 1 - (1 - p) ** 3; alvos.forEach((a) => { a.el.textContent = a.f(a.n * s); }); if (p < 1) requestAnimationFrame(passo); })(t0);
 }
-async function entrar() { $('#entrada').hidden = true; $('#entrada').innerHTML = ''; $('#app').hidden = false; faixa(); mostrarPendentes(); S.d ? atualizar() : await carregar(); if (S.d) abrirDia(); }
+/* ===== Abertura: senha, novidades, revisão, Meu dia =====
+   A chave continua guardada para enviar o que ficou pendente: a senha do dia protege a tela, não o computador. */
+const trancado = () => !!(!S.demo && pref.link && pref.chave && pref.senhaEm !== hoje() && guarda.ler('sc2_pref')?.senhaEm !== hoje());
+let aposSenha = null;
+function pedirSenha(depois) {
+  const d = $('#senha'); aposSenha = depois; if (d.open) return;
+  const n = fila.ler().length;
+  d.innerHTML = `<form class="caixa pilha" id="formSenha" novalidate><div class="marca">${MARCA}Consignado na Nuvem</div><h1 id="senhaTitulo">${cumprimento()}${pref.nome ? ', ' + esc(pref.nome.split(' ')[0]) : ''}.</h1><p class="fraco">Digite a senha para começar o dia.${n ? ` ${plural(n, 'mudança ainda vai ser enviada', 'mudanças ainda vão ser enviadas')}; nada se perdeu.` : ''}</p>
+    <label class="campo">Link de leitura<input value="${esc(pref.link)}" readonly tabindex="-1"></label><div class="campo"><label for="snChave">Senha (a chave da planilha)</label><div class="com-botao"><input id="snChave" type="password" autocomplete="off" autofocus><button type="button" class="btn" data-a="mostrarSenha">Mostrar</button></div></div>
+    <p class="peq" id="erroSenha" role="alert"></p><button type="submit" class="btn principal" id="snAbrir">Entrar</button><button type="button" class="link" data-a="trocarLigacao">Trocar link ou chave</button></form>`;
+  d.showModal(); $('#snChave').focus();
+}
+async function conferirSenha() {
+  const v = $('#snChave').value.trim(), b = $('#snAbrir'), erro = (x) => { $('#erroSenha').textContent = x; $('#snChave').select(); }; if (b.disabled) return;
+  if (!v) return erro('Digite a senha.');
+  if (v !== pref.chave) { // pode ter sido trocada na planilha
+    b.disabled = true; b.textContent = 'Conferindo…';
+    try { await pedir('ler', { chave: v }); pref.chave = v; } catch (e) { return erro(e?.motivo === 'rede' ? 'A senha não é a guardada aqui, e não consegui falar com a planilha para conferir.' : MOTIVOS[e?.motivo] && e.motivo !== 'chave' ? MOTIVOS[e.motivo] : 'A senha não confere.'); } finally { b.disabled = false; b.textContent = 'Entrar'; }
+  }
+  pref.senhaEm = hoje(); salvarPref(); const f = aposSenha; aposSenha = null; $('#senha').close(); $('#senha').innerHTML = ''; f?.();
+}
+$('#senha').addEventListener('keydown', (ev) => { if (ev.key === 'Escape') ev.preventDefault(); });
+$('#senha').addEventListener('cancel', (ev) => ev.preventDefault());
+$('#senha').addEventListener('close', () => { noTopo().append($('#avisos')); if (aposSenha && $('#entrada').hidden && trancado()) pedirSenha(aposSenha); });
+acoes.mostrarSenha = (b) => { const i = $('#snChave'), ver = i.type === 'password'; i.type = ver ? 'text' : 'password'; b.textContent = ver ? 'Ocultar' : 'Mostrar'; };
+// Site aberto de um dia para o outro: o primeiro uso pede a senha por cima. O que estava digitado continua embaixo.
+function conferirDia(ev) { if ($('#senha').open || !$('#entrada').hidden || document.hidden || !trancado()) return; ev?.preventDefault(); ev?.stopImmediatePropagation(); pedirSenha(() => { atualizarPorTras(); abertura(); }); }
+for (const x of ['pointerdown', 'keydown']) document.addEventListener(x, conferirDia, true);
+document.addEventListener('visibilitychange', () => conferirDia());
+function iniciar() { if (!trancado()) return entrar(); $('#entrada').hidden = true; $('#entrada').innerHTML = ''; $('#app').hidden = true; pedirSenha(entrar); }
+async function abertura() {
+  if (!S.d || trancado()) return;
+  if (!dados.demo) {
+    if (pref.viu !== VERSAO) await novidades();
+    if (S.d.revisaoAdiada !== hoje() && pendentesRevisao().length) await revisao();
+    if (!$('dialog[open]')) { if (pref.abriuEm !== hoje()) S.aba = 'dia'; atualizar(); }
+  }
+  abrirDia();
+}
+
+/* ===== Novidades: telas que passam para o lado. Os desenhos usam só as cores do tema e dados inventados. ===== */
+const D = {
+  cx: (x, y, w, h, cor = 'card', r = 6) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="var(--${cor})" stroke="var(--borda)"/>`,
+  tx: (x, y, s, { cor = 'texto', n = 11, b = '', m = 'start' } = {}) => `<text x="${x}" y="${y}" font-size="${n}" text-anchor="${m}" fill="var(--${cor})" ${b && 'font-weight="700"'}>${s}</text>`,
+  bt: (x, y, w, s, forte) => `<rect x="${x}" y="${y}" width="${w}" height="20" rx="5" fill="var(--${forte ? 'botao' : 'card'})" stroke="var(--${forte ? 'botao' : 'contorno'})"/>${D.tx(x + w / 2, y + 14, s, { n: 10, b: 1, m: 'middle', cor: forte ? 'botao-texto' : 'texto' })}`,
+};
+const TELAS_NOVAS = [
+  ['Uma senha por dia', 'No primeiro acesso do dia, o link já vem preenchido e você digita só a senha. O que faltava enviar continua guardado.', () => D.cx(90, 22, 180, 136) + D.tx(180, 50, 'Bom dia.', { n: 15, b: 1, m: 'middle' }) + D.cx(108, 64, 144, 22, 'suave') + D.tx(116, 79, 'https://script…/exec', { cor: 'fraco', n: 10 }) + D.cx(108, 94, 144, 22) + D.tx(116, 109, '••••••••••', { n: 12 }) + D.bt(108, 126, 144, 'Entrar', 1)],
+  ['Antes de começar, a revisão', 'O site mostra os contatos do último dia sem resultado. Todos vêm como “Sem retorno”: mude só as exceções. A quarentena só entra depois daqui.', () => ['Ana Exemplo', 'Bruno Exemplo', 'Carla Exemplo'].map((n, i) => D.cx(24, 20 + i * 42, 312, 34) + D.tx(34, 41 + i * 42, n, { b: 1 }) + D.bt(150, 27 + i * 42, 72, 'Respondeu', i === 0) + D.bt(230, 27 + i * 42, 96, 'Sem retorno', i > 0)).join('') + D.bt(226, 150, 110, 'Salvar', 1)],
+  ['Três mensagens, depois pausa', 'Cada contato concluído conta uma vez: primeiro contato, follow-up e encerramento. Sem resposta aos três, quarentena. Quem responde sai da sequência.', () => ['1º contato', 'Follow-up', 'Encerrar', 'Quarentena'].map((n, i) => D.cx(14 + i * 86, 66, 74, 44, i === 3 ? 'suave' : 'card') + D.tx(51 + i * 86, 92, n, { n: 11, b: 1, m: 'middle' }) + (i ? `<path d="M${3 + i * 86} 88h8" stroke="var(--acao)" stroke-width="2"/>` : '')).join('')],
+  ['Modo Foco também na Base', 'Clique no cliente, no Meu dia ou na Base. Margens e Simulação ficam em abas, a etapa muda no topo, e “Cliente potencial” avisa quando há margem.', () => D.cx(20, 14, 320, 152) + D.tx(180, 38, 'Cliente Exemplo', { n: 14, b: 1, m: 'middle' }) + D.bt(120, 46, 120, 'Refinanciamento') + D.cx(32, 76, 140, 44) + D.tx(40, 92, 'Olá, tudo bem?', { n: 10 }) + D.bt(32, 128, 140, 'Enviar WhatsApp', 1) + D.bt(186, 76, 70, 'Margens') + D.bt(260, 76, 70, 'Simulação') + `<rect x="186" y="106" width="144" height="22" rx="5" fill="none" stroke="var(--acao)"/>` + D.tx(194, 121, '★ Cliente potencial', { n: 11, b: 1 })],
+  ['Base mais limpa', 'Cada cliente mostra a situação: primeiro contato, atrasado, para hoje, agendado ou sem próximo retorno. Quem não tem interesse vai para o arquivo e dá para trazer de volta.', () => [['Atrasado', 'Ana Exemplo'], ['Para hoje', 'Bruno Exemplo'], ['Agendado', 'Carla Exemplo']].map(([s, n], i) => D.cx(16 + i * 112, 40, 104, 100) + D.tx(26 + i * 112, 64, n, { n: 11, b: 1 }) + `<rect x="${26 + i * 112}" y="76" width="66" height="18" rx="4" fill="var(--${i ? 'suave' : 'alerta-fundo'})"/>` + D.tx(32 + i * 112, 89, s, { n: 10, b: 1, cor: i ? 'texto' : 'alerta-texto' }) + D.bt(26 + i * 112, 108, 84, 'WhatsApp')).join('')],
+  ['Vendas direto do Excel', 'Em Metas e vendas, importe o arquivo da promotora. O site mostra uma prévia, não repete venda já lançada e desconta a parcela da margem quando a contratação é nova.', () => D.cx(24, 26, 110, 128) + [0, 1, 2, 3].map((i) => D.cx(34, 40 + i * 26, 90, 18, i ? 'card' : 'suave', 2)).join('') + '<path d="M148 90h44m-12-10 12 10-12 10" fill="none" stroke="var(--acao)" stroke-width="3"/>' + D.cx(206, 44, 130, 92) + D.tx(271, 76, '12 novas', { n: 16, b: 1, m: 'middle' }) + D.tx(271, 98, '8 já lançadas', { n: 12, cor: 'fraco', m: 'middle' }) + D.bt(218, 108, 106, 'Lançar', 1)],
+];
+let telaNova = 0;
+function novidades() {
+  const d = $('#novidades'); telaNova = 0;
+  d.innerHTML = `<div class="trilho" id="nvTrilho">${TELAS_NOVAS.map(([n, x, fig], i) => `<section aria-label="${i + 1} de ${TELAS_NOVAS.length}"><svg viewBox="0 0 360 180" aria-hidden="true"><rect width="360" height="180" fill="var(--fundo)"/>${fig()}</svg><div class="texto"><h2 ${i ? '' : 'id="novasTitulo"'}>${n}</h2><p>${x}</p></div></section>`).join('')}</div>
+    <div class="nv-pe"><button type="button" class="btn quieto" data-a="fecharNovidades">Pular</button><span class="num peq fraco" id="nvConta" aria-live="polite"></span><span class="linha"><button type="button" class="btn" id="nvVolta" data-a="passarNovidade" data-v="-1">Voltar</button><button type="button" class="btn principal" id="nvPassa" data-a="passarNovidade" data-v="1"></button></span></div>`;
+  mostrarNovidade(); if (!d.open) d.showModal(); $('#nvPassa').focus();
+  return new Promise((r) => d.addEventListener('close', () => { pref.viu = VERSAO; salvarPref(); noTopo().append($('#avisos')); r(); }, { once: true }));
+}
+function mostrarNovidade() {
+  const fim = telaNova === TELAS_NOVAS.length - 1; $('#nvTrilho').style.transform = `translateX(-${telaNova * 100}%)`;
+  $$('#nvTrilho section').forEach((x, i) => { x.inert = i !== telaNova; }); $('#nvConta').textContent = `${telaNova + 1} de ${TELAS_NOVAS.length}`; $('#nvVolta').disabled = !telaNova; $('#nvPassa').textContent = fim ? 'Começar' : 'Próxima';
+}
+Object.assign(acoes, {
+  novidades: () => novidades(), fecharNovidades: () => $('#novidades').close(),
+  passarNovidade(b) { const n = telaNova + +b.dataset.v; if (n >= TELAS_NOVAS.length) return $('#novidades').close(); telaNova = Math.max(0, n); mostrarNovidade(); if (!telaNova) $('#nvPassa').focus(); },
+});
+
+/* ===== Revisão dos contatos ===== */
+const RESULTADOS_REV = { respondeu: ['Respondeu', 'respondeu', 'responderam'], sem: ['Sem retorno', 'sem retorno', 'sem retorno'], bloqueou: ['Não chegou / Bloqueou', 'não chegou ou bloqueou', 'não chegaram ou bloquearam'], interesse: ['Sem interesse', 'sem interesse', 'sem interesse'], errado: ['Número errado', 'número errado', 'números errados'] };
+function pendentesRevisao() {
+  const donos = new Map(ativos().map((c) => [chaveCliente(c), c]));
+  return Object.entries(S.d.contatos).filter(([k, e]) => !e.ok && e.data < hoje() && donos.has(k)).map(([k, e]) => ({ k, e, c: donos.get(k) })).sort((a, b) => (a.e.data + a.e.hora).localeCompare(b.e.data + b.e.hora));
+}
+function revisao() {
+  const d = $('#revisao'), lista = pendentesRevisao(); if (!lista.length || d.open) return Promise.resolve();
+  d.innerHTML = `<header><h1 id="revTitulo" tabindex="-1">Antes de começar o dia</h1><p class="peq fraco">Todos já vêm como “Sem retorno”. Mude só as exceções.</p></header>
+    <div class="rev-lista">${lista.map(({ k, e, c }, i) => `<fieldset class="rev" data-k="${esc(k)}"><legend class="so-leitor">${esc(c.nome)}</legend><div class="quem"><b>${esc(c.nome)}</b><p class="peq fraco">${esc(convenioTxt(c))} · <span class="num">${esc(telBr(e.tel) || 'sem telefone')}</span> · ${esc(e.chip)} · <span class="num">${dataBr(e.data).slice(0, 5)}${e.hora ? ' ' + esc(e.hora) : ''}</span></p></div><div class="rev-op">${e.tel ? `<button type="button" class="btn peq" data-a="abrirConversa" data-v="${esc(e.tel)}">Abrir conversa</button>` : ''}${Object.entries(RESULTADOS_REV).map(([v, [n]]) => `<label class="${v}"><input type="radio" name="rev${i}" value="${v}" data-m="revisar" ${v === 'sem' ? 'checked' : ''}><span>${n}</span></label>`).join('')}</div></fieldset>`).join('')}</div>
+    <footer><span class="peq fraco" id="revResumo" aria-live="polite"></span><span class="linha"><button type="button" class="btn quieto" data-a="adiarRevisao">Revisar depois</button><button type="button" class="btn forte" data-a="salvarRevisao">${ico('certo')}Salvar e começar o dia</button></span></footer>`;
+  $('#revResumo').textContent = resumoRevisao(); d.showModal(); $('#revTitulo').focus();
+  return new Promise((r) => d.addEventListener('close', () => { noTopo().append($('#avisos')); r(); }, { once: true }));
+}
+const marcados = () => $$('#revisao .rev').map((x) => ({ k: x.dataset.k, v: $('input:checked', x).value }));
+const resumoRevisao = () => { const m = marcados(); return Object.entries(RESULTADOS_REV).map(([v, [, um, muitos]]) => [m.filter((x) => x.v === v).length, um, muitos]).filter(([n]) => n).map((x) => plural(...x)).join(' · '); };
+const APLICAR_REV = {
+  respondeu(c, e) { const t = telDoContato(c, e); if (t && t.status !== 'descartado') t.status = 'respondeu'; Object.assign(c, { resultado: 'Respondeu', tentativas: 0, quarentenaAte: '', proximoRetorno: hoje(), feitoEm: '' }); e.ok = true; },
+  sem: confirmarSemRetorno,
+  bloqueou(c, e) { const t = telDoContato(c, e); if (telUtil(t)) t.status = 'inativo'; arquivar(c, 'Descartado', 'Bloqueou'); },
+  interesse(c) { arquivar(c, 'Sem interesse', 'Sem interesse'); },
+  errado: (c) => numeroErrado(c),
+};
+mudancas.revisar = () => { $('#revResumo').textContent = resumoRevisao(); };
+Object.assign(acoes, {
+  revisar: () => revisao(),
+  abrirConversa(b) { if (dados.demo) return avisar('Demonstração: o WhatsApp não abre.'); abrirZap(b.dataset.v); },
+  adiarRevisao: () => $('#revisao').close(),
+  async salvarRevisao() {
+    const m = marcados(), saem = m.filter((x) => x.v === 'bloqueou' || x.v === 'interesse').length;
+    if (!await confirmar({ titulo: 'Salvar a revisão?', texto: `${resumoRevisao()}.${saem ? ` ${plural(saem, 'cliente vai', 'clientes vão')} para o arquivo.` : ''}`, botao: 'Salvar', classe: 'principal' })) return;
+    const lista = new Map(pendentesRevisao().map((x) => [x.k, x])); for (const { k, v } of m) { const x = lista.get(k); if (x) APLICAR_REV[v](x.c, x.e); }
+    gravar(); $('#revisao').close(); atualizar(); avisar('Revisão salva. Bom trabalho!');
+  },
+});
+$('#revisao').addEventListener('close', () => { if (S.d && pendentesRevisao().length) { S.d.revisaoAdiada = hoje(); dados.guardar(S.d); } });
+
+async function entrar() { $('#entrada').hidden = true; $('#entrada').innerHTML = ''; $('#app').hidden = false; faixa(); mostrarPendentes(); S.d ? atualizar() : await carregar(); await abertura(); }
 
 /* ===== Início ===== */
 document.documentElement.dataset.tema = pref.tema;
 montarMenu(); montarTopo();
-pref.link && pref.chave ? entrar() : conexao();
+pref.link && pref.chave ? iniciar() : conexao();
 </script>
 </body>
 </html>
