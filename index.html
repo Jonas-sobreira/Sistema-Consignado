@@ -196,6 +196,17 @@ input[type=checkbox],input[type=radio]{accent-color:var(--botao);width:17px;heig
 .rev-op input:checked+span{background:var(--texto);border-color:var(--texto);color:var(--card);font-weight:650} .rev-op .respondeu input:checked+span{background:var(--botao);border-color:var(--botao);color:var(--botao-texto)} .rev-op .bloqueou input:checked+span,.rev-op .interesse input:checked+span,.rev-op .errado input:checked+span{background:var(--alerta-fundo);border-color:var(--alerta-texto);color:var(--alerta-texto)} .rev-op input:focus-visible+span{outline:3px solid var(--acao);outline-offset:2px}
 #senha{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:var(--fundo)} #senha[open]{display:grid;place-items:center;padding:20px;overflow-y:auto} #senha .caixa{width:min(400px,100%)} #senha .marca{padding:0;color:var(--texto)} #senha h1{font-size:24px}
 #novidades{width:min(560px,calc(100vw - 24px));border-radius:12px;overflow:hidden} .trilho{display:flex;transition:transform .25s ease-out} .trilho section{flex:0 0 100%;min-width:0} .trilho svg{display:block;width:100%;height:auto;font-family:inherit;stroke:none} .trilho .texto{padding:18px 24px 6px;display:grid;gap:6px;min-height:128px;align-content:start} .nv-pe{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 24px 18px}
+/* Importar clientes */
+#importar{width:min(1160px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);border-radius:12px;overflow:hidden} #importar[open]{display:flex;flex-direction:column} #importar header{padding:20px 24px 12px} #importar footer{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:14px 24px;border-top:1px solid var(--borda)} #importar footer>:first-child{flex:1 1 240px}
+#importar #avisos{position:absolute;inset:8px auto auto 50%;transform:translateX(-50%);margin:0;pointer-events:none} #importar #avisos button{pointer-events:auto}
+.ci-corpo{overflow-y:auto;min-height:0;padding:4px 24px 20px;display:grid;gap:18px;align-content:start} .ci-corpo h2{font-size:15px} .ci-corpo progress{appearance:none;display:block;width:100%;height:10px;border:0;border-radius:99px;overflow:hidden;background:var(--suave)} .ci-corpo progress::-webkit-progress-bar{background:var(--suave)} .ci-corpo progress::-webkit-progress-value{background:var(--acao)} .ci-corpo ul{margin:0;padding-left:20px}
+.ci-duas{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;align-items:start} .ci-duas>*{min-width:0} .ci-tipos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ci-tipos button{min-height:60px;padding:8px 10px;border:1px solid var(--contorno);border-radius:10px;background:var(--card);color:var(--texto);font:inherit;font-weight:650;cursor:pointer} .ci-tipos button:hover{border-color:var(--texto)} .ci-tipos [aria-pressed=true]{border-color:var(--acao);box-shadow:inset 0 0 0 2px var(--acao);background:color-mix(in srgb,var(--acao) 13%,var(--card))}
+.ci-etq{display:flex;flex-wrap:wrap;gap:6px} .ci-etq button{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:4px 12px;border:1px solid var(--contorno);border-radius:99px;background:var(--card);color:var(--texto);font:inherit;font-size:13px;font-weight:600;cursor:grab} .ci-etq svg{width:14px;height:14px} .ci-etq .posta,.ci-tab button.posta{background:var(--botao);border-color:var(--botao);color:var(--botao-texto)} .ci-etq button[aria-pressed=true]{outline:3px solid var(--acao);outline-offset:2px}
+.ci-tab{border:1px solid var(--borda)} .ci-tab th,.ci-tab td{padding:6px 8px;border:1px solid var(--borda);text-align:left;white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis} .ci-tab th button{width:100%;min-width:96px;min-height:34px;padding:4px 10px;border:1px dashed var(--contorno);border-radius:6px;background:var(--card);color:var(--texto);font:inherit;font-size:13px;font-weight:600;cursor:pointer} .ci-tab .alvo{background:color-mix(in srgb,var(--acao) 13%,var(--card))}
+.ci-resumo{border:1px solid var(--borda);border-radius:10px;padding:14px} .ci-resumo dl{margin:10px 0 0;display:grid;gap:10px} .ci-resumo dl div{display:flex;flex-direction:column-reverse} .ci-resumo dt{font-size:13px;color:var(--fraco)} .ci-resumo dd{margin:0;font-size:22px;font-weight:700;line-height:1.2} #importar .bom{color:var(--link)} #importar .ruim,#importar .atencao{color:var(--alerta-texto)}
+.ci-conv{display:grid;gap:10px} .ci-mun{display:grid;grid-template-columns:minmax(150px,220px) minmax(200px,320px) minmax(0,1fr);gap:6px 14px;align-items:center;padding:8px 12px;border-radius:8px;background:var(--suave)} .ci-mun label{overflow-wrap:anywhere} .ci-mun svg{width:14px;height:14px;vertical-align:-2px;margin-right:4px} .ci-lista{max-height:220px;overflow-y:auto;margin-top:8px}
+@media (max-width:900px){.ci-duas{grid-template-columns:minmax(0,1fr)} .ci-resumo dl{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))} .ci-mun{grid-template-columns:minmax(0,1fr)}} @media (max-width:760px){.ci-tipos{grid-template-columns:1fr 1fr} .ci-corpo{padding:4px 14px 16px} #importar header{padding:16px 14px 10px} #importar footer{padding:12px 14px} .ci-etq button,.ci-tab th button{min-height:42px}}
 #ficha.largo{width:min(920px,100vw)} #ficha.centro.largo{width:min(920px,calc(100vw - 32px))}
 @media (max-width:900px){.rev{grid-template-columns:minmax(0,1fr)}} @media (max-width:760px){.rev-lista{padding:0 12px 12px} #revisao header{padding:16px 14px 10px} #revisao footer{padding:12px 14px} .rev-op label span,.rev-op .btn{min-height:40px}}
 /* No Meu dia nada abre na lateral: cadastro e avisos também aparecem no centro. */
@@ -269,6 +280,7 @@ dialog{border:1px solid var(--borda);background:var(--card);color:var(--texto);p
 <div id="menuTema" popover></div>
 <dialog id="foco" aria-labelledby="focoTitulo"></dialog>
 <dialog id="revisao" aria-labelledby="revTitulo"></dialog>
+<dialog id="importar" aria-labelledby="ciTitulo"></dialog>
 <dialog id="ficha" aria-labelledby="fichaTitulo"></dialog>
 <dialog id="confirma" aria-labelledby="confirmaTitulo"></dialog>
 <dialog id="relato" aria-labelledby="relatoTitulo"></dialog>
@@ -470,13 +482,13 @@ function converterPlanilha(guias, cfg = {}) {
   juntarGrafias([...clientes, ...convenios]);
   const com = cfg.comissao && typeof cfg.comissao === 'object' ? cfg.comissao : {}, ouNada = (v) => typeof v === 'number' ? v : null;
   if (conf.statusEstranho) avisos.push(plural(conf.statusEstranho, 'telefone está', 'telefones estão') + ' com status que não conheço');
-  return { clientes, convenios, vendas, avisos, conf, contatos: {}, importadas: cfg.importadas, config: { metas, metaPadrao: 0, parcelaMinima: cfg.parcelaMinima > 0 ? cfg.parcelaMinima : 50, prazos: Object.fromEntries(Object.entries(prazosPadrao()).map(([k, d]) => [k, cfg.prazos?.[k] >= 1 ? Math.round(cfg.prazos[k]) : d])), comissao: { taxa: ouNada(com.taxa), total: ouNada(com.total) }, campanha: { taxa: vNum(camp.taxa || 0) || '', inicio: vData(camp.inicio), fim: vData(camp.fim) }, mensagens: Object.fromEntries(Object.entries(MODELOS).map(([k, m]) => [k, [...m.textos]])) }, lidoEm: new Date().toISOString() };
+  return { clientes, convenios, vendas, avisos, conf, contatos: {}, importadas: cfg.importadas, script: { vendas: Array.isArray(cfg.importadas), clientes: !!cfg.recursos?.includes('importar-clientes') }, config: { metas, metaPadrao: 0, parcelaMinima: cfg.parcelaMinima > 0 ? cfg.parcelaMinima : 50, prazos: Object.fromEntries(Object.entries(prazosPadrao()).map(([k, d]) => [k, cfg.prazos?.[k] >= 1 ? Math.round(cfg.prazos[k]) : d])), comissao: { taxa: ouNada(com.taxa), total: ouNada(com.total) }, campanha: { taxa: vNum(camp.taxa || 0) || '', inicio: vData(camp.inicio), fim: vData(camp.fim) }, mensagens: Object.fromEntries(Object.entries(MODELOS).map(([k, m]) => [k, [...m.textos]])) }, lidoEm: new Date().toISOString() };
 }
 const MOTIVOS = { chave: 'A chave não confere. Copie de novo a chave da planilha.', 'nao-e-teste': 'Esta planilha não é de teste. O nome dela precisa ter a palavra TESTE.', estrutura: 'Li a planilha, mas não reconheci a guia CLIENTES.', falha: 'O script da planilha deu erro.', fila: 'A guia ATUALIZAÇÕES DO SITE não existe ou está sem os títulos esperados.', rede: 'Não consegui falar com a planilha. Confira a internet, o link e se o acesso do script está como "Qualquer pessoa".' };
 async function pedir(acao, extra = {}) {
   let ret;
   // A chave vai no corpo, nunca no endereço.
-  try { ret = await (await fetch(pref.link, { method: 'POST', body: JSON.stringify({ chave: pref.chave, acao, ...extra }), signal: AbortSignal.timeout(acao === 'aplicar' ? 330000 : 60000) })).json(); } catch { throw { motivo: 'rede' }; }
+  try { ret = await (await fetch(pref.link, { method: 'POST', body: JSON.stringify({ chave: pref.chave, acao, ...extra }), signal: AbortSignal.timeout(acao === 'aplicar' || acao === 'importar-clientes' ? 330000 : 60000) })).json(); } catch { throw { motivo: 'rede' }; }
   if (!ret.ok) throw { motivo: ret.erro };
   return ret;
 }
@@ -528,7 +540,7 @@ function diferencas(a, d) {
   return itens;
 }
 // Dados guardados por uma versão anterior do site não têm estes campos.
-function completar(d) { d.contatos ||= {}; d.importadas ||= []; d.config.prazos ||= prazosPadrao(); d.config.parcelaMinima ||= 50; return d; }
+function completar(d) { d.contatos ||= {}; d.importadas ||= []; d.script ||= {}; d.config.prazos ||= prazosPadrao(); d.config.parcelaMinima ||= 50; return d; }
 const dados = {
   get demo() { return S.demo || !(pref.link && pref.chave); },
   async ler() {
@@ -675,7 +687,7 @@ document.addEventListener('input', (ev) => { $$('#erroForm,#erroConexao,#erroRel
 addEventListener('resize', posicionarPilula);
 
 /* ===== Avisos, confirmação e desfazer ===== */
-const noTopo = () => $('#senha[open]') || $('#relato[open]') || $('#confirma[open]') || $('#ficha[open]') || $('#revisao[open]') || $('#foco[open]') || document.body;
+const noTopo = () => $('#senha[open]') || $('#relato[open]') || $('#confirma[open]') || $('#ficha[open]') || $('#revisao[open]') || $('#importar[open]') || $('#foco[open]') || document.body;
 let avisoDesfazer = null;
 // falha: problema do sistema (não de preenchimento); fica guardado no painel de avisos.
 function avisar(texto, { erro = false, falha = false, desfazer = null, relato = texto } = {}) {
@@ -737,7 +749,7 @@ const cliente = (id) => S.d.clientes.find((c) => c.id === id);
 const convenioDe = (c) => S.d.convenios.find((v) => v.nome === c.convenio);
 const lugarVenda = (nome) => S.d.convenios.find((v) => v.nome === nome)?.municipio || municipioDe(nome);
 // Só para as mensagens: a data da lista ("Morada Nova 23/12") é interna e não vai para o cliente.
-const lugar = (c) => (c.municipio || c.convenio || 'Sem convênio').replace(/\s+\d{1,2}\/\d{1,2}(\/\d{2,4})?$/, '');
+const lugar = (c) => semDataLista(c.municipio || c.convenio || 'Sem convênio');
 const fiel = (c) => c.etapa === 'Cliente fidelizado';
 // Arquivado continua na planilha, na mesma linha, só com a etapa trocada. Assim o CPF não volta em outra importação;
 // se voltar numa linha repetida, ela também fica de fora.
@@ -858,7 +870,7 @@ function modeloDe(c) {
 }
 const VARIAVEIS = ['nome', 'convenio', 'municipio', 'consultor', 'saudacao', 'valor'];
 const cumprimento = (h = new Date().getHours()) => h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
-const semDataLista = (s) => s.replace(/\s+\d{1,2}\/\d{1,2}(\/\d{2,4})?$/, '');
+const semDataLista = (s) => s.replace(/[\s(–-]+\d{1,2}[/.-]\d{1,2}([/.-]\d{2,4})?\)?\s*$/, '');
 // {valor} sem simulação salva fica como está: é o sinal para não enviar.
 const preencher = (texto, c) => texto.replace(/\{(\w+)\}/g, (tudo, k) => ({ nome: titulo(c.nome.trim().split(/\s+/)[0]), convenio: semDataLista(c.convenio || '') || lugar(c), municipio: lugar(c), consultor: pref.nome || 'seu consultor', saudacao: cumprimento(), valor: c.simulacao && c.valor > 0 ? brl(c.valor, 2) : tudo })[semAcento(k)] ?? tudo);
 const faltaValor = (texto) => /\{valor\}/i.test(texto) && !avisar('Esta mensagem usa {valor}, mas o cliente não tem simulação salva. Salve a simulação antes de enviar.', { erro: true });
@@ -1051,16 +1063,17 @@ function filtrarBase(sit = S.f.baseSit) {
     && (!q || semAcento(`${c.nome} ${c.convenio} ${c.municipio} ${c.matricula}`).includes(q) || (dig.length > 2 && dig.length === q.replace(/[.\-() ]/g, '').length && (c.cpf.includes(dig) || c.telefones.some((t) => t.numero.includes(dig)))))
   ).sort(ORDENAR[f.baseOrd][1]);
 }
+const BTN_IMPORTAR = '<button type="button" class="btn" id="btnImportar" data-a="importarClientes">Importar clientes</button>';
 telas.base = () => {
   const f = S.f;
-  if (!S.d.clientes.length) return vazio('Nenhum cliente na base', 'Cadastre o primeiro cliente para começar.', '<button class="btn principal" data-a="novoCliente">Novo cliente</button>');
+  if (!S.d.clientes.length) return vazio('Nenhum cliente na base', 'Cadastre o primeiro cliente para começar.', '<button class="btn principal" data-a="novoCliente">Novo cliente</button> ' + BTN_IMPORTAR);
   const lista = filtrarBase(), parte = lista.slice(0, S.lim), guardados = f.busca && f.baseSit !== '#arquivo' ? filtrarBase('#arquivo').length : 0;
   return `<div class="pilha"><div class="filtros">
     ${filtro('baseMun', 'Município', municipios(), f.baseMun)}${filtro('baseConv', 'Convênio', [['', 'Todos'], ...listaConvenios(f.baseConv)], f.baseConv)}
     ${filtro('baseEtapa', 'Etapa', [['', 'Todas'], ...ETAPAS.filter((e) => !NO_ARQUIVO.includes(e)).map((e) => [e, etapaTxt(e)]), ['#quarentena', 'Em quarentena'], ['#semtel', 'Sem telefone válido'], ['#repetido', 'Telefone repetido']], f.baseEtapa)}
     ${filtro('baseSit', 'Situação', [['', 'Todas'], ...Object.entries(SIT_BASE), ['#arquivo', 'Arquivados']], f.baseSit)}${filtro('baseOrd', 'Ordenar', Object.entries(ORDENAR).map(([k, v]) => [k, v[0]]), f.baseOrd)}
     <div class="linha" role="group" aria-label="Forma de ver"><button class="btn icone" id="vCards" data-a="visao" data-v="cards" aria-pressed="${f.visao === 'cards'}" aria-label="Ver em cards" title="Cards">${ico('grade')}</button><button class="btn icone" id="vTabela" data-a="visao" data-v="tabela" aria-pressed="${f.visao === 'tabela'}" aria-label="Ver em tabela" title="Tabela">${ico('tabela')}</button></div></div>
-  <p class="peq fraco" aria-live="polite">${plural(lista.length, 'cliente', 'clientes')}${f.busca ? ` para “${esc(f.busca)}”` : ''}${guardados ? `. No arquivo: ${guardados}. <button class="btn peq" data-a="verArquivo">Ver arquivados</button>` : ''}</p>
+  <div class="linha entre"><p class="peq fraco" aria-live="polite">${plural(lista.length, 'cliente', 'clientes')}${f.busca ? ` para “${esc(f.busca)}”` : ''}${guardados ? `. No arquivo: ${guardados}. <button class="btn peq" data-a="verArquivo">Ver arquivados</button>` : ''}</p>${BTN_IMPORTAR}</div>
   ${!lista.length ? vazio('Nenhum cliente encontrado', 'Confira a escrita ou limpe a busca e os filtros.', '<button class="btn principal" data-a="limparFiltros">Limpar tudo</button>')
     : f.visao === 'cards' ? `<div class="grade" id="lista">${parte.map((c) => cartao(c)).join('')}</div>`
     : `<div class="card rolagem" style="padding:4px 8px"><table><thead><tr><th>Cliente</th><th>CPF</th><th>Convênio</th><th>Etapa</th><th>Telefones</th><th>Retorno</th><th>Situação</th><th class="dir">Disponível</th></tr></thead><tbody>${parte.map((c) => `<tr data-cartao="${c.id}"><td><button class="abre" style="font-size:14px" data-a="abrir" data-id="${c.id}">${esc(c.nome)}</button></td><td class="num">${cpfMasc(c.cpf)}</td><td>${esc(convenioTxt(c))}${avisoConvenio(c)}</td><td>${esc(etapaTxt(c.etapa))}</td><td>${telResumo(c)}</td><td class="num">${dataBr(c.proximoRetorno)}</td><td>${seloBase(c)}</td><td class="dir">${brl(c.valor)}</td></tr>`).join('')}</tbody></table></div>`}
@@ -1488,14 +1501,16 @@ async function lerXlsx(buf) {
   const abre = await lerZip(buf), tags = (r, n) => r ? [...r.getElementsByTagNameNS('*', n)] : [], txt = (x) => tags(x, 't').filter((t) => t.parentNode.localName !== 'rPh').map((t) => t.textContent).join('');
   const textos = tags(await abre('xl/sharedStrings.xml'), 'si').map(txt), guia = tags(await abre('xl/workbook.xml'), 'sheet')[0], rid = [...guia.attributes].find((a) => a.localName === 'id' && a.prefix)?.value;
   const alvo = tags(await abre('xl/_rels/workbook.xml.rels'), 'Relationship').find((r) => r.getAttribute('Id') === rid)?.getAttribute('Target') || 'worksheets/sheet1.xml';
-  return tags(await abre(alvo[0] === '/' ? alvo.slice(1) : 'xl/' + alvo), 'row').map((l) => { const o = []; tags(l, 'c').forEach((c, i) => { const r = c.getAttribute('r'), tipo = c.getAttribute('t'), v = tags(c, 'v')[0]?.textContent ?? ''; o[r ? COL(r.replace(/\d/g, '')) : i] = tipo === 's' ? textos[+v] : tipo === 'inlineStr' ? txt(c) : tipo === 'str' || tipo === 'd' || tipo === 'e' || v === '' ? v : +v; }); return o; });
+  const m = []; // o número da linha é o do arquivo: linhas em branco contam
+  tags(await abre(alvo[0] === '/' ? alvo.slice(1) : 'xl/' + alvo), 'row').forEach((l) => { const o = m[(+l.getAttribute('r') || m.length + 1) - 1] = []; tags(l, 'c').forEach((c, i) => { const r = c.getAttribute('r'), tipo = c.getAttribute('t'), v = tags(c, 'v')[0]?.textContent ?? ''; o[r ? COL(r.replace(/\d/g, '')) : i] = tipo === 's' ? textos[+v] : tipo === 'inlineStr' ? txt(c) : tipo === 'str' || tipo === 'd' || tipo === 'e' || v === '' ? v : +v; }); });
+  return Array.from(m, (l) => l || []);
 }
 function lerCsv(t) {
   const cab = t.split(/\r?\n/, 20).find((l) => /ccb/i.test(l)) || t, sep = [';', '\t', ','].sort((a, b) => cab.split(b).length - cab.split(a).length)[0], m = [[]]; let campo = '', aspas = false;
   for (let i = 0; i < t.length; i++) { const c = t[i]; if (aspas) { if (c !== '"') campo += c; else if (t[i + 1] === '"') { campo += c; i++; } else aspas = false; } else if (c === '"') aspas = true; else if (c === sep || c === '\n') { m.at(-1).push(campo.replace(/\r$/, '')); campo = ''; if (c === '\n') m.push([]); } else campo += c; }
   m.at(-1).push(campo); return m;
 }
-async function lerPlanilhaVendas(arq) {
+async function lerArquivo(arq) {
   const buf = await arq.arrayBuffer(), b = new Uint8Array(buf);
   if (b[0] === 0x50 && b[1] === 0x4b) return lerXlsx(buf);
   if (b[0] === 0xd0 && b[1] === 0xcf) throw { texto: 'Este é o Excel antigo (.xls), que o navegador não lê. Abra no Excel, use Salvar como e escolha .xlsx ou CSV.' };
@@ -1557,16 +1572,16 @@ const escolhidasImp = () => [...S.imp.r.novas, ...$$('#impFora input:checked').m
 Object.assign(mudancas, {
   async arquivoVendas(el) {
     const arq = el.files[0]; if (!arq) return; $('#erroImp').textContent = ''; $('#impCorpo').innerHTML = '';
-    try { const linhas = vendasDoArquivo(await lerPlanilhaVendas(arq)); if (!linhas.length) throw { texto: 'O arquivo não tem nenhuma venda.' }; const p = [...new Set(linhas.map((v) => v.ponto))]; S.imp = { linhas, ponto: p.includes(pref.pontoVenda) ? pref.pontoVenda : p.length === 1 ? p[0] || '#todos' : '' }; desenharImportar(); }
+    try { const linhas = vendasDoArquivo(await lerArquivo(arq)); if (!linhas.length) throw { texto: 'O arquivo não tem nenhuma venda.' }; const p = [...new Set(linhas.map((v) => v.ponto))]; S.imp = { linhas, ponto: p.includes(pref.pontoVenda) ? pref.pontoVenda : p.length === 1 ? p[0] || '#todos' : '' }; desenharImportar(); }
     catch (e) { $('#erroImp').textContent = e?.texto || 'Não consegui ler este arquivo. Tente salvar como .xlsx ou CSV.'; }
   },
   pontoVenda(el) { S.imp.ponto = el.value; if (el.value) { pref.pontoVenda = el.value; salvarPref(); } desenharImportar(); $('#impPonto').focus(); },
   contarImp() { const b = $('#impLancar'); if (!b) return; const n = escolhidasImp().length; b.disabled = !n; b.textContent = n ? `Lançar ${plural(n, 'venda', 'vendas')}` : 'Nada para lançar'; },
 });
 Object.assign(acoes, {
-  importarVendas() { S.imp = null; abrirPainel(htmlImportar()); $('#ficha').classList.add('largo'); },
+  importarVendas() { if (scriptAntigo('vendas')) return; S.imp = null; abrirPainel(htmlImportar()); $('#ficha').classList.add('largo'); },
   lancarVendas() {
-    const vs = escolhidasImp(); if (!vs.length) return;
+    const vs = escolhidasImp(); if (!vs.length || scriptAntigo('vendas')) return;
     // Primeiro a fila: se o navegador não guardar, nada muda na tela.
     const quando = new Date().toISOString(), itens = vs.map((v) => ({ id: crypto.randomUUID(), quando, acao: 'venda-importada', cliente: v.c?.nome || v.nome, alvo: v.c ? alvoDe(v.c) : { nome: v.nome, cpf: v.cpf, matricula: '', convenio: v.convenio }, ccb: v.ccb, data: v.data, valor: v.valor, parcela: v.parcela, prazo: v.prazo, produto: v.produto, tipoOriginal: v.tipo, pontoVenda: v.ponto, convenio: v.c?.convenio || v.convenio, municipio: v.c?.municipio || municipioDe(v.convenio), telefone: v.c && telAtual(v.c)?.numero || '', desconto: v.desconto || null }));
     if (!dados.demo && !fila.por(itens)) return avisar('Não consegui salvar neste navegador. Nenhuma venda foi lançada.', { falha: true });
@@ -1579,8 +1594,199 @@ Object.assign(acoes, {
   },
 });
 
+/* ===== Importar clientes =====
+   O arquivo é lido aqui. Os clientes vão em blocos, direto para a planilha: só conta como importado o que ela confirmar. */
+function scriptAntigo(qual) {
+  if (dados.demo || S.d?.script[qual]) return false;
+  avisar('Falta atualizar o script da planilha. Cole os dois arquivos .gs, publique uma nova versão e toque em Sincronizar agora. Nada foi importado.', { erro: true }); return true;
+}
+const ETIQUETAS = { nome: 'Nome', cpf: 'CPF', matricula: 'Matrícula', municipio: 'Município', tel1: 'Telefone 1', tel2: 'Telefone 2', tel3: 'Telefone 3' }, OBRIGATORIAS = ['nome', 'cpf', 'municipio'], CAMPOS_TEL = ['tel1', 'tel2', 'tel3'];
+const TIPOS_LISTA = ['Novo', 'Refin', 'Atualização de simulação', 'Cliente fidelizado'], BLOCO = 300;
+const limpo = (v) => String(v ?? '').trim().replace(/\s+/g, ' ');
+// Com os dígitos verificadores. Devolve os 11 números, ou '' se não for um CPF.
+function cpfCerto(v) {
+  const n = String(v ?? '').replace(/\D/g, ''), s = n.padStart(11, '0'); if (!n || n.length > 11 || /^(\d)\1+$/.test(s)) return '';
+  const dv = (q) => { let x = 0; for (let i = 0; i < q; i++) x += s[i] * (q + 1 - i); return x * 10 % 11 % 10; };
+  return dv(9) === +s[9] && dv(10) === +s[10] ? s : '';
+}
+const telCerto = (t) => /^[1-9][1-9]\d{8,9}$/.test(t) && !/^(\d)\1+$/.test(t.slice(2));
+// "a / b" na mesma célula são dois números. Devolve os válidos e quantos não deram.
+function telsDaCelula(v) {
+  const certos = []; let ruins = 0;
+  for (const p of String(v ?? '').split(/[/;,|\n]|\s+(?:e|ou)\s+/i)) {
+    if (!/\d/.test(p)) continue;
+    let ns = [normTel(p)];
+    if (!telCerto(ns[0])) { const juntos = p.match(/\(?\d{2}\)?[\s-]*\d{4,5}[\s-]?\d{4}(?!\d)/g) || []; if (juntos.length > 1 && juntos.join('').replace(/\D/g, '') === p.replace(/\D/g, '')) ns = juntos.map(normTel); }
+    for (const n of ns) telCerto(n) ? certos.push(n) : ruins++;
+  }
+  return { certos, ruins };
+}
+const TITULOS_LISTA = {
+  nome: /^(nome( completo| d[oae] (cliente|servidora?|beneficiari[oa]|funcionari[oa]))?|cliente|servidora?|beneficiari[oa]|funcionari[oa])$/, cpf: /^(n(umero|o|r)? )?(do )?cpf( d[oae] (cliente|servidora?|beneficiari[oa]|funcionari[oa]))?$/,
+  matricula: /^(n(umero|o|r)? )?(da )?matr?(icula)?( d[oae] \w+)?$/, municipio: /^(municipio|cidade|prefeitura)$/, tel: /^(tel|telefones?|fones?|cel|celular|whats(app)?|zap)( \w+)?$/,
+};
+// Reconhece pelo título e confirma pelo conteúdo. Dois candidatos, ou título que não bate com o conteúdo: fica em branco.
+function reconhecer(m) {
+  const larg = m.reduce((a, l) => Math.max(a, l.length), 0), tipoTitulo = (v) => { const k = chaveTexto(v).replace('c p f', 'cpf'); return Object.keys(TITULOS_LISTA).find((c) => TITULOS_LISTA[c].test(k)) || ''; };
+  const lt = m.slice(0, 15).findIndex((l) => { const x = Array.from(l, tipoTitulo); return x.includes('cpf') || x.filter(Boolean).length > 1; }), titulos = Array.from({ length: larg }, (_, i) => lt < 0 ? '' : limpo(m[lt][i]));
+  const lugares = new Set([...S.d.clientes, ...S.d.convenios].map((c) => semAcento(c.municipio)).filter(Boolean)), cand = { nome: [], cpf: [], matricula: [], municipio: [], tel: [] }, cols = [];
+  for (let c = 0; c < larg; c++) {
+    const v = []; for (let i = lt + 1; i < m.length && v.length < 300; i++) { const x = limpo(m[i][c]); if (x) v.push(x); }
+    if (!v.length && !titulos[c]) continue;
+    cols.push(c); const parte = (serve) => v.length ? v.filter(serve).length / v.length : 0, tipo = tipoTitulo(titulos[c]), letras = (x) => /^[^\d]*\p{L}{2}[^\d]*$/u.test(x);
+    if (tipo) { if (!v.length || { nome: () => parte(letras) >= .5, cpf: () => parte(cpfCerto) >= .3, matricula: () => parte((x) => /\d/.test(x)) >= .5, municipio: () => parte((x) => /\p{L}{2}/u.test(x)) >= .5, tel: () => parte((x) => telsDaCelula(x).certos.length) >= .3 }[tipo]()) cand[tipo].push({ c, t: 1 }); continue; }
+    if (titulos[c]) continue; // tem título e ele não diz o que é: dúvida
+    if (parte(cpfCerto) >= .6) cand.cpf.push({ c });
+    else if (parte((x) => telsDaCelula(x).certos.some((n) => n.length === 11 ? n[2] === '9' : /[2-5]/.test(n[2]))) >= .8) cand.tel.push({ c });
+    else if (parte((x) => lugares.has(semAcento(nomeMunicipio(x)))) >= .5) cand.municipio.push({ c });
+    else if (parte((x) => letras(x) && x.includes(' ')) >= .8 && new Set(v).size / v.length >= .7) cand.nome.push({ c });
+  }
+  const mapa = {}; for (const k of ['nome', 'cpf', 'matricula', 'municipio']) if (cand[k].length === 1) mapa[k] = cand[k][0].c;
+  cand.tel.slice(0, 3).forEach((x, i) => { mapa[CAMPOS_TEL[i]] = x.c; });
+  return { lt, titulos, cols, mapa };
+}
+function analisarClientes(I) {
+  const r = { novos: [], repetidos: [], arquivados: 0, noArquivo: 0, invalidos: [], telRuins: 0, semTel: 0, avisos: [], grupos: [] }, vistos = new Map(), grupos = new Map(), { mapa } = I, acentos = (s) => s.normalize('NFD').length - s.length;
+  if (OBRIGATORIAS.some((k) => mapa[k] === undefined)) return r;
+  const base = new Set(S.d.clientes.map((c) => c.cpf).filter(Boolean)), x = (l, k) => mapa[k] === undefined ? '' : limpo(l[mapa[k]]);
+  for (let i = I.lt + 1; i < I.m.length; i++) {
+    const l = I.m[i]; if (!l.some((v) => limpo(v))) continue;
+    const bruto = x(l, 'cpf'), cpf = cpfCerto(bruto), nome = x(l, 'nome');
+    if (!r.novos.length && !r.invalidos.length && /^(cpf|n\S* cpf|documento|doc)\b/.test(chaveTexto(bruto))) continue; // linha de títulos que não foi reconhecida
+    if (!cpf || !nome) { r.invalidos.push({ linha: i + 1, nome, motivo: !bruto ? 'sem CPF' : !cpf ? 'CPF inválido: ' + bruto : 'sem nome' }); continue; }
+    const tels = []; for (const k of CAMPOS_TEL) { const t = telsDaCelula(x(l, k)); r.telRuins += t.ruins; tels.push(...t.certos); }
+    const igual = vistos.get(cpf);
+    if (igual) { r.noArquivo++; igual.todos.push(...tels); igual.matricula ||= x(l, 'matricula'); igual.municipio ||= x(l, 'municipio'); if (semAcento(igual.nome) !== semAcento(nome)) r.avisos.push(`Linha ${i + 1}: mesmo CPF da linha ${igual.linha}, com outro nome. Vale o primeiro.`); continue; }
+    vistos.set(cpf, { linha: i + 1, nome, cpf, matricula: x(l, 'matricula'), municipio: x(l, 'municipio'), todos: tels }); if (/\d/.test(nome)) r.avisos.push(`Linha ${i + 1}: o nome tem número (${nome}).`);
+  }
+  for (const c of vistos.values()) {
+    const unicos = [...new Set(c.todos)]; c.tels = unicos.slice(0, 3); delete c.todos; if (unicos.length > 3) r.avisos.push(`Linha ${c.linha}: mais de 3 telefones. Ficam os 3 primeiros.`);
+    if (cpfsArquivo.has(c.cpf)) { r.arquivados++; continue; } if (base.has(c.cpf)) { r.repetidos.push(c); continue; }
+    r.novos.push(c); if (!c.tels.length) r.semTel++;
+    const k = semAcento(c.municipio); c.k = k; if (!grupos.has(k)) grupos.set(k, { k, nome: c.municipio, n: 0 }); const g = grupos.get(k); g.n++; if (acentos(c.municipio) > acentos(g.nome)) g.nome = c.municipio;
+  }
+  for (const c of r.novos) c.municipio = grupos.get(c.k).nome;
+  r.grupos = [...grupos.values()].sort((a, b) => !a.k - !b.k || a.nome.localeCompare(b.nome)); return r;
+}
+/* ----- convênio de cada município ----- */
+const nomesConvenio = () => [...new Set([...S.d.convenios, ...S.d.clientes.map((c) => ({ nome: c.convenio }))].map((v) => v.nome).filter(Boolean))];
+// O digitado vira o nome que já existe, se só mudar acento, maiúscula ou espaço.
+function convenioDoGrupo(I, k) { const d = limpo(I.conv[k]), c = chaveTexto(d); return !c ? '' : I.nomes.get(c) || limpo(Object.values(I.conv).find((v) => chaveTexto(v) === c)); }
+function parecidos(a, b) {
+  if (!a || !b) return false; if (a === b) return true; if (Math.min(a.length, b.length) >= 5 && (` ${a} `.includes(` ${b} `) || ` ${b} `.includes(` ${a} `))) return true;
+  if (Math.min(a.length, b.length) < 5 || Math.abs(a.length - b.length) > 2) return false;
+  let l = Array.from({ length: b.length + 1 }, (_, i) => i); for (let i = 1; i <= a.length; i++) { const n = [i]; for (let j = 1; j <= b.length; j++) n[j] = Math.min(l[j] + 1, n[j - 1] + 1, l[j - 1] + (a[i - 1] !== b[j - 1])); l = n; }
+  return l[b.length] <= (a.length > 7 ? 2 : 1);
+}
+const raizConvenio = (s) => chaveTexto(nomeMunicipio(semDataLista(limpo(s))));
+function sugestoes(I, g) { const at = convenioDoGrupo(I, g.k), alvo = raizConvenio(at || g.nome); return [...I.nomes.values()].filter((n) => n !== at && parecidos(alvo, raizConvenio(n))).slice(0, 3); }
+function dicaConvenio(I, n) {
+  const g = I.r.grupos[n], at = convenioDoGrupo(I, g.k), existe = at && I.nomes.has(chaveTexto(at)), s = existe ? [] : sugestoes(I, g);
+  return (!at ? '' : !existe ? '<span>Convênio novo: será criado na planilha.</span>' : S.d.convenios.find((v) => v.nome === at)?.status === 'INATIVO' ? '<span>Está INATIVO: estes clientes ficam fora da fila.</span>' : `<span>${ico('certo')}Já existe na base.</span>`)
+    + (s.length ? `<span>${at ? 'Não é um destes?' : 'Parecidos:'}</span>${s.map((x) => `<button type="button" class="btn peq" data-a="usarConvenio" data-n="${n}" data-v="${esc(x)}">${esc(x)}</button>`).join('')}` : '');
+}
+/* ----- tela ----- */
+const colunaTxt = (c) => { let s = ''; for (c++; c > 0; c = Math.floor((c - 1) / 26)) s = String.fromCharCode(65 + (c - 1) % 26) + s; return 'Coluna ' + s; };
+const dono = (I, c) => Object.keys(I.mapa).find((k) => I.mapa[k] === c);
+function celula(campo, v) { v = limpo(v); if (!v) return '—'; if (campo === 'cpf') { const c = cpfCerto(v); return c ? cpfCheio(c) : `<span class="ruim">${esc(v)}</span>`; } if (CAMPOS_TEL.includes(campo)) { const x = telsDaCelula(v); return x.certos.length ? x.certos.map(telBr).join(' / ') : !x.ruins ? esc(v) : `<span class="ruim">${esc(v)}</span>`; } return esc(v); }
+function desenharLista(foco) {
+  const I = S.cli, d = $('#importar'), a = document.activeElement, id = foco || (d.contains(a) ? a.id : ''), y = $('.ci-corpo', d)?.scrollTop, avisos = $('#avisos'); document.body.append(avisos);
+  I.r = analisarClientes(I); const falta = OBRIGATORIAS.filter((k) => I.mapa[k] === undefined), vistas = I.todas ? I.cols : I.cols.filter((c) => dono(I, c)), outras = I.cols.length - I.cols.filter((c) => dono(I, c)).length, mostra = I.m.slice(I.lt + 1).filter((l) => l.some((v) => limpo(v))).slice(0, 5), r = I.r;
+  d.innerHTML = `<header><h1 id="ciTitulo" tabindex="-1">Importar clientes</h1><p class="peq fraco">1º escolha o tipo da lista. 2º confira as colunas. 3º escolha o convênio. Arquivo: ${esc(I.arq)}</p></header>
+  <div class="ci-corpo"><div class="ci-duas"><div class="pilha">
+    <div class="ci-tipos" role="group" aria-label="Tipo da lista">${TIPOS_LISTA.map((e, i) => `<button type="button" id="ciTipo${i}" data-a="tipoLista" data-v="${e}" aria-pressed="${I.etapa === e}">${etapaTxt(e)}</button>`).join('')}</div>
+    <div class="ci-etq" role="group" aria-label="Etiquetas das colunas">${Object.entries(ETIQUETAS).map(([k, n]) => `<button type="button" id="ciEtq-${k}" draggable="true" class="${I.mapa[k] !== undefined ? 'posta' : ''}" data-a="pegarEtiqueta" data-v="${k}" aria-pressed="${I.mao === k}">${I.mapa[k] !== undefined ? ico('certo') : ''}${n}${OBRIGATORIAS.includes(k) && I.mapa[k] === undefined ? '<span class="so-leitor"> (obrigatória)</span> *' : ''}</button>`).join('')}</div>
+    <p class="peq" role="status" id="ciDica">${I.mao ? `Agora toque na coluna de <b>${ETIQUETAS[I.mao]}</b>.` : falta.length ? `Falta indicar: <b>${falta.map((k) => ETIQUETAS[k]).join(', ')}</b>. Arraste a etiqueta até a coluna, ou toque na etiqueta e depois na coluna.` : '<span class="fraco">Arraste uma etiqueta até a coluna certa, ou toque nela e depois na coluna.</span>'}</p>
+    <div class="rolagem"><table class="ci-tab"><thead><tr>${vistas.map((c) => `<th data-col="${c}">${colunaTxt(c)}${I.titulos[c] ? `<br><span class="peq fraco">${esc(I.titulos[c].slice(0, 40))}</span>` : ''}</th>`).join('')}</tr><tr>${vistas.map((c) => { const k = dono(I, c); return `<th data-col="${c}"><button type="button" id="ciCol${c}" class="${k ? 'posta' : ''}" data-a="tocarColuna" data-n="${c}" aria-label="${colunaTxt(c)}: ${k ? ETIQUETAS[k] + '. Tocar para tirar a etiqueta' : 'sem etiqueta'}">${k ? ETIQUETAS[k] : I.mao ? 'Pôr aqui' : 'Vazia'}</button></th>`; }).join('')}</tr></thead><tbody>${mostra.map((l) => `<tr>${vistas.map((c) => `<td data-col="${c}">${celula(dono(I, c), l[c])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    ${!falta.length && outras ? `<button type="button" class="btn" style="justify-self:start" id="ciTodas" data-a="colunasTodas">${I.todas ? 'Mostrar só as colunas reconhecidas' : `${ico('mais')}Mostrar ${outras === 1 ? 'a outra coluna' : `as outras ${outras} colunas`} do arquivo`}</button>` : ''}
+  </div>
+  <aside class="ci-resumo" aria-label="Resumo da lista"><h2>Resumo da lista</h2><dl aria-live="polite">${[[r.novos.length, 'clientes novos', 'bom'], [r.repetidos.length, 'já na base'], [r.noArquivo, 'repetidos dentro do arquivo'], [r.arquivados, 'arquivados (não voltam)'], [r.invalidos.length, 'sem CPF válido ou sem nome', 'atencao'], [r.telRuins, 'telefones inválidos', 'ruim'], ...(r.semTel ? [[r.semTel, 'novos sem telefone (entram, mas ficam fora da fila)', 'atencao']] : [])].map(([n, x, c = '']) => `<div><dt>${x}</dt><dd class="num ${n ? c : ''}">${n.toLocaleString('pt-BR')}</dd></div>`).join('')}</dl></aside></div>
+  ${r.grupos.length ? `<section class="ci-conv"><h2>Convênio de cada município</h2><p class="peq fraco">Escolha um convênio da base ou digite um novo, por exemplo “Novo Município ${dataBr(hoje())}”. Vale para os clientes novos.</p><datalist id="ciNomes">${[...I.nomes.values()].map((n) => `<option value="${esc(n)}">`).join('')}</datalist>${r.grupos.map((g, n) => `<div class="ci-mun"><label for="ciConv${n}"><b>${esc(g.nome || 'Sem município')}</b> <span class="peq fraco">${plural(g.n, 'nome', 'nomes')}</span></label><input id="ciConv${n}" list="ciNomes" autocomplete="off" placeholder="Escolha ou digite" data-i="convenioLista" data-n="${n}" value="${esc(I.conv[g.k])}"><div class="peq linha" id="ciDica${n}">${dicaConvenio(I, n)}</div></div>`).join('')}</section>` : ''}
+  ${r.invalidos.length ? `<details><summary>${plural(r.invalidos.length, 'linha não entra', 'linhas não entram')}: veja para corrigir</summary><ul class="peq ci-lista">${r.invalidos.slice(0, 500).map((v) => `<li>Linha ${v.linha}: ${esc(v.nome || 'sem nome')} (${esc(v.motivo)})</li>`).join('')}${r.invalidos.length > 500 ? `<li>E mais ${r.invalidos.length - 500}.</li>` : ''}</ul></details>` : ''}
+  ${r.avisos.length ? `<details><summary>${plural(r.avisos.length, 'aviso para conferir', 'avisos para conferir')}</summary><ul class="peq ci-lista">${r.avisos.slice(0, 500).map((v) => `<li>${esc(v)}</li>`).join('')}</ul></details>` : ''}
+  </div><footer id="ciPe"></footer>`;
+  d.append(avisos); peLista(); $('.ci-corpo', d).scrollTop = y || 0; if (id) $('#' + CSS.escape(id))?.focus({ preventScroll: true });
+}
+function peLista() {
+  const I = S.cli, n = I.r.novos.length, rep = I.r.repetidos.length, sem = I.r.grupos.filter((g) => !convenioDoGrupo(I, g.k)).length, falta = OBRIGATORIAS.some((k) => I.mapa[k] === undefined);
+  $('#ciPe').innerHTML = `<span class="peq fraco" id="ciPorque" role="status">${falta ? 'Falta indicar colunas.' : !n && !rep ? 'Nenhum cliente para importar.' : sem ? `Falta o convênio de ${plural(sem, 'município', 'municípios')}.` : rep ? 'Quem já está na base só recebe o que faltava: matrícula, município e telefone novo.' : ''}</span><span class="linha"><button type="button" class="btn" data-a="fecharImportar">Cancelar</button><button type="button" class="btn forte" id="ciImportar" data-a="enviarLista" ${falta || sem || !n && !rep ? 'disabled' : ''}>${n || !rep ? `Importar ${plural(n, 'cliente', 'clientes')}` : 'Completar quem já está na base'}</button></span>`;
+}
+function telaEnvio() {
+  const I = S.cli, T = I.soma, feito = I.pos, total = I.lista.length, d = $('#importar'), fim = I.fase === 'fim', avisos = $('#avisos'), li = (n, um, muitos) => n ? `<li>${plural(n, um, muitos)}</li>` : ''; document.body.append(avisos);
+  const motivos = new Map(); for (const x of T.recusados) motivos.set(x.motivo, [...(motivos.get(x.motivo) || []), cpfMasc(x.cpf)]);
+  d.innerHTML = `<header><h1 id="ciTitulo" tabindex="-1">${fim ? 'Importação concluída' : I.fase === 'parou' ? 'A importação parou no meio' : 'Importando…'}</h1></header><div class="ci-corpo pilha">
+    <p id="ciAndamento" role="status"><b>${plural(T.novos, 'cliente entrou', 'clientes entraram')} na planilha.</b> ${fim ? '' : `Conferidos ${feito.toLocaleString('pt-BR')} de ${total.toLocaleString('pt-BR')}.`}</p>${fim ? '' : `<progress max="${total}" value="${feito}" aria-label="Andamento"></progress>`}
+    ${I.fase === 'parou' ? `<div class="aviso-alerta"><p>${esc(I.motivo)} O que já entrou está guardado. O último bloco pode ter entrado sem a confirmação chegar: ao continuar, o site confere, e ninguém entra duas vezes.</p></div>` : ''}
+    <ul>${li(T.completados, 'cliente da base foi completado', 'clientes da base foram completados')}${li(T.iguais, 'já estava na base, sem nada para completar', 'já estavam na base, sem nada para completar')}${li(T.arquivados, 'está no arquivo e não voltou', 'estão no arquivo e não voltaram')}${li(T.descartados, 'telefone estava em DESCARTADOS e ficou de fora', 'telefones estavam em DESCARTADOS e ficaram de fora')}${[...motivos].map(([m, c]) => `<li>${plural(c.length, 'recusado', 'recusados')}: ${esc(m)} (${esc(c.slice(0, 20).join(', '))})</li>`).join('')}${[...T.avisos].map((a) => `<li>Aviso da planilha: ${esc(a)}</li>`).join('')}</ul>
+    ${fim && I.semLer ? '<p class="nota">Os clientes estão na planilha, mas ainda não consegui ler de volta. Toque em Sincronizar agora, em Configurações.</p>' : ''}</div>
+    <footer><span></span><span class="linha">${I.fase === 'enviando' ? `<button type="button" class="btn" id="ciParar" data-a="pararLista" ${I.parar ? 'disabled' : ''}>${I.parar ? 'Parando…' : 'Parar'}</button>` : `<button type="button" class="btn ${fim ? 'forte' : ''}" id="ciFechar" data-a="fecharImportar">Fechar</button>${fim ? '' : '<button type="button" class="btn forte" id="ciContinuar" data-a="enviarLista">Continuar</button>'}`}</span></footer>`;
+  d.append(avisos); $('#ciTitulo').focus({ preventScroll: true });
+}
+function montarLista(I) {
+  const novos = I.r.novos.map((c, i) => ({ nome: c.nome, cpf: c.cpf, matricula: c.matricula, municipio: c.municipio, tels: c.tels, convenio: convenioDoGrupo(I, c.k), chip: CHIPS[i % 2] })), nomes = new Set(novos.map((c) => c.convenio)), chaves = new Set(S.d.convenios.map((v) => v.chave));
+  I.criar = [...nomes].filter((n) => !S.d.convenios.some((v) => chaveTexto(v.nome) === chaveTexto(n))).map((nome) => { const curta = palavraChave(semDataLista(nome)), chave = avisoChave(curta) || chaves.has(curta) ? palavraChave(nome) : curta; chaves.add(chave); return { nome, chave }; });
+  I.lista = [...novos, ...I.r.repetidos.map((c) => ({ nome: c.nome, cpf: c.cpf, matricula: c.matricula, municipio: c.municipio, tels: c.tels, rep: true }))]; I.pos = 0; I.soma = { novos: 0, completados: 0, iguais: 0, arquivados: 0, descartados: 0, recusados: [], avisos: new Set() };
+}
+const fecharImportar = () => { if (S.cli?.fase !== 'enviando') $('#importar').close(); };
+Object.assign(acoes, {
+  importarClientes() {
+    if (!S.d) return avisar('Espere os dados carregarem.', { erro: true }); if (scriptAntigo('clientes')) return;
+    const el = document.createElement('input'); el.type = 'file'; el.id = 'ciArq'; el.accept = '.xlsx,.xls,.csv,.txt'; el.hidden = true; el.dataset.m = 'arquivoClientes'; $('#ciArq')?.remove(); document.body.append(el); el.click();
+  },
+  async tipoLista(b) {
+    const I = S.cli, e = b.dataset.v; if (e === I.etapa) return;
+    if (e !== 'Novo' && !await confirmar({ titulo: `A lista é de ${etapaTxt(e)}?`, texto: `O tipo vale para o arquivo inteiro e muda a mensagem enviada: em vez da mensagem de cliente novo, eles recebem a de ${{ Refin: 'refinanciamento', 'Cliente fidelizado': 'cliente fidelizado' }[e] || 'atualização de simulação'}.`, botao: 'Sim, é esse tipo', classe: 'principal' })) return;
+    I.etapa = e; desenharLista(b.id);
+  },
+  pegarEtiqueta(b) { const I = S.cli; I.mao = I.mao === b.dataset.v ? '' : b.dataset.v; if (I.mao) I.todas = true; desenharLista(b.id); },
+  tocarColuna(b) { const I = S.cli, c = +b.dataset.n; if (I.mao) return porEtiqueta(I.mao, c); const k = dono(I, c); if (!k) return; delete I.mapa[k]; I.todas = true; desenharLista(b.id); },
+  colunasTodas() { S.cli.todas = !S.cli.todas; desenharLista(); },
+  usarConvenio(b) { const n = +b.dataset.n; S.cli.conv[S.cli.r.grupos[n].k] = b.dataset.v; $('#ciConv' + n).value = b.dataset.v; $('#ciConv' + n).focus(); digitacoes.convenioLista($('#ciConv' + n)); },
+  fecharImportar, pararLista() { S.cli.parar = true; telaEnvio(); },
+  async enviarLista() {
+    const I = S.cli; if (I.fase === 'enviando' || $('#ciImportar')?.disabled) return;
+    if (dados.demo) return avisar('Demonstração: a prévia funciona, mas importar só com a planilha conectada.');
+    if (!I.lista) montarLista(I); I.fase = 'enviando'; I.parar = false; I.motivo = ''; telaEnvio(); const T = I.soma;
+    while (I.pos < I.lista.length && !I.parar) {
+      const lote = I.lista.slice(I.pos, I.pos + BLOCO); let ret;
+      try { ret = await pedir('importar-clientes', { etapa: etapaTxt(I.etapa), origem: I.arq, convenios: I.criar, clientes: lote.map(({ rep, ...c }) => c) }); } catch (e) { I.motivo = MOTIVOS[e?.motivo] || MOTIVOS.rede; break; }
+      // O script antigo não conhece este pedido e responde outra coisa: nada entrou.
+      if (!ret.importou) { I.motivo = ret.importou === false ? titulo1(ret.motivo) + '.' : 'Falta atualizar o script da planilha. Nada deste bloco foi importado.'; break; }
+      // "Igual" que não era repetido entrou num envio cuja resposta se perdeu.
+      const rep = new Set(lote.filter((c) => c.rep).map((c) => c.cpf)), voltou = ret.iguais.filter((c) => !rep.has(c)).length;
+      T.novos += ret.novos.length + voltou; T.iguais += ret.iguais.length - voltou; T.completados += ret.completados.length; T.arquivados += ret.arquivados.length; T.descartados += ret.telefonesDescartados; T.recusados.push(...ret.recusados); ret.avisos.forEach((a) => T.avisos.add(a));
+      I.pos += lote.length; telaEnvio();
+    }
+    if (I.pos < I.lista.length) { I.fase = 'parou'; I.motivo ||= 'Você parou a importação.'; return telaEnvio(); }
+    try { I.semLer = !await sincronizar(); } catch { I.semLer = true; }
+    I.fase = 'fim'; atualizar(); telaEnvio();
+  },
+});
+const titulo1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+function porEtiqueta(k, c) { const I = S.cli, antes = dono(I, c); if (antes) delete I.mapa[antes]; I.mapa[k] = c; I.mao = ''; I.todas = true; desenharLista('ciCol' + c); }
+mudancas.arquivoClientes = async (el) => {
+  const arq = el.files[0]; el.remove(); if (!arq) return;
+  try {
+    const m = await lerArquivo(arq); if (!m.some((l) => l.some((v) => limpo(v)))) throw { texto: 'O arquivo está vazio.' };
+    const x = reconhecer(m.map((l) => Array.from(l))); S.cli = { arq: arq.name, m: m.map((l) => Array.from(l)), ...x, todas: OBRIGATORIAS.some((k) => x.mapa[k] === undefined), etapa: 'Novo', conv: {}, mao: '', fase: '', nomes: new Map(nomesConvenio().map((n) => [chaveTexto(n), n])) };
+    $('#importar').innerHTML = ''; $('#importar').showModal(); desenharLista(); $('#ciTitulo').focus();
+  } catch (e) { avisar(e?.texto || 'Não consegui ler este arquivo. Tente salvar como .xlsx ou CSV.', { erro: true }); }
+};
+digitacoes.convenioLista = (el) => { const I = S.cli; I.conv[I.r.grupos[el.dataset.n].k] = el.value; $('#ciDica' + el.dataset.n).innerHTML = dicaConvenio(I, +el.dataset.n); peLista(); };
+{
+  const d = $('#importar'), col = (ev) => ev.target.closest?.('[data-col]'); let leva = '';
+  const limpa = () => $$('#importar .alvo').forEach((x) => x.classList.remove('alvo'));
+  d.addEventListener('dragstart', (ev) => { const b = ev.target.closest?.('[data-a=pegarEtiqueta]'); if (!b) return; leva = b.dataset.v; ev.dataTransfer.setData('text/plain', leva); ev.dataTransfer.effectAllowed = 'move'; });
+  d.addEventListener('dragover', (ev) => { limpa(); const c = leva && col(ev); if (!c) return; ev.preventDefault(); $$(`#importar [data-col="${c.dataset.col}"]`).forEach((x) => x.classList.add('alvo')); });
+  d.addEventListener('drop', (ev) => { const c = leva && col(ev); limpa(); if (!c) return; ev.preventDefault(); const k = leva; leva = ''; porEtiqueta(k, +c.dataset.col); });
+  d.addEventListener('dragend', () => { leva = ''; limpa(); if (S.cli && !S.cli.fase) desenharLista(); });
+  d.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') { ev.preventDefault(); if (S.cli?.mao) { S.cli.mao = ''; desenharLista(); } else fecharImportar(); } });
+  d.addEventListener('cancel', (ev) => { if (ev.target === d) { ev.preventDefault(); fecharImportar(); } });
+  d.addEventListener('close', () => { noTopo().append($('#avisos')); const I = S.cli; S.cli = null; d.innerHTML = ''; if (I?.soma && I.fase !== 'fim') atualizarPorTras(); $('#btnImportar')?.focus({ preventScroll: true }); });
+}
+
 /* ===== Erros e sugestões, pelo WhatsApp do Jonas ===== */
-const VERSAO = '30/12/2026 a', WHATS_JONAS = '5585997598628', LIMITE_RELATO = 800; // o número fica visível no código do site
+const VERSAO = '01/01/2027 a', WHATS_JONAS = '5585997598628', LIMITE_RELATO = 800; // o número fica visível no código do site
 function abrirRelato(texto = '') {
   const d = $('#relato'), t = texto.slice(0, LIMITE_RELATO);
   d.innerHTML = `<form class="pilha" id="formRelato" novalidate><div><h2 id="relatoTitulo">Achou um erro ou tem uma ideia?</h2><p class="peq fraco">Conte aqui. A mensagem vai para o WhatsApp do Jonas, que lê, confere e corrige.</p></div>
@@ -1611,10 +1817,10 @@ Object.assign(acoes, {
 
 /* ===== Entrada: conectar à planilha ===== */
 const MARCA = $('.lateral .marca svg').outerHTML;
-const NOVIDADES = ['Uma senha por dia para abrir o site.', 'Revisão dos contatos de ontem antes de começar.', 'Modo Foco novo, também pela Base de clientes.', 'Arquivo: quem não tem interesse sai da base sem perder o CPF.', 'Situação em cada cliente: atrasado, para hoje, agendado.', 'Importar vendas do Excel, sem repetir.'];
+const NOVIDADES = ['Importar clientes de uma planilha, com prévia.', 'Uma senha por dia para abrir o site.', 'Revisão dos contatos de ontem antes de começar.', 'Modo Foco novo, também pela Base de clientes.', 'Arquivo: quem não tem interesse sai da base sem perder o CPF.', 'Situação em cada cliente: atrasado, para hoje, agendado.', 'Importar vendas do Excel, sem repetir.'];
 function conexao() {
   const el = $('#entrada'), n = gerarFicticios().clientes.length;
-  el.innerHTML = `<aside><div class="marca">${MARCA}Consignado na Nuvem</div><h1>Seu dia de consignado, num só lugar.</h1><ol>${['Lê a sua planilha. Não apaga nem muda nada sozinho.', 'Mostra quem chamar hoje e quem está atrasado.', 'Link e chave ficam só neste computador.'].map((t) => `<li>${ico('certo')}<span>${t}</span></li>`).join('')}</ol><section class="novidades" aria-labelledby="novTitulo"><h2 id="novTitulo">Atualização 30/12</h2><ul>${NOVIDADES.map((t) => `<li>${t}</li>`).join('')}</ul></section></aside>
+  el.innerHTML = `<aside><div class="marca">${MARCA}Consignado na Nuvem</div><h1>Seu dia de consignado, num só lugar.</h1><ol>${['Lê a sua planilha. Não apaga nem muda nada sozinho.', 'Mostra quem chamar hoje e quem está atrasado.', 'Link e chave ficam só neste computador.'].map((t) => `<li>${ico('certo')}<span>${t}</span></li>`).join('')}</ol><section class="novidades" aria-labelledby="novTitulo"><h2 id="novTitulo">Atualização 01/01</h2><ul>${NOVIDADES.map((t) => `<li>${t}</li>`).join('')}</ul></section></aside>
   <main><div class="caixa"><h2 id="cxTitulo">Conectar à planilha</h2><div class="abas" role="group" aria-label="Como entrar"><button type="button" data-a="abaConexao" data-v="planilha" aria-pressed="true">Minha planilha</button><button type="button" data-a="abaConexao" data-v="demo" aria-pressed="false">Demonstração</button></div>
     <form class="pilha" id="formConexao" novalidate><label class="campo">Link de leitura<input id="cxLink" inputmode="url" value="${esc(pref.link)}" placeholder="https://script.google.com/…/exec" autocomplete="off" spellcheck="false"></label>
       <div class="campo"><label for="cxChave">Chave</label><div class="com-botao"><input id="cxChave" type="password" value="${trancado() ? '' : esc(pref.chave)}" autocomplete="off"><button type="button" class="btn" data-a="mostrarChave" aria-label="Mostrar chave">Mostrar</button></div></div>
@@ -1715,6 +1921,7 @@ const D = {
   bt: (x, y, w, s, forte) => `<rect x="${x}" y="${y}" width="${w}" height="20" rx="5" fill="var(--${forte ? 'botao' : 'card'})" stroke="var(--${forte ? 'botao' : 'contorno'})"/>${D.tx(x + w / 2, y + 14, s, { n: 10, b: 1, m: 'middle', cor: forte ? 'botao-texto' : 'texto' })}`,
 };
 const TELAS_NOVAS = [
+  ['Importar clientes', 'Na Base de clientes, escolha a lista da prefeitura. O site reconhece as colunas, confere CPF e telefone, mostra quem já está na base e pede o convênio de cada município.', () => ['Município', 'Nome', 'CPF'].map((n, i) => D.bt(18 + i * 74, 22, 68, n, 1) + [0, 1, 2].map((k) => D.cx(18 + i * 74, 50 + k * 26, 68, 20, 'card', 2) + D.tx(24 + i * 74, 64 + k * 26, [['Cidade A', 'Ana', '000…01'], ['Cidade B', 'Bruno', '000…02'], ['Cidade A', 'Carla', '000…03']][k][i], { n: 10 })).join('')).join('') + D.cx(248, 22, 96, 102) + D.tx(260, 52, '248', { n: 18, b: 1 }) + D.tx(260, 67, 'novos', { n: 10, cor: 'fraco' }) + D.tx(260, 94, '31', { n: 18, b: 1 }) + D.tx(260, 109, 'já na base', { n: 10, cor: 'fraco' }) + D.bt(204, 142, 140, 'Importar 248 clientes', 1)],
   ['Uma senha por dia', 'No primeiro acesso do dia, o link já vem preenchido e você digita só a senha. O que faltava enviar continua guardado.', () => D.cx(90, 22, 180, 136) + D.tx(180, 50, 'Bom dia.', { n: 15, b: 1, m: 'middle' }) + D.cx(108, 64, 144, 22, 'suave') + D.tx(116, 79, 'https://script…/exec', { cor: 'fraco', n: 10 }) + D.cx(108, 94, 144, 22) + D.tx(116, 109, '••••••••••', { n: 12 }) + D.bt(108, 126, 144, 'Entrar', 1)],
   ['Antes de começar, a revisão', 'O site mostra os contatos do último dia sem resultado. Todos vêm como “Sem retorno”: mude só as exceções. A quarentena só entra depois daqui.', () => ['Ana Exemplo', 'Bruno Exemplo', 'Carla Exemplo'].map((n, i) => D.cx(24, 20 + i * 42, 312, 34) + D.tx(34, 41 + i * 42, n, { b: 1 }) + D.bt(150, 27 + i * 42, 72, 'Respondeu', i === 0) + D.bt(230, 27 + i * 42, 96, 'Sem retorno', i > 0)).join('') + D.bt(226, 150, 110, 'Salvar', 1)],
   ['Três mensagens, depois pausa', 'Cada contato concluído conta uma vez: primeiro contato, follow-up e encerramento. Sem resposta aos três, quarentena. Quem responde sai da sequência.', () => ['1º contato', 'Follow-up', 'Encerrar', 'Quarentena'].map((n, i) => D.cx(14 + i * 86, 66, 74, 44, i === 3 ? 'suave' : 'card') + D.tx(51 + i * 86, 92, n, { n: 11, b: 1, m: 'middle' }) + (i ? `<path d="M${3 + i * 86} 88h8" stroke="var(--acao)" stroke-width="2"/>` : '')).join('')],
